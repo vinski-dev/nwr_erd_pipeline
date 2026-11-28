@@ -7,6 +7,7 @@
             "data_type": "timestamp",
             "granularity": "day"
         },
+        partition_expiration_days=50,
         cluster_by=['player_sk']
     )
 }}

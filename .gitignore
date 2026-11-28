@@ -24,3 +24,6 @@ QnA_Prep_Data_Platform_Assessment.docx
 **/logs/
 profiles.yml
 app.py.old
+# Local AI visual HTML reports (excluded from Git & CI/CD)
+.ai-reports/
+.CLAUDE.md

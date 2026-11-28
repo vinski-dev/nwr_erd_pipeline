@@ -1,6 +1,14 @@
 import os
+import sys
+from pathlib import Path
 import pandas as pd
 from google.cloud import bigquery
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SCRIPT_DIR.parent
+
+RAW_SQL_PATH = PROJECT_ROOT / "sql" / "bq_data_profiler_01.sql"
+TRANSFORMED_SQL_PATH = PROJECT_ROOT / "sql" / "bq_data_profiler_transformed.sql"
 
 
 def configure_pandas_display():
@@ -11,7 +19,7 @@ def configure_pandas_display():
     pd.set_option("display.colheader_justify", "left")
 
 
-def run_data_profiler(sql_file_path: str):
+def run_data_profiler(sql_file_path: str) -> pd.DataFrame:
     print(f"Executing profiling script: {sql_file_path}...\n")
 
     client = bigquery.Client()
@@ -19,14 +27,21 @@ def run_data_profiler(sql_file_path: str):
     if not os.path.exists(sql_file_path):
         raise FileNotFoundError(f"Could not find {sql_file_path}")
 
-    with open(sql_file_path, "r") as file:
+    with open(sql_file_path, "r", encoding="utf-8") as file:
         profiling_script = file.read()
 
-    # Execute the procedural script
     parent_job = client.query(profiling_script)
     parent_job.result()  # Wait for completion
 
-    # Iterate through child jobs to find the final SELECT from the Temp Table
+    # 1. Direct SELECT queries return their rows on parent_job directly
+    try:
+        df = parent_job.to_dataframe()
+        if not df.empty:
+            return df
+    except Exception:
+        pass
+
+    # 2. Multi-statement scripts (DECLARE / EXECUTE IMMEDIATE) populate a child job
     for child_job in client.list_jobs(parent_job=parent_job):
         if child_job.destination:
             try:
@@ -42,12 +57,13 @@ def run_data_profiler(sql_file_path: str):
 if __name__ == "__main__":
     configure_pandas_display()
 
-    # 1. Dynamically get the absolute path of the directory this python script is in
-    SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-
-    # 2. Go UP one level to the project root, then into the sql folder
-    PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-    sql_path = os.path.join(PROJECT_ROOT, "sql", "bq_data_profiler.sql")
+    stage_arg = sys.argv[1].strip().lower() if len(sys.argv) > 1 else "raw"
+    if stage_arg in ("transformed", "silver", "gold"):
+        sql_path = str(TRANSFORMED_SQL_PATH)
+    elif stage_arg == "raw":
+        sql_path = str(RAW_SQL_PATH)
+    else:
+        sql_path = stage_arg
 
     results_df = run_data_profiler(sql_path)
 
@@ -55,4 +71,5 @@ if __name__ == "__main__":
         print("=== 🚀 Automated Data Quality Report ===")
         print(results_df.to_markdown(index=False))
     else:
-        print("No results returned. Check the SQL script execution.")
+        print("ERROR: No results returned. Check the SQL script execution.", file=sys.stderr)
+        sys.exit(1)

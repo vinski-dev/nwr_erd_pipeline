@@ -47,7 +47,7 @@ with DAG(
 
     profile_raw_data = BashOperator(
         task_id="profile_raw_data",
-        bash_command=f'export GOOGLE_APPLICATION_CREDENTIALS="{GCP_KEY_PATH}" && "{PYTHON_CMD}" "{PROFILER_SCRIPT_PATH}"',
+        bash_command=f'export GOOGLE_APPLICATION_CREDENTIALS="{GCP_KEY_PATH}" && "{PYTHON_CMD}" "{PROFILER_SCRIPT_PATH}" raw',
     )
 
     dbt_build = BashOperator(
@@ -62,7 +62,7 @@ with DAG(
 
     profile_transformed_data = BashOperator(
         task_id="profile_transformed_data",
-        bash_command=f'export GOOGLE_APPLICATION_CREDENTIALS="{GCP_KEY_PATH}" && "{PYTHON_CMD}" "{PROFILER_SCRIPT_PATH}"',
+        bash_command=f'export GOOGLE_APPLICATION_CREDENTIALS="{GCP_KEY_PATH}" && "{PYTHON_CMD}" "{PROFILER_SCRIPT_PATH}" transformed',
     )
 
     (ingest_raw_data >> profile_raw_data >> dbt_build >> [extract_dashboard_data, profile_transformed_data])

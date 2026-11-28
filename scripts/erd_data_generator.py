@@ -1,13 +1,53 @@
 import datetime
+import sys
 import numpy as np
 import pandas as pd
 from faker import Faker
+from google.api_core.exceptions import NotFound
 from google.cloud import bigquery
 
 # Initialize Faker and seeds for reproducibility
 fake = Faker()
 Faker.seed(42)
 np.random.seed(42)
+
+SANDBOX_EXPIRATION_MS = 50 * 24 * 60 * 60 * 1000  # 50 days (< 60-day BigQuery Sandbox limit)
+
+
+def ensure_dataset_expiration(client: bigquery.Client, dataset_name: str, location: str = "US"):
+    """Ensure dataset exists and has both default_table_expiration_ms and default_partition_expiration_ms < 60 days for BigQuery Sandbox compatibility."""
+    dataset_ref = f"{client.project}.{dataset_name}"
+    try:
+        dataset = client.get_dataset(dataset_ref)
+    except NotFound:
+        dataset = bigquery.Dataset(dataset_ref)
+        dataset.location = location
+        dataset.default_table_expiration_ms = SANDBOX_EXPIRATION_MS
+        dataset.default_partition_expiration_ms = SANDBOX_EXPIRATION_MS
+        client.create_dataset(dataset, exists_ok=True)
+        print(f"Created dataset {dataset_ref} with 50-day default table and partition expiration.")
+        return
+
+    needs_update = (
+        not dataset.default_table_expiration_ms
+        or dataset.default_table_expiration_ms > SANDBOX_EXPIRATION_MS
+        or not dataset.default_partition_expiration_ms
+        or dataset.default_partition_expiration_ms > SANDBOX_EXPIRATION_MS
+    )
+    if needs_update:
+        dataset.default_table_expiration_ms = SANDBOX_EXPIRATION_MS
+        dataset.default_partition_expiration_ms = SANDBOX_EXPIRATION_MS
+        client.update_dataset(dataset, ["default_table_expiration_ms", "default_partition_expiration_ms"])
+        print(f"Updated dataset {dataset_ref} default table & partition expiration to 50 days.")
+
+    # Remove any legacy pre-Sandbox tables/views lacking expiration (< 60 days) so dbt build --full-refresh recreates them cleanly
+    exp_limit = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=59)
+    for item in client.list_tables(dataset_ref):
+        tbl_ref = f"{dataset_ref}.{item.table_id}"
+        tbl = client.get_table(tbl_ref)
+        if tbl.expires is None or tbl.expires > exp_limit:
+            client.delete_table(tbl_ref, not_found_ok=True)
+            print(f"Dropped legacy non-expiring relation {tbl_ref} for Sandbox compatibility.")
 
 
 def generate_and_load_bronze_data(dataset_id="bronze", num_profiles=1000, num_ratings=5000, num_redemptions=1500):
@@ -21,10 +61,10 @@ def generate_and_load_bronze_data(dataset_id="bronze", num_profiles=1000, num_ra
             {
                 "first_name": fake.first_name(),
                 "last_name": fake.last_name(),
-                "email": f"usr_{i}_{fake.email()}",  # <-- The patch: injected 'usr_{i}_'
+                "email": f"usr_{i}_{fake.email()}",
                 "dob": fake.date_of_birth(minimum_age=21, maximum_age=80),
             }
-            for i in range(num_profiles)  # <-- Uses the index 'i' from this loop
+            for i in range(num_profiles)
         ]
     )
 
@@ -34,7 +74,7 @@ def generate_and_load_bronze_data(dataset_id="bronze", num_profiles=1000, num_ra
         _loaded_at=load_timestamp,
     )[["cms_player_id", "first_name", "last_name", "email", "dob", "_loaded_at"]]
 
-    # 3. Build bronze.loyalty_members (70% of base profiles - creating intentional overlap)
+    # 3. Build bronze.loyalty_members (70% of base profiles - preserving email for intentional crossover overlap)
     loyalty_members = base_profiles.sample(frac=0.7, random_state=2).assign(
         member_no=lambda x: ["LOY" + str(i).zfill(5) for i in range(len(x))],
         tier=lambda x: np.random.choice(
@@ -91,6 +131,14 @@ def generate_and_load_bronze_data(dataset_id="bronze", num_profiles=1000, num_ra
 
     # Initialize BigQuery client
     client = bigquery.Client()
+
+    # Configure Sandbox-compatible default table expiration (< 60 days) on bronze and downstream dbt datasets
+    for ds in [dataset_id, "dbt_erd_nwr", "dbt_erd_nwr_silver", "dbt_erd_nwr_gold", "snapshots"]:
+        ensure_dataset_expiration(client, ds)
+
+    # Drop existing snapshot table before full-refresh dbt build so dbt snapshot uses CREATE TABLE (DDL) instead of MERGE (DML blocked in Sandbox)
+    client.delete_table(f"{client.project}.snapshots.snp_players", not_found_ok=True)
+
     tables = {
         "cms_players": cms_players,
         "loyalty_members": loyalty_members,
@@ -100,15 +148,22 @@ def generate_and_load_bronze_data(dataset_id="bronze", num_profiles=1000, num_ra
 
     print(f"Loading data directly into BigQuery dataset `{client.project}.{dataset_id}`...")
 
+    errors = []
     for table_name, df in tables.items():
         table_id = f"{client.project}.{dataset_id}.{table_name}"
-        job_config = bigquery.LoadJobConfig(write_disposition="WRITE_TRUNCATE")  # Replaces the table data on each run
+        job_config = bigquery.LoadJobConfig(write_disposition="WRITE_TRUNCATE")
         try:
+            # Remove pre-existing non-expiring table metadata if present so it inherits dataset expiration
+            client.delete_table(table_id, not_found_ok=True)
             job = client.load_table_from_dataframe(df, table_id, job_config=job_config)
-            job.result()  # Wait for the BQ job to complete
+            job.result()
             print(f"Successfully loaded {len(df)} rows into {table_id}")
         except Exception as e:
-            print(f"ERROR loading {table_id}: {e}")
+            print(f"ERROR loading {table_id}: {e}", file=sys.stderr)
+            errors.append((table_id, str(e)))
+
+    if errors:
+        raise RuntimeError(f"Failed to load {len(errors)} BigQuery table(s): {errors}")
 
 
 if __name__ == "__main__":

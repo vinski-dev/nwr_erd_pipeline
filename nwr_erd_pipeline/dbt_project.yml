@@ -18,6 +18,7 @@ snapshot-paths: ["snapshots"]
 
 models:
   nwr_erd_pipeline: # Replace with the actual project name from the top of your file
+    +hours_to_expiration: 1200
 
     # Your existing Silver configuration
     silver:
@@ -34,3 +35,7 @@ models:
     gold:
       +schema: gold
       +materialized: table
+
+snapshots:
+  nwr_erd_pipeline:
+    +hours_to_expiration: 1200
