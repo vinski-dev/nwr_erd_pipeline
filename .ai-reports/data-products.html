@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Products — NWR Resort &amp; Casino Analytics Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Bricolage Grotesque';
+    src: url('../.gemini/skills/quality/references/fonts/BricolageGrotesque-700.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../.gemini/skills/quality/references/fonts/JetBrainsMono-500.woff2') format('woff2');
+    font-weight: 500; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --bg: #14111f;
+    --bg-deep: #0d0b14;
+    --panel: #1c182b;
+    --panel-2: #241f37;
+    --panel-3: #2d2744;
+    --ink: #f0ecf9;
+    --ink-dim: #b4a9cf;
+    --muted: #766a94;
+    --line: #2e2846;
+    --line-2: #3b3358;
+    --brand-purple: #9d7fe8;
+    --brand-pink: #e56b93;
+    --ok: #3ec995;
+    --warn: #f0b449;
+    --bad: #f06575;
+    --blue: #5ea4f5;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background:
+      radial-gradient(900px 440px at 88% -8%, rgba(229,107,147,0.12), transparent 60%),
+      radial-gradient(800px 440px at 8% -5%, rgba(157,127,232,0.14), transparent 60%),
+      var(--bg);
+    color: var(--ink); font-family: var(--sans); font-size: 13px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 36px 28px 90px; }
+
+  .win {
+    background: var(--panel); border: 1px solid var(--line-2); border-radius: 14px;
+    box-shadow: 0 28px 70px rgba(5,3,12,0.65), 0 0 0 1px rgba(157,127,232,0.08);
+    overflow: hidden;
+  }
+  .win-bar {
+    background: var(--bg-deep); border-bottom: 1px solid var(--line);
+    padding: 11px 16px; display: flex; align-items: center; gap: 14px;
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 11px; height: 11px; border-radius: 99px; display: inline-block; background: var(--line-2); }
+  .dots i:nth-child(1) { background: #f06575; }
+  .dots i:nth-child(2) { background: #f0b449; }
+  .dots i:nth-child(3) { background: #3ec995; }
+  .addr {
+    flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 7px;
+    padding: 5px 12px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-dim);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .addr .crumb { color: var(--muted); }
+  .addr .crumb b { color: var(--ink); font-weight: 600; }
+  .addr .crumb a { color: var(--brand-purple); cursor: pointer; text-decoration: none; }
+  .addr .crumb a:hover { text-decoration: underline; }
+  .win-body { padding: 22px 24px 28px; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fade .18s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+  .eyebrow {
+    color: var(--brand-purple); font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  h1 { font-family: var(--display); margin: 4px 0 0; font-size: 23px; font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-family: var(--display); margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink); }
+  .sub { color: var(--ink-dim); font-size: 12.5px; margin-top: 4px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 10.5px;
+    padding: 2px 8px; border-radius: 4px; border: 1px solid var(--line-2);
+    background: var(--panel-2); color: var(--ink-dim); white-space: nowrap;
+  }
+  .badge.ok     { color: var(--ok);   border-color: rgba(62,201,149,0.45); background: rgba(62,201,149,0.1); }
+  .badge.warn   { color: var(--warn); border-color: rgba(240,180,73,0.45); background: rgba(240,180,73,0.1); }
+  .badge.bad    { color: var(--bad);  border-color: rgba(240,101,117,0.45); background: rgba(240,101,117,0.12); }
+  .badge.purple { color: var(--brand-purple); border-color: rgba(157,127,232,0.45); background: rgba(157,127,232,0.12); }
+  .badge.pink   { color: var(--brand-pink);   border-color: rgba(229,107,147,0.45); background: rgba(229,107,147,0.12); }
+  .badge.blue   { color: var(--blue); border-color: rgba(94,164,245,0.45); background: rgba(94,164,245,0.12); }
+  .dot { width: 6px; height: 6px; border-radius: 99px; background: currentColor; display: inline-block; }
+
+  .back {
+    display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11.5px;
+    color: var(--ink-dim); background: var(--panel-2); border: 1px solid var(--line);
+    padding: 5px 11px; border-radius: 7px; cursor: pointer; margin-bottom: 14px;
+  }
+  .back:hover { color: var(--ink); border-color: var(--brand-purple); }
+
+  .mkt-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+  }
+  .search-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .search {
+    background: var(--bg-deep); border: 1px solid var(--line); border-radius: 8px;
+    padding: 7px 12px; color: var(--ink); font-family: var(--mono); font-size: 12px; width: 240px;
+  }
+  .search:focus { outline: none; border-color: var(--brand-purple); }
+  .chip {
+    font-family: var(--mono); font-size: 11px; padding: 6px 10px; border-radius: 7px;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--ink-dim); cursor: pointer;
+  }
+  .chip.active, .chip:hover { color: var(--ink); border-color: var(--brand-purple); background: rgba(157,127,232,0.14); }
+
+  .dp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .dp-card {
+    background: linear-gradient(180deg, var(--panel-2) 0%, rgba(28,24,43,0.9) 100%);
+    border: 1px solid var(--line); border-radius: 12px; padding: 16px 17px;
+    display: flex; flex-direction: column; gap: 11px;
+    cursor: pointer; transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+    position: relative; overflow: hidden;
+  }
+  .dp-card::before {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--brand-purple), var(--brand-pink));
+  }
+  .dp-card:hover {
+    transform: translateY(-2px); border-color: var(--brand-purple);
+    box-shadow: 0 12px 28px rgba(8,5,18,0.55);
+  }
+  .dp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .dp-domain { font-family: var(--mono); font-size: 10.5px; color: var(--brand-purple); text-transform: uppercase; letter-spacing: 0.1em; }
+  .dp-title { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--ink); margin: 0; }
+  .dp-desc { color: var(--ink-dim); font-size: 12.2px; line-height: 1.48; flex: 1; }
+  .dp-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    padding-top: 10px; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 11px;
+  }
+  .dp-stats div .k { color: var(--muted); font-size: 9.8px; text-transform: uppercase; display: block; }
+  .dp-stats div .v { color: var(--ink); font-weight: 600; }
+  .dp-foot { display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
+  .dp-cta { color: var(--brand-purple); font-weight: 600; }
+
+  .prod-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+  }
+  .prod-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+  .tabs {
+    display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 16px 0 18px;
+    overflow-x: auto;
+  }
+  .tab {
+    font-family: var(--mono); font-size: 11.8px; color: var(--ink-dim);
+    padding: 9px 14px; cursor: pointer; border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--ink); border-bottom-color: var(--brand-pink); font-weight: 600; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; animation: fade .14s ease-out; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box {
+    background: var(--bg-deep); border: 1px solid var(--line); border-radius: 10px; padding: 15px 16px;
+  }
+  .box p { margin: 0 0 9px; color: var(--ink-dim); font-size: 12.5px; }
+  .box p:last-child { margin-bottom: 0; }
+  .box ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-dim); font-size: 12.4px; }
+  .box li { margin-bottom: 5px; }
+  .box b { color: var(--ink); }
+
+  .kv { display: grid; grid-template-columns: 150px 1fr; row-gap: 7px; column-gap: 10px; font-size: 12.2px; }
+  .kv .k { color: var(--muted); font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
+  .kv .v { color: var(--ink); font-family: var(--mono); }
+
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+  table.tbl th, table.tbl td {
+    text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle;
+  }
+  table.tbl th {
+    color: var(--muted); font-weight: 600; font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: 0.08em; background: var(--bg-deep);
+  }
+  table.tbl tr.click { cursor: pointer; }
+  table.tbl tr.click:hover td { background: rgba(157,127,232,0.09); }
+  .mono { font-family: var(--mono); }
+  .num  { font-family: var(--mono); text-align: right !important; font-variant-numeric: tabular-nums; }
+  .tlink { color: var(--brand-purple); font-family: var(--mono); font-weight: 600; text-decoration: none; }
+  .tlink:hover { text-decoration: underline; }
+
+  pre.sql {
+    margin: 8px 0 0; padding: 12px 14px; background: #09070f; border: 1px solid var(--line);
+    border-radius: 8px; font-family: var(--mono); font-size: 11.5px; line-height: 1.55;
+    color: var(--ink); overflow-x: auto;
+  }
+  pre.sql .kw { color: var(--brand-pink); font-weight: 600; }
+  pre.sql .fn { color: var(--brand-purple); }
+  pre.sql .cm { color: var(--muted); font-style: italic; }
+  pre.sql .st { color: var(--ok); }
+
+  .q-title {
+    display: flex; align-items: center; justify-content: space-between;
+    font-weight: 600; color: var(--ink); font-size: 12.8px;
+  }
+
+  .lin {
+    display: grid; grid-template-columns: 1fr 40px 1.15fr 40px 1fr; gap: 8px; align-items: center; margin-top: 8px;
+  }
+  .lin-col { display: flex; flex-direction: column; gap: 8px; }
+  .lin-node {
+    background: var(--panel); border: 1px solid var(--line-2); border-radius: 9px;
+    padding: 10px 12px; font-family: var(--mono); font-size: 11.5px;
+  }
+  .lin-node.center {
+    border-color: var(--brand-purple);
+    background: linear-gradient(180deg, rgba(157,127,232,0.16), rgba(229,107,147,0.08));
+  }
+  .lin-node .ln-tier { font-size: 9.8px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.08em; }
+  .lin-node .ln-name { color: var(--ink); font-weight: 600; margin-top: 2px; }
+  .lin-node .ln-sub  { color: var(--ink-dim); font-size: 10.8px; margin-top: 2px; }
+  .lin-arr { text-align: center; color: var(--brand-purple); font-family: var(--mono); font-size: 16px; }
+
+  code {
+    font-family: var(--mono); font-size: 11.5px; background: var(--panel);
+    padding: 1px 5px; border-radius: 4px; color: var(--ink); border: 1px solid var(--line);
+  }
+
+  @media (max-width: 980px) {
+    .dp-grid, .grid-2, .grid-2-eq, .lin { grid-template-columns: 1fr; }
+    .lin-arr { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="win">
+    <div class="win-bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="addr">
+        <span class="crumb" id="crumb"><b>catalog.nwr-resort.internal</b> / data-products</span>
+        <span class="mono" style="font-size:10.8px;color:var(--ok)">● BigQuery US · dbt_erd_nwr_gold &amp; silver · 34/34 checks pass</span>
+      </div>
+    </div>
+
+    <div class="win-body">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1 : DATA PRODUCT MARKETPLACE                         -->
+      <!-- ========================================================= -->
+      <section class="view active" id="vMarket">
+        <div class="mkt-head">
+          <div>
+            <div class="eyebrow">NWR Resort &amp; Casino · Data Product Catalog</div>
+            <h1>Published Data Products</h1>
+            <div class="sub">Certified Gold and Silver data products with enforced dbt tests, SLAs, semantic definitions, and ODCS v3.1.0 contracts.</div>
+          </div>
+          <div class="search-bar">
+            <input class="search" id="qSearch" type="search" placeholder="Filter products, tables, metrics…" oninput="filterCards()">
+            <span class="chip active" onclick="filterDomain('all', this)">All (3)</span>
+            <span class="chip" onclick="filterDomain('marketing', this)">Marketing &amp; ROI</span>
+            <span class="chip" onclick="filterDomain('gaming', this)">Casino Floor</span>
+            <span class="chip" onclick="filterDomain('identity', this)">Guest Identity</span>
+          </div>
+        </div>
+
+        <div class="dp-grid" id="dpGrid">
+
+          <!-- Product 1: Promotional Campaign Performance (Gold + CSV) -->
+          <article class="dp-card" data-domain="marketing" data-search="promotional campaign performance roi offer margin redemption cmp_001 cmp_002 cmp_003 cmp_004 mart_campaign_performance campaign_summary_failsafe" onclick="openProduct('campaign')">
+            <div class="dp-top">
+              <span class="dp-domain">Marketing &amp; Promotions · Gold</span>
+              <span class="badge warn"><i class="dot"></i>use with care · v1.2.0</span>
+            </div>
+            <h3 class="dp-title">Promotional Campaign ROI</h3>
+            <div class="dp-desc">
+              Redemption-grain promotional subsidy cost, attributed same-day casino coin-in, theoretical win, and net campaign margin across <code>CMP_001</code>–<code>CMP_004</code>, plus the executive dashboard failsafe extract.
+            </div>
+            <div class="dp-stats">
+              <div><span class="k">Tables</span><span class="v">1 mart + 1 CSV</span></div>
+              <div><span class="k">Daily SLA</span><span class="v">05:15 UTC</span></div>
+              <div><span class="k">Checks</span><span class="v" style="color:var(--ok)">6 / 6 PASS</span></div>
+            </div>
+            <div class="dp-foot">
+              <span>Owner: Marketing Analytics</span>
+              <span class="dp-cta">Open product →</span>
+            </div>
+          </article>
+
+          <!-- Product 2: Player Daily Gaming Summary (Gold + Silver Fact) -->
+          <article class="dp-card" data-domain="gaming" data-search="player daily gaming summary coin in theoretical win slots blackjack roulette baccarat mart_player_daily_summary fct_ratings" onclick="openProduct('daily')">
+            <div class="dp-top">
+              <span class="dp-domain">Casino Floor Telemetry · Gold</span>
+              <span class="badge ok"><i class="dot"></i>certified · v1.1.0</span>
+            </div>
+            <h3 class="dp-title">Player Daily Gaming Summary</h3>
+            <div class="dp-desc">
+              Date-partitioned daily player gaming activity (`total_coin_in`, `total_theoretical_win`) enriched with current hospitality loyalty tier, built from incremental casino floor ratings (`fct_ratings`).
+            </div>
+            <div class="dp-stats">
+              <div><span class="k">Tables</span><span class="v">2 (4,447d / 5k)</span></div>
+              <div><span class="k">Daily SLA</span><span class="v">05:15 UTC</span></div>
+              <div><span class="k">Checks</span><span class="v" style="color:var(--ok)">8 / 8 PASS</span></div>
+            </div>
+            <div class="dp-foot">
+              <span>Owner: Casino BI &amp; Telemetry</span>
+              <span class="dp-cta">Open product →</span>
+            </div>
+          </article>
+
+          <!-- Product 3: Unified Guest Identity Spine (Silver SCD2) -->
+          <article class="dp-card" data-domain="identity" data-search="unified guest identity spine dim_players snp_players int_player_identity_map crossover loyalty cms scd2" onclick="openProduct('identity')">
+            <div class="dp-top">
+              <span class="dp-domain">Master Data &amp; Identity · Silver</span>
+              <span class="badge ok"><i class="dot"></i>certified · v1.3.0</span>
+            </div>
+            <h3 class="dp-title">Unified Guest Identity (SCD2)</h3>
+            <div class="dp-desc">
+              Cross-system entity resolution linking 800 CMS casino players and 700 Hospitality Loyalty members into 937 distinct individuals (`563` Omni-Channel Crossovers) with SCD Type 2 history (`dim_players`).
+            </div>
+            <div class="dp-stats">
+              <div><span class="k">Tables</span><span class="v">3 (938 guests)</span></div>
+              <div><span class="k">Daily SLA</span><span class="v">05:10 UTC</span></div>
+              <div><span class="k">Checks</span><span class="v" style="color:var(--ok)">5 / 5 PASS</span></div>
+            </div>
+            <div class="dp-foot">
+              <span>Owner: Core Data Engineering</span>
+              <span class="dp-cta">Open product →</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2A : PROMOTIONAL CAMPAIGN ROI                        -->
+      <!-- ========================================================= -->
+      <section class="view" id="vProduct-campaign">
+        <button class="back" onclick="showMarket()">← Back to Data Product Catalog</button>
+
+        <div class="prod-head">
+          <div>
+            <div class="eyebrow">Data Product · urn:dp:nwr-data-platform:campaign-roi:v1</div>
+            <h1>Promotional Campaign ROI &amp; Attribution</h1>
+            <div class="sub">Evaluates promotional offer redemptions against same-day casino gaming volume and theoretical win across all active resort campaigns.</div>
+            <div class="prod-meta">
+              <span class="badge warn"><i class="dot"></i>use with care (attribution grain caveat)</span>
+              <span class="badge purple">v1.2.0</span>
+              <span class="badge">Dataset: dbt_erd_nwr_gold</span>
+              <span class="badge">SLA: Daily 05:15 UTC</span>
+              <span class="badge ok">Fresh today · 21:21 UTC (34/34 PASS)</span>
+              <span class="badge blue">Access: roles/bigquery.dataViewer</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs" data-group="campaign">
+          <div class="tab active" onclick="switchTab('campaign', 'ov', this)">Overview</div>
+          <div class="tab" onclick="switchTab('campaign', 'guide', this)">Consumer Guide</div>
+          <div class="tab" onclick="switchTab('campaign', 'model', this)">Data Model</div>
+          <div class="tab" onclick="switchTab('campaign', 'metrics', this)">Metrics (5)</div>
+          <div class="tab" onclick="switchTab('campaign', 'queries', this)">Starter Queries (4)</div>
+          <div class="tab" onclick="switchTab('campaign', 'quality', this)">Quality &amp; Freshness</div>
+          <div class="tab" onclick="switchTab('campaign', 'releases', this)">Releases &amp; Contract</div>
+        </div>
+
+        <!-- TAB: OVERVIEW -->
+        <div class="tab-pane active" id="campaign-ov">
+          <div class="grid-2">
+            <div class="box">
+              <h2>What this data product answers</h2>
+              <p>
+                <b>Promotional Campaign ROI</b> links hospitality promotional redemptions (<code>bronze.promo_redemptions</code> → <code>fct_campaign_redemption</code>) to daily casino gaming telemetry (<code>mart_player_daily_summary</code>) via the unified guest key <code>player_sk</code>.
+              </p>
+              <ul>
+                <li><b>Campaign profitability:</b> How much promotional subsidy (<code>$199,236.00</code> across 1,500 redemptions) was spent per campaign (<code>CMP_001</code>–<code>CMP_004</code>) versus attributed same-day theoretical win (<code>$37,252.32</code>)?</li>
+                <li><b>Trip gaming lift:</b> Which redemptions coincided with same-day casino floor play (233 redemptions generating <code>$635,229.52</code> in attributed <code>trip_coin_in</code>)?</li>
+                <li><b>Executive dashboard resilience:</b> Powers the Streamlit executive dashboard directly via BigQuery and automatically writes <code>data/campaign_summary_failsafe.csv</code> on every DAG run.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h2>Product Card</h2>
+              <div class="kv">
+                <div class="k">Product ID</div><div class="v">urn:dp:nwr-data-platform:campaign-roi</div>
+                <div class="k">Primary Table</div><div class="v">dbt_erd_nwr_gold.mart_campaign_performance</div>
+                <div class="k">Failsafe CSV</div><div class="v">data/campaign_summary_failsafe.csv</div>
+                <div class="k">Row Count</div><div class="v">1,500 redemptions (4 campaigns)</div>
+                <div class="k">Time Window</div><div class="v">Rolling 30 days (50-day Sandbox TTL)</div>
+                <div class="k">Refresh DAG</div><div class="v">nwr_end_to_end_campaign_pipeline</div>
+                <div class="k">Owner</div><div class="v">Marketing Analytics &amp; Data Eng</div>
+                <div class="k">PII Level</div><div class="v" style="color:var(--ok)">Pseudonymized (player_sk, cms_player_id)</div>
+              </div>
+            </div>
+          </div>
+
+          <h2 style="margin-top:20px;">Published Tables &amp; Artifacts (click any table to inspect columns, lineage &amp; semantics)</h2>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Table / Artifact</th>
+                <th>Role</th>
+                <th>Grain</th>
+                <th class="num">Rows</th>
+                <th>Key Columns</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="click" onclick="openTable('mart_campaign_performance', 'campaign')">
+                <td><span class="tlink">dbt_erd_nwr_gold.mart_campaign_performance</span></td>
+                <td><span class="badge purple">Gold Fact Mart</span></td>
+                <td>1 row per redemption (<code>sk_redemption_id</code>)</td>
+                <td class="num">1,500</td>
+                <td class="mono">sk_redemption_id, campaign_id, player_sk, redemption_date</td>
+                <td><span class="badge warn">use with care · 6/6 tests</span></td>
+              </tr>
+              <tr class="click" onclick="openTable('fct_campaign_redemption', 'campaign')">
+                <td><span class="tlink">dbt_erd_nwr_silver.fct_campaign_redemption</span></td>
+                <td><span class="badge">Silver Incremental Fact</span></td>
+                <td>1 row per redemption event (partitioned by day)</td>
+                <td class="num">1,500</td>
+                <td class="mono">sk_redemption_id, player_sk, sk_campaign_id, redemption_date</td>
+                <td><span class="badge ok">certified · 5/5 tests</span></td>
+              </tr>
+              <tr class="click" onclick="openTable('mart_player_daily_summary', 'campaign')">
+                <td><span class="tlink">dbt_erd_nwr_gold.mart_player_daily_summary</span></td>
+                <td><span class="badge purple">Upstream Daily Rollup</span></td>
+                <td>1 row per <code>player_sk</code> × <code>play_date</code></td>
+                <td class="num">4,447</td>
+                <td class="mono">player_sk, play_date, loyalty_tier, total_coin_in</td>
+                <td><span class="badge warn">contains PII names</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TAB: CONSUMER GUIDE -->
+        <div class="tab-pane" id="campaign-guide">
+          <div class="grid-2-eq">
+            <div class="box">
+              <h2>How to query this product safely</h2>
+              <ul>
+                <li><b>Grain:</b> One row per promotional offer redemption (<code>sk_redemption_id</code>). Every row represents a distinct redemption event from <code>bronze.promo_redemptions</code>.</li>
+                <li><b>Joining to player attributes:</b> Join to <code>dbt_erd_nwr_silver.dim_players</code> on <code>player_sk</code> with <code>WHERE is_current = TRUE</code> (or join on <code>redemption_date BETWEEN valid_from AND COALESCE(valid_to, CURRENT_TIMESTAMP())</code> for point-in-time tier analysis).</li>
+                <li><b>Same-day attribution window:</b> <code>trip_coin_in</code> and <code>trip_theoretical_win</code> are joined from <code>mart_player_daily_summary</code> where <code>CAST(redemption_date AS DATE) = play_date</code>. Play on adjacent days of a multi-day hotel stay is not included in <code>trip_coin_in</code>.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h2>Known limitations &amp; multi-redemption caveat</h2>
+              <ul>
+                <li><b>Same-day multiple redemptions (16 player-days):</b> When a guest redeems 2 offers on the same calendar date (32 redemption rows), the <code>LEFT JOIN</code> to <code>mart_player_daily_summary</code> attaches that day's <code>total_coin_in</code> to both redemptions. Summing <code>trip_coin_in</code> directly yields <code>$635,229.52</code>, whereas deduplicated player-day coin-in on redemption days is <code>$617,560.48</code> (a <code>+$17,669.04</code> fan-out). See Starter Query #3 for the deduplicated query pattern.</li>
+                <li><b>Non-Gaming Loyalty redemptions (306 rows):</b> 137 loyalty members have no CMS casino account (<code>cms_player_id IS NULL</code>). Their 306 redemptions (<code>$40,644.14</code> in offers) always have <code>trip_coin_in = 0</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: DATA MODEL -->
+        <div class="tab-pane" id="campaign-model">
+          <div class="box">
+            <h2>Entity-Relationship Diagram — Promotional Campaign ROI</h2>
+            <svg viewBox="0 0 980 230" aria-label="Campaign Performance Data Model Diagram">
+              <!-- Box 1: fct_campaign_redemption -->
+              <rect x="20" y="30" width="275" height="170" rx="10" fill="#1c182b" stroke="#3b3358"/>
+              <text x="36" y="55" fill="#9d7fe8" font-family="JetBrains Mono" font-size="10">SILVER FACT (PARTITIONED)</text>
+              <text x="36" y="74" fill="#f0ecf9" font-family="Bricolage Grotesque" font-size="14" font-weight="700">fct_campaign_redemption</text>
+              <text x="36" y="98" fill="#3ec995" font-family="JetBrains Mono" font-size="11">PK sk_redemption_id (STRING)</text>
+              <text x="36" y="116" fill="#b4a9cf" font-family="JetBrains Mono" font-size="11">FK player_sk (STRING)</text>
+              <text x="36" y="134" fill="#b4a9cf" font-family="JetBrains Mono" font-size="11">   campaign_id (CMP_001..004)</text>
+              <text x="36" y="152" fill="#b4a9cf" font-family="JetBrains Mono" font-size="11">   redemption_date (TIMESTAMP)</text>
+              <text x="36" y="170" fill="#b4a9cf" font-family="JetBrains Mono" font-size="11">   offer_amount (FLOAT64)</text>
+
+              <!-- Box 2: mart_campaign_performance -->
+              <rect x="355" y="20" width="290" height="190" rx="10" fill="#241f37" stroke="#e56b93" stroke-width="1.6"/>
+              <text x="371" y="45" fill="#e56b93" font-family="JetBrains Mono" font-size="10">GOLD MART (1,500 ROWS)</text>
+              <text x="371" y="64" fill="#f0ecf9" font-family="Bricolage Grotesque" font-size="15" font-weight="700">mart_campaign_performance</text>
+              <text x="371" y="88" fill="#3ec995" font-family="JetBrains Mono" font-size="11">PK sk_redemption_id (STRING)</text>
+              <text x="371" y="106" fill="#b4a9cf" font-family="JetBrains Mono" font-size="11">FK player_sk / cms_player_id</text>
+              <text x="371" y="124" fill="#b4a9cf" font-family="JetBrains Mono" font-size="11">   campaign_id / redemption_date</text>
+              <text x="371" y="142" fill="#f0ecf9" font-family="JetBrains Mono" font-size="11">   offer_amount ($199,236.00)</text>
+              <text x="371" y="160" fill="#f0ecf9" font-family="JetBrains Mono" font-size="11">   trip_coin_in ($635,229.52)</text>
+              <text x="371" y="178" fill="#f0ecf9" font-family="JetBrains Mono" font-size="11">   trip_theoretical_win ($37,252.32)</text>
+              <text x="371" y="196" fill="#f0b449" font-family="JetBrains Mono" font-size="11">   campaign_net_margin (-$161,983.68)</text>
+
+              <!-- Box 3: mart_player_daily_summary -->
+              <rect x="700" y="30" width="260" height="170" rx="10" fill="#1c182b" stroke="#3b3358"/>
+              <text x="716" y="55" fill="#9d7fe8" font-family="JetBrains Mono" font-size="10">GOLD DAILY ROLLUP (4,447 ROWS)</text>
+              <text x="716" y="74" fill="#f0ecf9" font-family="Bricolage Grotesque" font-size="14" font-weight="700">mart_player_daily_summary</text>
+              <text x="716" y="98" fill="#3ec995" font-family="JetBrains Mono" font-size="11">PK player_sk + play_date</text>
+              <text x="716" y="116" fill="#b4a9cf" font-family="JetBrains Mono" font-size="11">   loyalty_tier (Classic..Platinum)</text>
+              <text x="716" y="134" fill="#b4a9cf" font-family="JetBrains Mono" font-size="11">   total_coin_in ($12,612,543.87)</text>
+              <text x="716" y="152" fill="#b4a9cf" font-family="JetBrains Mono" font-size="11">   total_theoretical_win ($781,686.76)</text>
+              <text x="716" y="170" fill="#f0b449" font-family="JetBrains Mono" font-size="11">   first_name, last_name (PII)</text>
+
+              <!-- Connectors -->
+              <line x1="295" y1="115" x2="355" y2="115" stroke="#9d7fe8" stroke-width="1.6"/>
+              <text x="325" y="107" fill="#b4a9cf" font-family="JetBrains Mono" font-size="10" text-anchor="middle">1 : 1</text>
+
+              <line x1="645" y1="115" x2="700" y2="115" stroke="#e56b93" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <text x="672" y="107" fill="#e56b93" font-family="JetBrains Mono" font-size="10" text-anchor="middle">N : 1</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- TAB: METRICS -->
+        <div class="tab-pane" id="campaign-metrics">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Metric Name</th>
+                <th>Business Definition</th>
+                <th>Canonical SQL Formula</th>
+                <th class="num">Current Total (30d)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><b>total_offer_spend</b></td>
+                <td>Total promotional dollar value redeemed across campaigns.</td>
+                <td class="mono"><code>ROUND(SUM(offer_amount), 2)</code></td>
+                <td class="num">$199,236.00</td>
+              </tr>
+              <tr>
+                <td class="mono"><b>attributed_trip_coin_in</b></td>
+                <td>Same-day casino coin-in attributed to redemption rows.</td>
+                <td class="mono"><code>ROUND(SUM(trip_coin_in), 2)</code></td>
+                <td class="num">$635,229.52</td>
+              </tr>
+              <tr>
+                <td class="mono"><b>dedup_redemption_day_coin_in</b></td>
+                <td>Distinct player-day coin-in on redemption dates (removes multi-redemption fan-out).</td>
+                <td class="mono"><code>SUM(MAX(trip_coin_in)) OVER (player_sk, DATE(redemption_date))</code></td>
+                <td class="num">$617,560.48</td>
+              </tr>
+              <tr>
+                <td class="mono"><b>attributed_theoretical_win</b></td>
+                <td>Same-day theoretical casino hold (`coin_in * house_edge`) on redemption dates.</td>
+                <td class="mono"><code>ROUND(SUM(trip_theoretical_win), 2)</code></td>
+                <td class="num">$37,252.32</td>
+              </tr>
+              <tr>
+                <td class="mono"><b>campaign_net_margin / margin_roi</b></td>
+                <td>Net gaming profit after deducting promotional offer cost (`theo_win - offer_amount`).</td>
+                <td class="mono"><code>SUM(campaign_net_margin) / NULLIF(SUM(offer_amount), 0)</code></td>
+                <td class="num">-$161,983.68 (-81.3%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TAB: STARTER QUERIES -->
+        <div class="tab-pane" id="campaign-queries">
+          <div class="grid-2-eq">
+            <div class="box">
+              <div class="q-title"><span>1. Executive Campaign ROI Summary (matches failsafe CSV)</span><span class="badge ok">Verified</span></div>
+              <pre class="sql"><span class="kw">SELECT</span>
+  campaign_id,
+  <span class="fn">COUNT</span>(sk_redemption_id) <span class="kw">AS</span> total_redemptions,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(offer_amount), 2) <span class="kw">AS</span> total_offer_spend,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(trip_coin_in), 2) <span class="kw">AS</span> attributed_coin_in,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(trip_theoretical_win), 2) <span class="kw">AS</span> attributed_theo_win,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(campaign_net_margin), 2) <span class="kw">AS</span> net_profit_margin,
+  <span class="fn">ROUND</span>(<span class="fn">SAFE_DIVIDE</span>(<span class="fn">SUM</span>(campaign_net_margin), <span class="fn">SUM</span>(offer_amount)), 2) <span class="kw">AS</span> margin_roi
+<span class="kw">FROM</span> `nwr-data-platform.dbt_erd_nwr_gold.mart_campaign_performance`
+<span class="kw">GROUP BY</span> campaign_id
+<span class="kw">ORDER BY</span> net_profit_margin <span class="kw">DESC</span>;</pre>
+            </div>
+
+            <div class="box">
+              <div class="q-title"><span>2. Deduplicated Player-Day Attribution (removes fan-out)</span><span class="badge purple">Recommended</span></div>
+              <pre class="sql"><span class="kw">WITH</span> player_day <span class="kw">AS</span> (
+  <span class="kw">SELECT</span>
+    player_sk,
+    <span class="fn">CAST</span>(redemption_date <span class="kw">AS</span> DATE) <span class="kw">AS</span> redeem_day,
+    <span class="fn">COUNT</span>(*) <span class="kw">AS</span> redemptions_on_day,
+    <span class="fn">SUM</span>(offer_amount) <span class="kw">AS</span> day_offer_spend,
+    <span class="fn">MAX</span>(trip_coin_in) <span class="kw">AS</span> dedup_day_coin_in,
+    <span class="fn">MAX</span>(trip_theoretical_win) <span class="kw">AS</span> dedup_day_theo_win
+  <span class="kw">FROM</span> `nwr-data-platform.dbt_erd_nwr_gold.mart_campaign_performance`
+  <span class="kw">GROUP BY</span> 1, 2
+)
+<span class="kw">SELECT</span>
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(day_offer_spend), 2) <span class="kw">AS</span> total_offer_spend,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(dedup_day_coin_in), 2) <span class="kw">AS</span> dedup_coin_in,
+  <span class="fn">ROUND</span>(<span class="fn">SUM</span>(dedup_day_theo_win - day_offer_spend), 2) <span class="kw">AS</span> true_net_margin
+<span class="kw">FROM</span> player_day;</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: QUALITY -->
+        <div class="tab-pane" id="campaign-quality">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>dbt Test Name</th>
+                <th>Column</th>
+                <th>Assertion</th>
+                <th>Latest Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">unique_mart_campaign_performance_sk_redemption_id</td>
+                <td class="mono">sk_redemption_id</td>
+                <td>Every redemption row has a unique surrogate key</td>
+                <td><span class="badge ok">PASS (1,500 distinct)</span></td>
+              </tr>
+              <tr>
+                <td class="mono">not_null_mart_campaign_performance_sk_redemption_id</td>
+                <td class="mono">sk_redemption_id</td>
+                <td>Primary key is never null</td>
+                <td><span class="badge ok">PASS (0 nulls)</span></td>
+              </tr>
+              <tr>
+                <td class="mono">relationships_mart_campaign_performance_player_sk</td>
+                <td class="mono">player_sk</td>
+                <td>Every `player_sk` exists in `dim_players`</td>
+                <td><span class="badge ok">PASS (0 orphans)</span></td>
+              </tr>
+              <tr>
+                <td class="mono">dbt_expectations...offer_amount_between</td>
+                <td class="mono">offer_amount</td>
+                <td>`offer_amount &gt;= 0` (`$10.06` to `$249.80`)</td>
+                <td><span class="badge ok">PASS</span></td>
+              </tr>
+              <tr>
+                <td class="mono">dbt_expectations...trip_coin_in_between</td>
+                <td class="mono">trip_coin_in</td>
+                <td>`trip_coin_in &gt;= 0` (`$0.00` to `$8,504.47`)</td>
+                <td><span class="badge ok">PASS</span></td>
+              </tr>
+              <tr>
+                <td class="mono">dbt_expectations...campaign_net_margin_type_list</td>
+                <td class="mono">campaign_net_margin</td>
+                <td>Physical type is `FLOAT64` or `NUMERIC`</td>
+                <td><span class="badge ok">PASS (FLOAT64)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TAB: RELEASES & CONTRACT -->
+        <div class="tab-pane" id="campaign-releases">
+          <div class="grid-2-eq">
+            <div class="box">
+              <h2>Release History</h2>
+              <ul>
+                <li><b>v1.2.0 (2026-11-28):</b> Restored cross-system email spine in generator (563 crossover players), added `+hours_to_expiration: 1200` for BigQuery Sandbox compliance, and refreshed `campaign_summary_failsafe.csv`.</li>
+                <li><b>v1.1.0 (2026-10-20):</b> Added `dbt_expectations` range and type tests on `offer_amount`, `trip_coin_in`, and `campaign_net_margin`.</li>
+                <li><b>v1.0.0 (2026-10-19):</b> Initial Gold mart release joining `fct_campaign_redemption` and `mart_player_daily_summary`.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h2>Consumer SLA &amp; Contract</h2>
+              <div class="kv">
+                <div class="k">Delivery Schedule</div><div class="v">Daily at 05:00 UTC (ready by 05:15 UTC)</div>
+                <div class="k">Retention Policy</div><div class="v">50 days table TTL (BigQuery Sandbox limit)</div>
+                <div class="k">Deprecation Notice</div><div class="v">14 days prior notice for breaking changes</div>
+                <div class="k">Source Contract</div><div class="v">.ai-reports/bronze.odcs.yaml</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2B : PLAYER DAILY GAMING SUMMARY                     -->
+      <!-- ========================================================= -->
+      <section class="view" id="vProduct-daily">
+        <button class="back" onclick="showMarket()">← Back to Data Product Catalog</button>
+        <div class="prod-head">
+          <div>
+            <div class="eyebrow">Data Product · urn:dp:nwr-data-platform:player-daily-gaming:v1</div>
+            <h1>Player Daily Gaming Summary</h1>
+            <div class="sub">Partitioned daily casino floor gaming aggregation (`total_coin_in`, `total_theoretical_win`) enriched with player profile and loyalty tier.</div>
+            <div class="prod-meta">
+              <span class="badge ok"><i class="dot"></i>certified (reconciles 100% with fct_ratings)</span>
+              <span class="badge warn">Contains PII (first_name, last_name)</span>
+              <span class="badge purple">v1.1.0</span>
+              <span class="badge">4,447 player-days · $12,612,543.87 coin-in</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px;">
+          <div class="box">
+            <h2>Overview &amp; Reconciliation Guarantee</h2>
+            <p>
+              Aggregates `dbt_erd_nwr_silver.fct_ratings` (5,000 rating sessions across `Slots`, `Blackjack`, `Roulette`, `Baccarat`) to the `(player_sk, play_date)` grain and joins current guest attributes from `dim_players` (`is_current = TRUE`).
+            </p>
+            <ul>
+              <li><b>100% Rollup Reconciliation:</b> Total `total_coin_in` (`$12,612,543.87`) and `total_theoretical_win` (`$781,686.76`) match `fct_ratings` and `bronze.cms_ratings` to the cent (`$0.00` variance).</li>
+              <li><b>Partitioning &amp; Clustering:</b> Partitioned by `play_date` (`partition_expiration_days = 50`) and clustered by `loyalty_tier, player_sk`. Always include a `WHERE play_date &gt;= ...` filter to minimize bytes scanned.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h2>Tables in this Product (click to inspect)</h2>
+            <table class="tbl">
+              <thead>
+                <tr><th>Table</th><th>Layer</th><th class="num">Rows</th></tr>
+              </thead>
+              <tbody>
+                <tr class="click" onclick="openTable('mart_player_daily_summary', 'daily')">
+                  <td><span class="tlink">mart_player_daily_summary</span></td>
+                  <td><span class="badge purple">Gold Mart</span></td>
+                  <td class="num">4,447</td>
+                </tr>
+                <tr class="click" onclick="openTable('fct_ratings', 'daily')">
+                  <td><span class="tlink">fct_ratings</span></td>
+                  <td><span class="badge">Silver Fact</span></td>
+                  <td class="num">5,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2C : UNIFIED GUEST IDENTITY SPINE                    -->
+      <!-- ========================================================= -->
+      <section class="view" id="vProduct-identity">
+        <button class="back" onclick="showMarket()">← Back to Data Product Catalog</button>
+        <div class="prod-head">
+          <div>
+            <div class="eyebrow">Data Product · urn:dp:nwr-data-platform:guest-identity-spine:v1</div>
+            <h1>Unified Guest Identity Spine (SCD Type 2)</h1>
+            <div class="sub">Cross-system identity resolution joining Casino Management (`cms_players`) and Hospitality Loyalty (`loyalty_members`) into a single master `player_sk`.</div>
+            <div class="prod-meta">
+              <span class="badge ok"><i class="dot"></i>certified · 5/5 checks PASS</span>
+              <span class="badge purple">v1.3.0</span>
+              <span class="badge">938 rows (563 crossover · 237 casino-only · 137 loyalty-only · 1 sentinel)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px;">
+          <div class="box">
+            <h2>How Identity Resolution Works</h2>
+            <ul>
+              <li><b>Full Outer Email Spine (`int_player_identity_map`):</b> Joins `stg_cms_players` (800) and `stg_loyalty_members` (700) on normalized email (`LOWER(TRIM(email))`), generating a deterministic surrogate key `player_sk` from `COALESCE(cms_player_id, member_no)`.</li>
+              <li><b>SCD Type 2 History (`snapshots.snp_players` → `dim_players`):</b> Tracks changes to `loyalty_tier` and contact details over time (`valid_from`, `valid_to`, `is_current`) and enriches each guest with lifetime gaming metrics (`lifetime_coin_in`, `total_ratings_count`, `guest_segment`).</li>
+              <li><b>Segment Breakdown:</b> `Omni-Channel Crossover` (`563` guests), `Casino Only` (`237` guests), `Non-Gaming Loyalty` (`137` guests), and `Unassigned` (`1` sentinel row `UNKNOWN_PLAYER`).</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h2>Tables in this Product (click to inspect)</h2>
+            <table class="tbl">
+              <thead>
+                <tr><th>Table</th><th>Layer</th><th class="num">Rows</th></tr>
+              </thead>
+              <tbody>
+                <tr class="click" onclick="openTable('dim_players', 'identity')">
+                  <td><span class="tlink">dbt_erd_nwr_silver.dim_players</span></td>
+                  <td><span class="badge">Silver SCD2 Dim</span></td>
+                  <td class="num">938</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3 : TABLE DEEP-DIVE INSPECTOR                        -->
+      <!-- ========================================================= -->
+      <section class="view" id="vTable">
+        <button class="back" id="tBack" onclick="backToProduct()">← Back to Product</button>
+        <div class="prod-head">
+          <div>
+            <div class="eyebrow" id="tEyebrow">TABLE INSPECTOR</div>
+            <h1 id="tTitle" class="mono">dbt_erd_nwr_gold.mart_campaign_performance</h1>
+            <div class="sub" id="tDesc">Table description</div>
+            <div class="prod-meta" id="tBadges"></div>
+          </div>
+        </div>
+
+        <div class="tabs" data-group="tbl">
+          <div class="tab active" onclick="switchTab('tbl', 'meta', this)">Schema &amp; Metadata</div>
+          <div class="tab" onclick="switchTab('tbl', 'lineage', this)">Lineage</div>
+        </div>
+
+        <div class="tab-pane active" id="tbl-meta">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Column Name</th>
+                <th>Physical Type</th>
+                <th>Key / Role</th>
+                <th>Classification</th>
+                <th>Verified Description</th>
+              </tr>
+            </thead>
+            <tbody id="tCols"></tbody>
+          </table>
+        </div>
+
+        <div class="tab-pane" id="tbl-lineage">
+          <div class="box" id="tLineageBox"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentProduct = 'campaign';
+
+  const TABLES = {
+    mart_campaign_performance: {
+      eyebrow: 'GOLD FACT MART · nwr-data-platform.dbt_erd_nwr_gold.mart_campaign_performance',
+      title: 'dbt_erd_nwr_gold.mart_campaign_performance',
+      desc: 'Final campaign ROI mart evaluating promotional redemptions against attributed same-day player gaming activity (1,500 rows).',
+      badges: ['1,500 rows', '10 columns', '6/6 dbt tests PASS', '50-day Sandbox TTL'],
+      cols: [
+        [1, 'sk_redemption_id', 'STRING', 'PK', 'Internal', 'Primary key. Surrogate key inherited from fct_campaign_redemption.'],
+        [2, 'sk_campaign_id', 'STRING', 'FK', 'Internal', 'Surrogate campaign key generated from campaign_id.'],
+        [3, 'campaign_id', 'STRING', 'Dimension', 'Internal', 'Natural campaign code (CMP_001, CMP_002, CMP_003, CMP_004).'],
+        [4, 'redemption_date', 'TIMESTAMP', 'Dimension', 'Internal', 'UTC timestamp of the promotional offer redemption.'],
+        [5, 'player_sk', 'STRING', 'FK -> dim_players', 'Pseudonymous', 'Unified lifetime guest key linking to dim_players.player_sk.'],
+        [6, 'cms_player_id', 'STRING', 'Natural Key', 'Pseudonymous', 'Casino account ID (NULL for 306 Non-Gaming Loyalty redemptions).'],
+        [7, 'offer_amount', 'FLOAT64', 'Measure (USD)', 'Financial', 'Promotional subsidy cost in USD ($10.06 to $249.80; sum $199,236.00).'],
+        [8, 'trip_coin_in', 'FLOAT64', 'Measure (USD)', 'Financial', 'Same-day total coin-in joined from mart_player_daily_summary (sum $635,229.52).'],
+        [9, 'trip_theoretical_win', 'FLOAT64', 'Measure (USD)', 'Financial', 'Same-day theoretical casino win joined from mart_player_daily_summary (sum $37,252.32).'],
+        [10, 'campaign_net_margin', 'FLOAT64', 'Measure (USD)', 'Financial', 'Net campaign profit: trip_theoretical_win - offer_amount (sum -$161,983.68).']
+      ],
+      lineage: {
+        up: ['dbt_erd_nwr_silver.fct_campaign_redemption', 'dbt_erd_nwr_gold.mart_player_daily_summary'],
+        center: 'dbt_erd_nwr_gold.mart_campaign_performance',
+        down: ['data/campaign_summary_failsafe.csv', 'Streamlit Executive Dashboard (app.py)']
+      }
+    },
+    mart_player_daily_summary: {
+      eyebrow: 'GOLD DAILY ROLLUP · nwr-data-platform.dbt_erd_nwr_gold.mart_player_daily_summary',
+      title: 'dbt_erd_nwr_gold.mart_player_daily_summary',
+      desc: 'Daily aggregation of player casino floor activity partitioned by play_date and enriched with current loyalty tier (4,447 rows).',
+      badges: ['4,447 rows', '7 columns', 'Partitioned by play_date (50d expiry)', 'Contains PII names'],
+      cols: [
+        [1, 'player_sk', 'STRING', 'PK (part 1)', 'Pseudonymous', 'Master player key linking to dim_players.'],
+        [2, 'play_date', 'DATE', 'PK (part 2) · Partition', 'Internal', 'Calendar date of gaming activity (CAST(rating_ts AS DATE)).'],
+        [3, 'first_name', 'STRING', 'Attribute', 'PII (Direct)', 'Player legal first name from dim_players (requires masking for general BI).'],
+        [4, 'last_name', 'STRING', 'Attribute', 'PII (Direct)', 'Player legal last name from dim_players (requires masking for general BI).'],
+        [5, 'loyalty_tier', 'STRING', 'Cluster Key', 'Internal', 'Current loyalty tier (Classic, Silver, Gold, Platinum, or Unenrolled).'],
+        [6, 'total_coin_in', 'FLOAT64', 'Measure (USD)', 'Financial', 'Total gross wagered coin-in for the player on play_date (sum $12,612,543.87).'],
+        [7, 'total_theoretical_win', 'FLOAT64', 'Measure (USD)', 'Financial', 'Total theoretical casino win for the player on play_date (sum $781,686.76).']
+      ],
+      lineage: {
+        up: ['dbt_erd_nwr_silver.fct_ratings', 'dbt_erd_nwr_silver.dim_players'],
+        center: 'dbt_erd_nwr_gold.mart_player_daily_summary',
+        down: ['dbt_erd_nwr_gold.mart_campaign_performance']
+      }
+    },
+    fct_campaign_redemption: {
+      eyebrow: 'SILVER INCREMENTAL FACT · nwr-data-platform.dbt_erd_nwr_silver.fct_campaign_redemption',
+      title: 'dbt_erd_nwr_silver.fct_campaign_redemption',
+      desc: 'Incremental fact table (insert_overwrite on DAY(redemption_date)) capturing promotional offers redeemed by players (1,500 rows).',
+      badges: ['1,500 rows', '8 columns', '5/5 dbt tests PASS', 'Incremental insert_overwrite'],
+      cols: [
+        [1, 'sk_redemption_id', 'STRING', 'PK', 'Internal', 'Surrogate key generated from member_no, campaign_id, and redemption_ts.'],
+        [2, 'player_sk', 'STRING', 'FK -> dim_players', 'Pseudonymous', 'Master player key resolved via int_player_identity_map.'],
+        [3, 'cms_player_id', 'STRING', 'Attribute', 'Pseudonymous', 'Linked CMS casino account ID (present for 1,194 crossover redemptions).'],
+        [4, 'campaign_id', 'STRING', 'Attribute', 'Internal', 'Campaign identifier (CMP_001..CMP_004).'],
+        [5, 'sk_campaign_id', 'STRING', 'FK', 'Internal', 'Surrogate key for campaign_id.'],
+        [6, 'redemption_date', 'TIMESTAMP', 'Partition Key', 'Internal', 'UTC timestamp of offer redemption.'],
+        [7, 'offer_amount', 'FLOAT64', 'Measure (USD)', 'Financial', 'Dollar value of redeemed promotional offer ($199,236.00 total).'],
+        [8, 'source_loaded_at', 'TIMESTAMP', 'Audit', 'Internal', 'UTC ingestion timestamp from bronze.promo_redemptions._loaded_at.']
+      ],
+      lineage: {
+        up: ['dbt_erd_nwr.stg_promo_redemptions', 'dbt_erd_nwr.int_player_identity_map'],
+        center: 'dbt_erd_nwr_silver.fct_campaign_redemption',
+        down: ['dbt_erd_nwr_gold.mart_campaign_performance']
+      }
+    },
+    fct_ratings: {
+      eyebrow: 'SILVER INCREMENTAL FACT · nwr-data-platform.dbt_erd_nwr_silver.fct_ratings',
+      title: 'dbt_erd_nwr_silver.fct_ratings',
+      desc: 'Incremental fact table (merge on sk_rating_id) capturing casino floor ratings, coin-in, and theoretical win (5,000 rows).',
+      badges: ['5,000 rows', '9 columns', '5/5 tests + 1 unit test PASS', 'Incremental merge'],
+      cols: [
+        [1, 'sk_rating_id', 'STRING', 'PK', 'Internal', 'Surrogate key generated from cms_player_id, rating_ts, and game_type.'],
+        [2, 'player_sk', 'STRING', 'FK -> dim_players', 'Pseudonymous', 'Foreign key joining to dim_players lifetime master key.'],
+        [3, 'cms_player_id', 'STRING', 'Natural Key', 'Pseudonymous', 'Raw CMS player ID from bronze.cms_ratings.'],
+        [4, 'game_type', 'STRING', 'Dimension', 'Internal', 'Casino game category (Slots, Blackjack, Roulette, Baccarat).'],
+        [5, 'coin_in', 'FLOAT64', 'Measure (USD)', 'Financial', 'Gross wagered amount ($50.00 to $5,000.00; sum $12,612,543.87).'],
+        [6, 'house_edge', 'FLOAT64', 'Rate', 'Financial', 'Game theoretical hold rate (0.08 Slots, 0.015 table games).'],
+        [7, 'theoretical_win', 'FLOAT64', 'Measure (USD)', 'Financial', 'Calculated BI metric: coin_in * house_edge (sum $781,686.76).'],
+        [8, 'rating_ts', 'TIMESTAMP', 'Timestamp', 'Internal', 'UTC timestamp of rating session.'],
+        [9, 'source_loaded_at', 'TIMESTAMP', 'Audit', 'Internal', 'UTC ingestion timestamp from bronze.cms_ratings._loaded_at.']
+      ],
+      lineage: {
+        up: ['dbt_erd_nwr.stg_cms_ratings', 'dbt_erd_nwr.int_player_identity_map'],
+        center: 'dbt_erd_nwr_silver.fct_ratings',
+        down: ['dbt_erd_nwr_gold.mart_player_daily_summary', 'dbt_erd_nwr_silver.dim_players']
+      }
+    },
+    dim_players: {
+      eyebrow: 'SILVER SCD2 DIMENSION · nwr-data-platform.dbt_erd_nwr_silver.dim_players',
+      title: 'dbt_erd_nwr_silver.dim_players',
+      desc: 'SCD Type 2 dimension capturing historical and current profiles of all 937 resolved casino/loyalty guests plus 1 UNKNOWN_PLAYER sentinel.',
+      badges: ['938 rows', '18 columns', '5/5 tests PASS (incl. crossover guard)', 'SCD Type 2'],
+      cols: [
+        [1, 'player_sk', 'STRING', 'Master Key', 'Pseudonymous', 'Immutable lifetime master key for cross-functional CLV aggregation.'],
+        [2, 'player_version_sk', 'STRING', 'PK (SCD2 Version)', 'Internal', 'Unique primary key for each historical SCD2 version of a player.'],
+        [3, 'player_natural_key', 'STRING', 'Natural Key', 'Pseudonymous', 'COALESCE(cms_player_id, member_no).'],
+        [4, 'cms_player_id', 'STRING', 'Source Key', 'Pseudonymous', 'CMS casino account ID (present for 800 players).'],
+        [5, 'member_no', 'STRING', 'Source Key', 'Pseudonymous', 'Loyalty membership number (present for 700 members).'],
+        [6, 'first_name', 'STRING', 'Attribute', 'PII (Direct)', 'Guest first name.'],
+        [7, 'last_name', 'STRING', 'Attribute', 'PII (Direct)', 'Guest last name.'],
+        [8, 'email', 'STRING', 'Identity Join Key', 'PII (Direct)', 'Normalized email validated by regex test.'],
+        [9, 'dob', 'DATE', 'Attribute', 'PII (Quasi)', 'Guest date of birth.'],
+        [10, 'loyalty_tier', 'STRING', 'SCD2 Tracked', 'Internal', 'Classic, Silver, Gold, Platinum, or Unenrolled.'],
+        [11, 'enroll_date', 'DATE', 'Attribute', 'Internal', 'Loyalty program enrollment date.'],
+        [12, 'valid_from', 'TIMESTAMP', 'SCD2 Window', 'Internal', 'dbt_valid_from timestamp from snapshots.snp_players.'],
+        [13, 'valid_to', 'TIMESTAMP', 'SCD2 Window', 'Internal', 'dbt_valid_to timestamp (NULL for current version).'],
+        [14, 'is_current', 'BOOL', 'SCD2 Flag', 'Internal', 'TRUE when dbt_valid_to IS NULL.'],
+        [15, 'lifetime_coin_in', 'FLOAT64', 'Measure (USD)', 'Financial', 'Lifetime gross coin-in aggregated from fct_ratings.'],
+        [16, 'total_ratings_count', 'INT64', 'Measure', 'Internal', 'Lifetime rating session count from fct_ratings.'],
+        [17, 'is_gaming_active', 'BOOL', 'Flag', 'Internal', 'TRUE when lifetime_coin_in > 0.'],
+        [18, 'guest_segment', 'STRING', 'Segment', 'Internal', 'Omni-Channel Crossover (563), Casino Only (237), Non-Gaming Loyalty (137), Unassigned (1).']
+      ],
+      lineage: {
+        up: ['snapshots.snp_players', 'dbt_erd_nwr_silver.fct_ratings'],
+        center: 'dbt_erd_nwr_silver.dim_players',
+        down: ['dbt_erd_nwr_gold.mart_player_daily_summary', 'dbt_erd_nwr_gold.mart_campaign_performance']
+      }
+    }
+  };
+
+  function showMarket() {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('vMarket').classList.add('active');
+    document.getElementById('crumb').innerHTML = '<b>catalog.nwr-resort.internal</b> / data-products';
+  }
+
+  function openProduct(id) {
+    currentProduct = id;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('vProduct-' + id).classList.add('active');
+    document.getElementById('crumb').innerHTML =
+      '<a onclick="showMarket()">data-products</a> / <b>' + id + '</b>';
+  }
+
+  function openTable(tblKey, fromProd) {
+    if (fromProd) currentProduct = fromProd;
+    const t = TABLES[tblKey];
+    if (!t) return;
+    document.getElementById('tEyebrow').textContent = t.eyebrow;
+    document.getElementById('tTitle').textContent = t.title;
+    document.getElementById('tDesc').textContent = t.desc;
+    document.getElementById('tBadges').innerHTML = t.badges.map(b => '<span class="badge">' + b + '</span>').join('');
+    document.getElementById('tCols').innerHTML = t.cols.map(c => `
+      <tr>
+        <td class="num">${c[0]}</td>
+        <td class="mono"><b>${c[1]}</b></td>
+        <td class="mono">${c[2]}</td>
+        <td><span class="badge">${c[3]}</span></td>
+        <td><span class="badge ${c[4].includes('PII') ? 'warn' : 'ok'}">${c[4]}</span></td>
+        <td>${c[5]}</td>
+      </tr>
+    `).join('');
+    document.getElementById('tLineageBox').innerHTML = `
+      <h2>Upstream &amp; Downstream Lineage</h2>
+      <div class="lin">
+        <div class="lin-col">${t.lineage.up.map(u => `<div class="lin-node"><div class="ln-tier">Upstream</div><div class="ln-name">${u}</div></div>`).join('')}</div>
+        <div class="lin-arr">→</div>
+        <div class="lin-col"><div class="lin-node center"><div class="ln-tier">Inspected Table</div><div class="ln-name">${t.lineage.center}</div></div></div>
+        <div class="lin-arr">→</div>
+        <div class="lin-col">${t.lineage.down.map(d => `<div class="lin-node"><div class="ln-tier">Downstream</div><div class="ln-name">${d}</div></div>`).join('')}</div>
+      </div>
+    `;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('vTable').classList.add('active');
+    document.getElementById('crumb').innerHTML =
+      '<a onclick="showMarket()">data-products</a> / <a onclick="backToProduct()">' + currentProduct + '</a> / <b>' + tblKey + '</b>';
+  }
+
+  function backToProduct() {
+    openProduct(currentProduct);
+  }
+
+  function switchTab(group, pane, el) {
+    const parent = el.parentElement;
+    parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const sec = parent.parentElement;
+    sec.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.getElementById(group + '-' + pane).classList.add('active');
+  }
+
+  function filterDomain(dom, el) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.dp-card').forEach(card => {
+      card.style.display = (dom === 'all' || card.dataset.domain === dom) ? 'flex' : 'none';
+    });
+  }
+
+  function filterCards() {
+    const q = document.getElementById('qSearch').value.toLowerCase().trim();
+    document.querySelectorAll('.dp-card').forEach(card => {
+      card.style.display = (!q || card.dataset.search.includes(q)) ? 'flex' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

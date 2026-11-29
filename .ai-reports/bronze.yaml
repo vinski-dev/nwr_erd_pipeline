@@ -1,0 +1,102 @@
+source: bronze
+description: "Raw ingestion layer populated directly via Python API load scripts."
+
+tables:
+  - name: cms_players
+    description: "Raw casino player demographic profiles."
+    columns:
+      - name: cms_player_id
+        type: STRING
+        key: true
+        description: "The raw CMS player ID from the source system."
+      - name: first_name
+        type: STRING
+        description: ""
+      - name: last_name
+        type: STRING
+        description: ""
+      - name: email
+        type: STRING
+        description: ""
+      - name: dob
+        type: DATE
+        description: ""
+      - name: _loaded_at
+        type: TIMESTAMP
+        description: ""
+
+  - name: loyalty_members
+    description: "Raw hospitality and loyalty program member data."
+    columns:
+      - name: member_no
+        type: STRING
+        key: true
+        description: ""
+      - name: first_name
+        type: STRING
+        description: ""
+      - name: last_name
+        type: STRING
+        description: ""
+      - name: email
+        type: STRING
+        description: ""
+      - name: dob
+        type: DATE
+        description: ""
+      - name: tier
+        type: STRING
+        description: ""
+      - name: enroll_date
+        type: DATE
+        description: ""
+      - name: _loaded_at
+        type: TIMESTAMP
+        description: ""
+
+  - name: cms_ratings
+    description: "Raw gaming telemetry and coin-in ratings data."
+    columns:
+      - name: cms_player_id
+        type: STRING
+        key: true
+        description: "The raw CMS player ID from the source system."
+      - name: rating_ts
+        type: TIMESTAMP
+        key: true
+        description: ""
+      - name: game_type
+        type: STRING
+        key: true
+        description: ""
+      - name: coin_in
+        type: FLOAT64
+        description: ""
+      - name: house_edge
+        type: FLOAT64
+        description: ""
+      - name: _loaded_at
+        type: TIMESTAMP
+        description: ""
+
+  - name: promo_redemptions
+    description: "Raw promotional campaign redemption logs."
+    columns:
+      - name: campaign_id
+        type: STRING
+        key: true
+        description: ""
+      - name: member_no
+        type: STRING
+        key: true
+        description: ""
+      - name: redemption_ts
+        type: TIMESTAMP
+        key: true
+        description: ""
+      - name: offer_amount
+        type: FLOAT64
+        description: ""
+      - name: _loaded_at
+        type: TIMESTAMP
+        description: ""

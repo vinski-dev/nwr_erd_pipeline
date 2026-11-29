@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metric &amp; Table Reconciliation — NWR ERD Analytics Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Bricolage Grotesque';
+    src: url('../.gemini/skills/quality/references/fonts/BricolageGrotesque-700.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../.gemini/skills/quality/references/fonts/JetBrainsMono-500.woff2') format('woff2');
+    font-weight: 500; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --bg: #14111f;
+    --bg-deep: #0d0b14;
+    --panel: #1c182b;
+    --panel-2: #241f37;
+    --panel-3: #2d2744;
+    --ink: #f0ecf9;
+    --ink-dim: #b4a9cf;
+    --muted: #766a94;
+    --line: #2e2846;
+    --line-2: #3b3358;
+    --brand-purple: #9d7fe8;
+    --brand-pink: #e56b93;
+    --ok: #3ec995;
+    --warn: #f0b449;
+    --bad: #f06575;
+    --blue: #5ea4f5;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background:
+      radial-gradient(950px 460px at 88% -8%, rgba(229,107,147,0.12), transparent 60%),
+      radial-gradient(850px 460px at 8% -5%, rgba(157,127,232,0.14), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1460px; margin: 0 auto; padding: 28px 28px 80px; }
+
+  header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .brand-dot {
+    width: 11px; height: 11px; border-radius: 3px;
+    background: linear-gradient(135deg, var(--brand-purple), var(--brand-pink));
+    box-shadow: 0 0 14px rgba(229,107,147,0.45);
+  }
+  .eyebrow {
+    color: var(--brand-purple); font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  h1 {
+    font-family: var(--display); margin: 0; font-size: 27px; font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .sub { color: var(--ink-dim); font-size: 12.5px; margin-top: 6px; font-family: var(--mono); }
+
+  .meta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 7px 12px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-dim);
+  }
+  .pill b { color: var(--ink); font-weight: 600; }
+
+  .kpis {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 20px;
+  }
+  .kpi {
+    background: linear-gradient(180deg, var(--panel) 0%, rgba(28,24,43,0.72) 100%);
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    position: relative; overflow: hidden;
+  }
+  .kpi::before {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--brand-purple), var(--brand-pink));
+    opacity: 0.7;
+  }
+  .kpi .k { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+  .kpi .v { font-family: var(--display); font-size: 22px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+  .kpi .s { color: var(--ink-dim); font-size: 11.2px; margin-top: 2px; font-family: var(--mono); }
+
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 30px 0 12px; gap: 12px; flex-wrap: wrap;
+  }
+  .sec-head h2 {
+    font-family: var(--display); margin: 0; font-size: 15px; font-weight: 700;
+    letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sec-head h2::before {
+    content: ""; width: 4px; height: 14px; border-radius: 2px;
+    background: linear-gradient(180deg, var(--brand-purple), var(--brand-pink));
+    display: inline-block;
+  }
+  .sec-head .hint { color: var(--muted); font-family: var(--mono); font-size: 11.5px; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px; overflow: hidden;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+  table.tbl th, table.tbl td {
+    text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  table.tbl th {
+    color: var(--muted); font-weight: 600; font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: 0.08em; background: var(--bg-deep);
+  }
+  table.tbl tr:hover td { background: rgba(157,127,232,0.06); }
+  table.tbl tr.total td {
+    background: rgba(157,127,232,0.1); font-weight: 700; color: var(--ink);
+    border-top: 1px solid var(--line-2);
+  }
+  .num { font-family: var(--mono); text-align: right !important; font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--mono); }
+
+  .badge {
+    display: inline-block; font-family: var(--mono); font-size: 10.5px;
+    padding: 2px 7px; border-radius: 4px; border: 1px solid var(--line-2);
+    background: var(--panel-2); color: var(--ink-dim);
+  }
+  .badge.ok   { color: var(--ok);   border-color: rgba(62,201,149,0.45); background: rgba(62,201,149,0.1); }
+  .badge.warn { color: var(--warn); border-color: rgba(240,180,73,0.45); background: rgba(240,180,73,0.1); }
+  .badge.bad  { color: var(--bad);  border-color: rgba(240,101,117,0.45); background: rgba(240,101,117,0.12); }
+  .badge.purple { color: var(--brand-purple); border-color: rgba(157,127,232,0.45); background: rgba(157,127,232,0.12); }
+
+  .findings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .finding {
+    background: var(--panel); border: 1px solid var(--line);
+    border-left: 3px solid var(--brand-purple); border-radius: 10px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .finding.ok { border-left-color: var(--ok); }
+  .finding.warn { border-left-color: var(--warn); }
+  .finding .f-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .finding .f-title { font-weight: 600; color: var(--ink); font-size: 13.2px; }
+  .finding .f-body { color: var(--ink-dim); font-size: 12.3px; }
+
+  pre.sql {
+    margin: 8px 0 0; padding: 12px 14px; background: #09070f; border: 1px solid var(--line);
+    border-radius: 8px; font-family: var(--mono); font-size: 11.4px; line-height: 1.55;
+    color: var(--ink); overflow-x: auto;
+  }
+  code {
+    font-family: var(--mono); font-size: 11.3px; background: var(--bg-deep);
+    padding: 1px 5px; border-radius: 4px; color: var(--ink); border: 1px solid var(--line);
+  }
+
+  @media (max-width: 1080px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .grid-2, .findings { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="eyebrow">NWR Resort &amp; Casino · Source-to-Gold &amp; Dashboard Reconciliation</span>
+      </div>
+      <h1>Cross-Layer Metric &amp; Attribution Reconciliation</h1>
+      <div class="sub">Bronze (`promo_redemptions`, `cms_ratings`) ↔ Silver (`fct_campaign_redemption`, `fct_ratings`) ↔ Gold (`mart_campaign_performance`, `mart_player_daily_summary`) ↔ Dashboard CSV (`campaign_summary_failsafe.csv`)</div>
+    </div>
+    <div class="meta">
+      <div class="pill">Offer Spend Diff <b>$0.00 (0.00%)</b></div>
+      <div class="pill">Floor Rollup Diff <b>$0.00 (0.00%)</b></div>
+      <div class="pill">Attribution Residual <b>$0.00 unexplained</b></div>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k">Side A · Bronze/Silver Offers</div>
+      <div class="v" style="color:var(--ok)">$199,236.00</div>
+      <div class="s">1,500 redemptions · 4 campaigns</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Side B · Gold Mart &amp; CSV Offers</div>
+      <div class="v" style="color:var(--ok)">$199,236.00</div>
+      <div class="s">Diff (B - A): $0.00 (0.00%)</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Side A · Total Floor Coin-In</div>
+      <div class="v">$12,612,543.87</div>
+      <div class="s">5,000 ratings · 4,447 player-days</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Side B · Attributed Trip Coin-In</div>
+      <div class="v" style="color:var(--brand-purple)">$635,229.52</div>
+      <div class="s">233 matched redemptions (217 days)</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Multi-Redemption Fan-Out</div>
+      <div class="v" style="color:var(--warn)">+$17,669.04</div>
+      <div class="s">16 player-days w/ 2 redemptions</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Unexplained Variance</div>
+      <div class="v" style="color:var(--ok)">$0.00</div>
+      <div class="s">100% bridged to SQL line numbers</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: WATERFALL BRIDGE (COIN-IN & THEORETICAL WIN) -->
+  <div class="sec-head">
+    <h2>1. Casino Floor Coin-In &amp; Theoretical Win Bridge — From Silver Fact to Gold Campaign Attribution</h2>
+    <div class="hint">Explains the exact -$11,977,314.35 coin-in (-$744,434.44 theo win) difference between total floor activity and campaign-attributed trip activity [high]</div>
+  </div>
+  <div class="card">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Reconciliation Step / Slice</th>
+          <th>Table &amp; Code Reference</th>
+          <th class="num">Rating / Redemption Rows</th>
+          <th class="num">Distinct Player-Days</th>
+          <th class="num">Coin-In (USD)</th>
+          <th class="num">Theoretical Win (USD)</th>
+          <th class="num">% of Floor Coin-In</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Side A: Total Casino Floor Ratings</b></td>
+          <td class="mono">bronze.cms_ratings / dbt_erd_nwr_silver.fct_ratings</td>
+          <td class="num">5,000</td>
+          <td class="num">4,447</td>
+          <td class="num"><b>$12,612,543.87</b></td>
+          <td class="num"><b>$781,686.7600</b></td>
+          <td class="num">100.00%</td>
+          <td><span class="badge ok">Baseline</span></td>
+        </tr>
+        <tr>
+          <td><b>Intermediate Check: Daily Player Rollup</b></td>
+          <td class="mono">dbt_erd_nwr_gold.mart_player_daily_summary:L19-L26</td>
+          <td class="num">4,447</td>
+          <td class="num">4,447</td>
+          <td class="num"><b>$12,612,543.87</b></td>
+          <td class="num"><b>$781,686.7600</b></td>
+          <td class="num">100.00%</td>
+          <td><span class="badge ok">$0.00 diff vs Side A</span></td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;↳ <i>Less:</i> Unattributed Floor Play (Casino-Only &amp; Non-Redemption Days)</td>
+          <td class="mono">mart_campaign_performance.sql:L35-L37 (same-day join)</td>
+          <td class="num">-4,752 ratings</td>
+          <td class="num">-4,230 days</td>
+          <td class="num" style="color:var(--ink-dim)">-$11,994,983.39</td>
+          <td class="num" style="color:var(--ink-dim)">-$745,493.8518</td>
+          <td class="num">-95.10%</td>
+          <td><span class="badge">Expected scope exclusion</span></td>
+        </tr>
+        <tr>
+          <td><b>= Deduplicated Player-Day Play on Redemption Dates</b></td>
+          <td class="mono">217 distinct (player_sk, play_date) matching redemptions</td>
+          <td class="num">248 ratings</td>
+          <td class="num">217 days</td>
+          <td class="num"><b>$617,560.48</b></td>
+          <td class="num"><b>$36,192.9082</b></td>
+          <td class="num">4.90%</td>
+          <td><span class="badge purple">True 1:1 Daily Lift</span></td>
+        </tr>
+        <tr>
+          <td>&nbsp;&nbsp;↳ <i>Plus:</i> Same-Day Multi-Redemption Join Fan-Out (16 player-days × 2)</td>
+          <td class="mono">mart_campaign_performance.sql:L35 (N:1 LEFT JOIN)</td>
+          <td class="num">+16 redemptions</td>
+          <td class="num">16 dup days</td>
+          <td class="num" style="color:var(--warn)">+$17,669.04</td>
+          <td class="num" style="color:var(--warn)">+$1,059.4100</td>
+          <td class="num">+0.14%</td>
+          <td><span class="badge warn">N:1 Fan-out artifact</span></td>
+        </tr>
+        <tr class="total">
+          <td>Side B: Gold Campaign Mart &amp; Dashboard CSV Attributed Total</td>
+          <td class="mono">mart_campaign_performance / campaign_summary_failsafe.csv</td>
+          <td class="num">233 matched / 1,500</td>
+          <td class="num">233 row-days</td>
+          <td class="num">$635,229.52</td>
+          <td class="num">$37,252.3182</td>
+          <td class="num">5.04%</td>
+          <td><span class="badge ok">$0.00 residual variance</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 2: CAMPAIGN-BY-CAMPAIGN RECONCILIATION (BRONZE -> SILVER -> GOLD -> CSV) -->
+  <div class="sec-head">
+    <h2>2. Campaign-by-Campaign Reconciliation — Bronze vs Silver vs Gold vs Dashboard CSV</h2>
+    <div class="hint">Every campaign reconciles to $0.00 across all 4 layers</div>
+  </div>
+  <div class="card">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Campaign ID</th>
+          <th class="num">Bronze / Silver Rows</th>
+          <th class="num">Side A: Bronze Offer ($)</th>
+          <th class="num">Side B: Gold Mart Offer ($)</th>
+          <th class="num">Offer Diff (B - A)</th>
+          <th class="num">Gold Trip Coin-In ($)</th>
+          <th class="num">Gold Trip Theo Win ($)</th>
+          <th class="num">Gold Net Margin ($)</th>
+          <th class="num">CSV Failsafe Net Margin ($)</th>
+          <th class="num">CSV ROI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono"><b>CMP_003</b></td>
+          <td class="num">382</td>
+          <td class="num">$47,814.24</td>
+          <td class="num">$47,814.24</td>
+          <td class="num" style="color:var(--ok)">$0.00</td>
+          <td class="num">$206,183.05</td>
+          <td class="num">$11,998.9216</td>
+          <td class="num">-$35,815.3184</td>
+          <td class="num">-$35,815.3184</td>
+          <td class="num">-0.75</td>
+        </tr>
+        <tr>
+          <td class="mono"><b>CMP_001</b></td>
+          <td class="num">370</td>
+          <td class="num">$50,125.64</td>
+          <td class="num">$50,125.64</td>
+          <td class="num" style="color:var(--ok)">$0.00</td>
+          <td class="num">$153,508.79</td>
+          <td class="num">$9,416.1032</td>
+          <td class="num">-$40,709.5369</td>
+          <td class="num">-$40,709.5369</td>
+          <td class="num">-0.81</td>
+        </tr>
+        <tr>
+          <td class="mono"><b>CMP_004</b></td>
+          <td class="num">370</td>
+          <td class="num">$50,057.73</td>
+          <td class="num">$50,057.73</td>
+          <td class="num" style="color:var(--ok)">$0.00</td>
+          <td class="num">$167,174.31</td>
+          <td class="num">$9,750.2904</td>
+          <td class="num">-$40,307.4397</td>
+          <td class="num">-$40,307.4397</td>
+          <td class="num">-0.81</td>
+        </tr>
+        <tr>
+          <td class="mono"><b>CMP_002</b></td>
+          <td class="num">378</td>
+          <td class="num">$51,238.39</td>
+          <td class="num">$51,238.39</td>
+          <td class="num" style="color:var(--ok)">$0.00</td>
+          <td class="num">$108,363.37</td>
+          <td class="num">$6,087.0031</td>
+          <td class="num">-$45,151.3869</td>
+          <td class="num">-$45,151.3869</td>
+          <td class="num">-0.88</td>
+        </tr>
+        <tr class="total">
+          <td class="mono">TOTAL (ALL 4 CAMPAIGNS)</td>
+          <td class="num">1,500</td>
+          <td class="num">$199,236.00</td>
+          <td class="num">$199,236.00</td>
+          <td class="num" style="color:var(--ok)">$0.00 (0.00%)</td>
+          <td class="num">$635,229.52</td>
+          <td class="num">$37,252.3182</td>
+          <td class="num">-$161,983.6818</td>
+          <td class="num">-$161,983.6818</td>
+          <td class="num">-0.81</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 3: REDEMPTION SLICES BY GUEST SEGMENT & SAME-DAY PLAY -->
+  <div class="grid-2" style="margin-top:14px;">
+    <div>
+      <div class="sec-head" style="margin-top:16px;">
+        <h2>3. Why 1,267 of 1,500 Redemptions Show $0.00 Trip Coin-In</h2>
+        <div class="hint">Decomposition of the 1,500 rows in mart_campaign_performance</div>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Guest Segment (dim_players)</th>
+              <th>Same-Day Play Match</th>
+              <th class="num">Redemptions</th>
+              <th class="num">Offer Spend ($)</th>
+              <th class="num">Trip Coin-In ($)</th>
+              <th class="num">Net Margin ($)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge ok">Omni-Channel Crossover</span></td>
+              <td>Matched same-day rating</td>
+              <td class="num"><b>233</b> (15.5%)</td>
+              <td class="num">$30,653.65</td>
+              <td class="num">$635,229.52</td>
+              <td class="num" style="color:var(--ok)">+$6,598.67</td>
+            </tr>
+            <tr>
+              <td><span class="badge ok">Omni-Channel Crossover</span></td>
+              <td>No rating on redemption date</td>
+              <td class="num"><b>961</b> (64.1%)</td>
+              <td class="num">$127,938.21</td>
+              <td class="num">$0.00</td>
+              <td class="num" style="color:var(--bad)">-$127,938.21</td>
+            </tr>
+            <tr>
+              <td><span class="badge warn">Non-Gaming Loyalty</span></td>
+              <td>No CMS account (<code>cms_player_id IS NULL</code>)</td>
+              <td class="num"><b>306</b> (20.4%)</td>
+              <td class="num">$40,644.14</td>
+              <td class="num">$0.00</td>
+              <td class="num" style="color:var(--bad)">-$40,644.14</td>
+            </tr>
+            <tr class="total">
+              <td>TOTAL</td>
+              <td>All 1,500 redemptions</td>
+              <td class="num">1,500 (100%)</td>
+              <td class="num">$199,236.00</td>
+              <td class="num">$635,229.52</td>
+              <td class="num">-$161,983.68</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-head" style="margin-top:16px;">
+        <h2>4. Pre-Fix vs Post-Fix Identity Spine Reconciliation</h2>
+        <div class="hint">Impact of fixing loyalty_members.email overwrite in erd_data_generator.py</div>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th class="num">Pre-Fix Working Tree (Broken Email Spine)</th>
+              <th class="num">Post-Fix Pipeline Run (Restored Spine)</th>
+              <th class="num">Delta (Post - Pre)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Resolved Crossover Guests (<code>dim_players</code>)</td>
+              <td class="num" style="color:var(--bad)">0</td>
+              <td class="num" style="color:var(--ok)">563</td>
+              <td class="num">+563 guests</td>
+            </tr>
+            <tr>
+              <td>Distinct Guests in <code>dim_players</code></td>
+              <td class="num">1,501 (unmerged)</td>
+              <td class="num">938 (937 + 1 sentinel)</td>
+              <td class="num">-563 duplicate rows</td>
+            </tr>
+            <tr>
+              <td>Total Offer Spend (<code>mart_campaign_performance</code>)</td>
+              <td class="num">$199,236.00</td>
+              <td class="num">$199,236.00</td>
+              <td class="num">$0.00</td>
+            </tr>
+            <tr>
+              <td>Attributed <code>trip_coin_in</code></td>
+              <td class="num" style="color:var(--bad)">$0.00</td>
+              <td class="num" style="color:var(--ok)">$635,229.52</td>
+              <td class="num">+$635,229.52</td>
+            </tr>
+            <tr>
+              <td>Attributed <code>trip_theoretical_win</code></td>
+              <td class="num" style="color:var(--bad)">$0.00</td>
+              <td class="num" style="color:var(--ok)">$37,252.32</td>
+              <td class="num">+$37,252.32</td>
+            </tr>
+            <tr>
+              <td>Campaign Net Profit Margin</td>
+              <td class="num">-$199,236.00 (-100%)</td>
+              <td class="num">-$161,983.68 (-81.3%)</td>
+              <td class="num">+$37,252.32 (+18.7 pts)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: ROOT CAUSES & RECOMMENDED SQL FIX -->
+  <div class="sec-head">
+    <h2>5. Root Causes Ranked by Impact &amp; Proposed Allocation Fix</h2>
+    <div class="hint">Code locations verified in nwr_erd_pipeline/models/gold/mart_campaign_performance.sql [high]</div>
+  </div>
+  <div class="findings">
+    <div class="finding ok">
+      <div class="f-top">
+        <div class="f-title">Root Cause 1: Same-Day Attribution Window (-$11.99M)</div>
+        <span class="badge ok">[high] BY DESIGN</span>
+      </div>
+      <div class="f-body">
+        In <code>models/gold/mart_campaign_performance.sql:L34-L37</code>, redemptions join to <code>mart_player_daily_summary</code> on <code>c.player_sk = pd.player_sk AND CAST(c.redemption_date AS DATE) = pd.play_date</code>. Play on days without a redemption (`4,230` player-days, `$11,994,983.39` coin-in) is intentionally excluded from single-day trip attribution.
+      </div>
+    </div>
+
+    <div class="finding warn">
+      <div class="f-top">
+        <div class="f-title">Root Cause 2: N:1 Same-Day Redemption Fan-Out (+$17.67K)</div>
+        <span class="badge warn">[high] GRAIN MISMATCH</span>
+      </div>
+      <div class="f-body">
+        <code>fct_campaign_redemption</code> is at redemption grain (`1,500` rows), whereas <code>mart_player_daily_summary</code> is at `(player_sk, play_date)` grain. On the `16` player-days where a guest redeemed `2` offers on the same date, both rows receive 100% of that day's `total_coin_in`, inflating summed `trip_coin_in` by `+$17,669.04` (`+$1,059.41` theo win).
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="f-top">
+        <div class="f-title">Proposed Fix: Proportional or Equal Daily Allocation</div>
+        <span class="badge purple">PROPOSED SQL</span>
+      </div>
+      <div class="f-body">
+        To eliminate the `+$17,669.04` multi-redemption fan-out while preserving redemption-level grain in <code>mart_campaign_performance.sql</code>, divide `pd.total_coin_in` and `pd.total_theoretical_win` by <code>COUNT(*) OVER (PARTITION BY c.player_sk, CAST(c.redemption_date AS DATE))</code> so summed `trip_coin_in` equals `$617,560.48` exactly.
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

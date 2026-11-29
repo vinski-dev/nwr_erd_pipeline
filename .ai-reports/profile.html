@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data profile: NWR casino &amp; loyalty bronze feeds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#0f0a1e;--plate:#1a1230;--ink:#ece7f8;--ink-2:rgba(236,231,248,.72);--line:rgba(236,231,248,.14);--line-2:rgba(236,231,248,.08);
+  --purple:#8a63f2;--purple-soft:#c9b8ff;--red:#ff8a73;--orange:#ffa657;--green:#5fe3a1;
+  --ground:#080513;--plate:linear-gradient(160deg,#1b1436 0%,#110c24 100%);--plate-border:rgba(138,99,242,.28);}
+html{background:var(--ground);}
+body{font-family:'Bricolage Grotesque',sans-serif;font-weight:400;color:var(--ink);background:var(--ground);font-size:20px;line-height:1.5;-webkit-font-smoothing:antialiased;position:relative;min-height:100%;}
+body::before{content:'';position:absolute;left:0;right:0;top:0;height:min(1600px,100%);z-index:0;pointer-events:none;
+  background:radial-gradient(1500px 900px at 50% 420px,#161033 0%,#0e0a1d 55%,rgba(8,5,19,0) 100%);}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(173,150,255,.05) 1.2px,transparent 1.2px),linear-gradient(90deg,rgba(173,150,255,.05) 1.2px,transparent 1.2px);
+  background-size:46px 46px;}
+main,nav{position:relative;z-index:1;}
+.id,.chip,code,pre,.t td.m,.t td.num{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none;}
+.id{font-size:.95em;color:var(--purple-soft);white-space:nowrap;}
+.nw{white-space:nowrap;}
+.red{color:var(--red);} .orange{color:var(--orange);} .green{color:var(--green);} .dim{color:var(--ink-2);}
+main{max-width:1440px;margin:0 auto;padding:64px 48px 160px;}
+p,.one,.lead{text-wrap:pretty;}
+
+/* head */
+.path{font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--purple-soft);}
+h1{font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-top:12px;}
+.lead{margin-top:16px;font-size:25px;line-height:1.4;}
+.kpis{margin-top:40px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.kpi{padding:22px 20px 22px 0;}
+.kpi + .kpi{border-left:1px solid var(--line);padding-left:22px;}
+.kpi .l{font-size:19px;color:var(--ink-2);}
+.kpi .v{margin-top:8px;font-size:36px;font-weight:700;line-height:1;letter-spacing:-.01em;}
+.kpi .v.red{color:var(--red);}
+.kpi .v.orange{color:var(--orange);}
+
+/* screens: a title, one sentence, one visual */
+.s{margin-top:104px;}
+.s h2{font-size:32px;font-weight:700;letter-spacing:-.01em;line-height:1.15;text-wrap:balance;}
+.s h2 .id{font-size:.9em;font-weight:600;}
+.s .one{margin-top:8px;font-size:22px;font-weight:600;line-height:1.45;}
+.vis{margin-top:30px;}
+
+/* tables */
+table.t{width:100%;border-collapse:collapse;}
+.t th{font-size:19px;font-weight:600;color:var(--ink-2);text-align:left;padding:0 32px 12px 0;border-bottom:1px solid var(--line);white-space:nowrap;}
+.t th.num{text-align:right;}
+.t th.grow{width:100%;}
+.t td{padding:12px 32px 12px 0;border-bottom:1px solid var(--line-2);vertical-align:baseline;font-size:20px;line-height:1.4;white-space:nowrap;}
+.t td:last-child,.t th:last-child{padding-right:0;}
+.t td.m,.t td.num{font-size:19px;}
+.t td.num{text-align:right;}
+.t td.col{color:var(--ink);font-weight:600;}
+.t td.wrap{white-space:normal;line-height:1.45;text-wrap:balance;}
+.t td.bar{padding-right:24px;vertical-align:middle;}
+.t td.bar svg{display:block;}
+.t .b{fill:var(--purple);}
+.t.inv td,.t.inv th{padding-right:20px;}
+.t.inv td.num,.t.inv th.num{padding-right:28px;}
+.t.find td:first-child,.t.find th:first-child{width:44px;padding-right:16px;}
+.t.find td.col{white-space:nowrap;}
+.t.find td.dim .id{color:var(--purple-soft);}
+table.t.cur,table.t.pii,table.t.ph{width:auto;min-width:75%;}
+.t.cur th.grow,.t.pii th.grow,.t.ph th.grow{width:auto;}
+.t.cur .chip,.t.ph .chip{font-size:20px;padding:3px 12px;}
+
+/* file format */
+.fmt .r{display:grid;grid-template-columns:480px 230px minmax(0,1fr);align-items:center;padding:16px 0;border-bottom:1px solid var(--line-2);}
+.fmt .r:first-child{border-top:1px solid var(--line);}
+.fmt .r:last-child{border-bottom:1px solid var(--line);}
+.fmt .raw{display:flex;flex-wrap:wrap;gap:10px;padding-right:24px;}
+.chip{display:inline-block;font-size:22px;font-weight:500;line-height:1.2;color:var(--ink);background:var(--plate);border:1px solid var(--plate-border);border-radius:10px;padding:7px 14px;white-space:pre;}
+.chip.empty{min-width:48px;border-style:dashed;}
+.fmt .nm{font-size:23px;font-weight:700;}
+.fmt .ds{font-size:20px;color:var(--ink-2);line-height:1.4;text-wrap:balance;}
+.fmt .ds .id{color:var(--purple-soft);}
+
+/* charts */
+svg text{font-family:'Bricolage Grotesque',sans-serif;}
+svg .lbl{font-size:20px;fill:var(--ink);}
+svg .lbl tspan.m{font-family:'JetBrains Mono',monospace;font-size:19px;}
+svg .val{font-family:'JetBrains Mono',monospace;font-size:19px;fill:var(--ink);}
+svg .bar{fill:var(--purple);}
+svg .bar.new{fill:rgba(138,99,242,.38);}
+svg .bar.warn{fill:var(--orange);}
+svg .bar.bad{fill:var(--red);}
+svg .axis{font-size:18px;font-weight:600;fill:var(--ink-2);}
+svg .note{font-size:19px;font-weight:600;fill:var(--ink-2);}
+svg .note.m{font-family:'JetBrains Mono',monospace;font-weight:500;}
+svg .note.red{fill:var(--red);}
+svg .base{stroke:var(--line);stroke-width:1.5;}
+svg .tick{stroke:rgba(236,231,248,.3);stroke-width:1.5;}
+svg .cut{stroke:rgba(236,231,248,.45);stroke-width:1.5;stroke-dasharray:5 6;}
+svg .gap{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:6 6;}
+.months{display:block;width:100%;height:auto;}
+.vis svg{display:block;}
+
+/* identity mapping cards */
+.ids{display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1fr);align-items:center;}
+.ids .col{display:grid;row-gap:14px;}
+.ids .card{background:var(--plate);border:1px solid var(--plate-border);border-radius:12px;padding:18px 24px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;}
+.ids .card .v{font-family:'JetBrains Mono',monospace;font-size:23px;font-weight:500;white-space:pre;}
+.ids .card .v b{color:var(--red);font-weight:600;}
+.ids .card .n{font-family:'JetBrains Mono',monospace;font-size:19px;color:var(--ink-2);white-space:nowrap;}
+.ids .card.one{border-color:var(--purple);padding:24px;}
+.ids .card.one.bad{border-color:var(--red);border-style:dashed;}
+.ids .card.one .n{color:var(--ink);}
+.ids .arrow{display:flex;justify-content:center;}
+.arr{width:110px;height:24px;fill:none;stroke:var(--ink-2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* duplicate / divergent rows */
+.dup{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;}
+.dup .card{background:var(--plate);border:1px solid var(--plate-border);border-radius:14px;padding:24px 34px 24px;}
+.dup .card .tag{display:block;margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-size:19px;color:var(--purple-soft);}
+.dup pre{font-size:20px;line-height:1.6;color:var(--ink-2);white-space:pre-wrap;}
+.dup pre b{font-weight:600;color:var(--ink);}
+.dup pre b.diff{color:var(--red);}
+
+/* orphans: 2 boxes and a dashed third */
+.orph{display:grid;grid-template-columns:1fr 220px 1fr;align-items:center;}
+.orph .targets,.orph .links{display:grid;row-gap:18px;}
+.orph .links .link{height:72px;justify-content:center;}
+.orph .box{border:1px solid var(--plate-border);border-radius:12px;padding:18px 24px;background:var(--plate);display:flex;align-items:baseline;justify-content:space-between;gap:24px;}
+.orph .box .nm{font-family:'JetBrains Mono',monospace;font-size:20px;white-space:nowrap;}
+.orph .box .n{font-size:32px;font-weight:700;line-height:1;white-space:nowrap;}
+.orph .box .n small{font-size:18px;font-weight:600;color:var(--ink-2);margin-left:8px;}
+.orph > .box{align-self:stretch;align-items:center;}
+.orph .box.miss{border:2px dashed var(--red);background:none;}
+.orph .box.miss .n{color:var(--red);font-size:24px;line-height:1.2;}
+.orph .box.warn{border:1px dashed var(--orange);}
+.orph .box.warn .n{color:var(--orange);font-size:26px;}
+.orph .link{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--ink-2);}
+.orph .link.bad{color:var(--red);}
+.orph .link.bad .arr{stroke:var(--red);}
+.orph .link.warn{color:var(--orange);}
+.orph .link.warn .arr{stroke:var(--orange);}
+
+/* column strips */
+.strips{display:grid;row-gap:14px;}
+.strip{display:grid;grid-template-columns:300px minmax(0,1fr) 280px;align-items:center;column-gap:24px;}
+.strip .nm{font-size:19px;}
+.strip .cells{display:flex;gap:5px;flex-wrap:wrap;}
+.strip .cells i{display:block;width:28px;height:22px;border-radius:3px;background:var(--purple);}
+.strip .cells i.dead{background:var(--red);}
+.strip .cells i.const{background:var(--orange);}
+.strip .cells i.miss{background:none;border:2px dashed var(--red);}
+.strip .cnt{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--ink-2);text-align:right;}
+.strip .cnt b{font-weight:600;}
+
+/* matrix and length bars */
+.t.mx th.c,.t.mx td.c{text-align:center;padding-left:16px;padding-right:16px;}
+.t.mx th.c{font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--ink-2);}
+.t.mx th.top{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;border-bottom:0;padding-bottom:6px;}
+.t.mx td.c{font-family:'JetBrains Mono',monospace;font-size:19px;}
+.t.mx th:first-child,.t.mx td:first-child{width:300px;}
+
+/* contract block */
+.copy{position:relative;background:var(--plate);border:1px solid var(--plate-border);border-radius:14px;padding:34px 34px 30px;}
+.copy button{position:absolute;right:30px;top:33px;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);}
+.copy button:hover{color:var(--ink);border-color:rgba(236,231,248,.4);}
+.copy button.done{color:var(--green);border-color:rgba(95,227,161,.5);}
+.copy pre{font-size:19px;line-height:1.7;color:var(--ink);white-space:pre-wrap;max-width:1180px;}
+.copy pre b{font-weight:600;color:var(--purple-soft);}
+.copy pre .f{display:block;padding-left:3ch;text-indent:-3ch;text-wrap:pretty;margin-bottom:4px;}
+</style>
+</head>
+<body>
+<main>
+  <div class="path">nwr-data-platform.bronze (4 tables) + data/campaign_summary_failsafe.csv · 8,004 rows</div>
+  <h1>Data profile: NWR casino &amp; loyalty feeds</h1>
+  <p class="lead">The delivery holds 4 bronze tables from 2 source systems (Casino CMS and Hospitality Loyalty) and 1 local CSV failsafe extract. 14 findings require contract or pipeline decisions before production load.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="l">tables &amp; files</div><div class="v">5</div></div>
+    <div class="kpi"><div class="l">total rows</div><div class="v">8,004</div></div>
+    <div class="kpi"><div class="l">columns</div><div class="v">31</div></div>
+    <div class="kpi"><div class="l">broken crossovers</div><div class="v red">563</div></div>
+    <div class="kpi"><div class="l">findings</div><div class="v red">14</div></div>
+    <div class="kpi"><div class="l">project files changed</div><div class="v">0</div></div>
+  </div>
+
+  <section class="s">
+    <h2>Tables and feed files</h2>
+    <p class="one"><span class="id">cms_ratings</span> holds 5,000 of the 8,004 rows without a native rating primary key, while <span class="id">campaign_summary_failsafe.csv</span> is frozen at <span class="nw">2026-10-18</span> inside <span class="id">data/</span>.</p>
+    <div class="vis">
+      <table class="t inv">
+        <tr><th>Table / File</th><th class="num">Rows</th><th></th><th class="num">Columns</th><th class="grow">Natural / Primary Key</th><th class="num">Duplicate rows</th><th class="num">Missing cells</th><th>Last timestamp / date</th></tr>
+        <tr><td class="m col">bronze.cms_ratings</td><td class="num">5,000</td><td class="bar"><svg viewBox="0 0 100 18" width="100" height="18"><rect class="b" x="0" y="2" width="100" height="14" rx="1"/></svg></td><td class="num dim">6</td><td class="m orange">cms_player_id, rating_ts (no native ID)</td><td class="num dim">0</td><td class="num dim">0.0 %</td><td class="m dim">2026-11-29</td></tr>
+        <tr><td class="m col">bronze.promo_redemptions</td><td class="num">1,500</td><td class="bar"><svg viewBox="0 0 100 18" width="100" height="18"><rect class="b" x="0" y="2" width="30" height="14" rx="1"/></svg></td><td class="num dim">5</td><td class="m orange">campaign_id, member_no, redemption_ts</td><td class="num dim">0</td><td class="num dim">0.0 %</td><td class="m dim">2026-11-29</td></tr>
+        <tr><td class="m col">bronze.cms_players</td><td class="num">800</td><td class="bar"><svg viewBox="0 0 100 18" width="100" height="18"><rect class="b" x="0" y="2" width="16" height="14" rx="1"/></svg></td><td class="num dim">6</td><td class="m dim">cms_player_id</td><td class="num dim">0</td><td class="num dim">0.0 %</td><td class="m dim">2026-10-20</td></tr>
+        <tr><td class="m col">bronze.loyalty_members</td><td class="num">700</td><td class="bar"><svg viewBox="0 0 100 18" width="100" height="18"><rect class="b" x="0" y="2" width="14" height="14" rx="1"/></svg></td><td class="num dim">8</td><td class="m dim">member_no</td><td class="num dim">0</td><td class="num dim">0.0 %</td><td class="m dim">2026-11-27</td></tr>
+        <tr><td class="m col">data/campaign_summary_failsafe.csv</td><td class="num">4</td><td class="bar"><svg viewBox="0 0 100 18" width="100" height="18"><rect class="b" x="0" y="2" width="3" height="14" rx="1"/></svg></td><td class="num dim">6</td><td class="m dim">campaign_id</td><td class="num dim">0</td><td class="num dim">0.0 %</td><td class="m red">2026-10-18</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>File and ingestion formats</h2>
+    <p class="one">Bronze tables load directly from Python DataFrames with <span class="id">WRITE_TRUNCATE</span> and timezone-naive local timestamps, while the failsafe CSV uses 9-decimal fixed precision and Windows <span class="id">CRLF</span> line endings.</p>
+    <div class="vis fmt">
+      <div class="r"><div class="raw"><span class="chip">WRITE_TRUNCATE</span><span class="chip">,</span></div><div class="nm">Delivery mode</div><div class="ds">full table replacement in BigQuery <span class="id">bronze.*</span> on every generator run; comma-delimited in <span class="id">campaign_summary_failsafe.csv</span> (411 bytes)</div></div>
+      <div class="r"><div class="raw"><span class="chip">UTF-8</span><span class="chip">CRLF</span></div><div class="nm">Encoding &amp; EOL</div><div class="ds">UTF-8 without byte-order mark; Windows <span class="id">CRLF</span> line endings in the failsafe CSV</div></div>
+      <div class="r"><div class="raw"><span class="chip">1946-01-21</span><span class="chip">2026-11-27</span></div><div class="nm">Date format</div><div class="ds"><span class="id">yyyy-MM-dd</span> in <span class="id">dob</span> and <span class="id">enroll_date</span>, passed as Python <span class="id">datetime.date</span> objects and cast to <span class="id">DATE</span> in staging</div></div>
+      <div class="r"><div class="raw"><span class="chip">2026-11-18 14:22:09</span></div><div class="nm">Timestamp</div><div class="ds">timezone-naive <span class="id">datetime64[us]</span> from <span class="id">pd.Timestamp.now()</span> and <span class="id">fake.date_time_between()</span>; cast to BigQuery <span class="id">TIMESTAMP</span> without UTC offset</div></div>
+      <div class="r"><div class="raw"><span class="chip">4998.71</span><span class="chip">47814.240000000</span></div><div class="nm">Decimals</div><div class="ds">IEEE 754 <span class="id">FLOAT64</span> rounded to 2 places (<span class="id">0.08</span> / <span class="id">0.015</span> for <span class="id">house_edge</span>) in bronze; 9-decimal BigQuery <span class="id">NUMERIC</span> string export in CSV</div></div>
+      <div class="r"><div class="raw"><span class="chip">1900-01-01</span><span class="chip">UNKNOWN</span><span class="chip">UNKNOWN_PLAYER</span></div><div class="nm">Placeholders</div><div class="ds">0 raw nulls in bronze, but silver models inject 3 sentinel tokens; macro <span class="id">clean_placeholders</span> exists in <span class="id">macros/</span> but is called 0 times</div></div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Cross-system identity break in <span class="id">loyalty_members.email</span></h2>
+    <p class="one">563 of the 1,000 base profiles belong to both Casino CMS and Hospitality Loyalty, but an uncommitted patch in <span class="id">scripts/erd_data_generator.py</span> regenerates <span class="id">loyalty_members.email</span> and drops cross-system overlap from 563 guests to 0.</p>
+    <div class="vis dup">
+      <div class="card"><span class="tag">bronze.cms_players (base_profiles index 418)</span>
+<pre>cms_player_id  <b>CMS00000</b>
+first_name     <b>J*** (shared human #1)</b>
+last_name      <b>M***</b>
+dob            <b>19**-06-**</b>
+email          <b>usr_418_***@example.net</b>
+_loaded_at     2026-10-20 06:06:15</pre></div>
+      <div class="card"><span class="tag">bronze.loyalty_members (base_profiles index 418)</span>
+<pre>member_no      <b>LOY00105</b>
+first_name     <b>J*** (shared human #1)</b>
+last_name      <b>M***</b>
+dob            <b>19**-06-**</b>
+email          <b class="diff">usr_105_***@example.org</b>
+_loaded_at     2026-10-20 06:06:15</pre></div>
+    </div>
+    <div class="vis ids" style="margin-top:28px;">
+      <div class="col">
+        <div class="card"><span class="v">Committed baseline (<span class="id">c.email = l.email</span>)</span><span class="n">563 matched · 937 guests</span></div>
+        <div class="card"><span class="v">Working-tree patch (<b>usr_{i}_{fake.email()}</b>)</span><span class="n">0 matched · 1,500 rows</span></div>
+      </div>
+      <div class="arrow"><svg class="arr" viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h112M104 4l10 8-10 8"/></svg></div>
+      <div class="col">
+        <div class="card one bad"><span class="v"><b>0 %</b> crossover attribution in <span class="id">mart_campaign_performance</span></span><span class="n">563 guests split in 2</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Campaign redemptions without same-day gaming ratings</h2>
+    <p class="one">Even with intact identity resolution, only 232 of 1,500 redemptions (15.5 %) match a casino rating on the exact redemption calendar date; with the uncommitted email overwrite, 0 of 1,500 match.</p>
+    <div class="vis orph">
+      <div class="box"><div class="nm">promo_redemptions</div><div class="n">1,500<small>rows</small></div></div>
+      <div class="links">
+        <div class="link"><svg class="arr" viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h112M104 4l10 8-10 8"/></svg><span>232 rows (15.5 %)</span></div>
+        <div class="link warn"><svg class="arr" viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h112M104 4l10 8-10 8"/></svg><span>962 rows (64.1 %)</span></div>
+        <div class="link bad"><svg class="arr" viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h112M104 4l10 8-10 8"/></svg><span>306 rows (20.4 %)</span></div>
+      </div>
+      <div class="targets">
+        <div class="box"><div class="nm">same-day rating in mart_player_daily_summary</div><div class="n">$617.6k<small>coin-in</small></div></div>
+        <div class="box warn"><div class="nm">crossover player, no rating on redemption date</div><div class="n">$0<small>trip coin-in</small></div></div>
+        <div class="box miss"><div class="nm">hotel / loyalty-only member (no cms_player_id)</div><div class="n">not in cms_players</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Orphans and join attrition per relationship</h2>
+    <p class="one">Within each source system, foreign keys have 0.0 % orphans, but cross-system joins lose 20.4 % of redemptions on loyalty-only members (or 100.0 % when <span class="id">loyalty_members.email</span> is overwritten).</p>
+    <div class="vis">
+      <table class="t mx">
+        <tr><th></th><th class="c top" colspan="4">Parent / Target Table</th></tr>
+        <tr><th>Child / Left Table</th><th class="c">cms_players (800)</th><th class="c">loyalty_members (700)</th><th class="c">int_player_identity_map</th><th class="c">mart_player_daily_summary</th></tr>
+        <tr><td class="m col">cms_ratings (5,000)</td><td class="c dim">0.0 % (0)</td><td class="c"></td><td class="c dim">0.0 % (0)</td><td class="c"></td></tr>
+        <tr><td class="m col">promo_redemptions (1,500)</td><td class="c"></td><td class="c dim">0.0 % (0)</td><td class="c dim">0.0 % (0)</td><td class="c orange">84.5 % (1,268 no same-day play)</td></tr>
+        <tr><td class="m col">loyalty_members (committed email)</td><td class="c orange">19.6 % (137 loyalty-only)</td><td class="c"></td><td class="c dim">0.0 % (0)</td><td class="c"></td></tr>
+        <tr><td class="m col">loyalty_members (patched email)</td><td class="c red">100.0 % (700 unmatched)</td><td class="c"></td><td class="c dim">0.0 % (0)</td><td class="c red">100.0 % (1,500 zero coin-in)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Daily transaction volume across the 30-day window</h2>
+    <p class="one"><span class="id">cms_ratings</span> (5,000 rows) and <span class="id">promo_redemptions</span> (1,500 rows) have 0 missing calendar days across the 31-day rolling window, while the first and last dates hold partial-day slices around the run timestamp.</p>
+    <div class="vis">
+      <svg class="months" viewBox="0 0 1344 262" width="1344" height="262">
+        <!-- 31 daily bars for cms_ratings (purple) and promo_redemptions (soft purple overlay) -->
+        <rect class="bar" x="0" y="91" width="28" height="129" rx="2"/><rect class="bar new" x="0" y="179" width="28" height="41" rx="2"/>
+        <rect class="bar" x="43" y="38" width="28" height="182" rx="2"/><rect class="bar new" x="43" y="168" width="28" height="52" rx="2"/>
+        <rect class="bar" x="86" y="63" width="28" height="157" rx="2"/><rect class="bar new" x="86" y="158" width="28" height="62" rx="2"/>
+        <rect class="bar" x="129" y="48" width="28" height="172" rx="2"/><rect class="bar new" x="129" y="168" width="28" height="52" rx="2"/>
+        <rect class="bar" x="172" y="49" width="28" height="171" rx="2"/><rect class="bar new" x="172" y="162" width="28" height="58" rx="2"/>
+        <rect class="bar" x="215" y="45" width="28" height="175" rx="2"/><rect class="bar new" x="215" y="168" width="28" height="52" rx="2"/>
+        <rect class="bar" x="258" y="57" width="28" height="163" rx="2"/><rect class="bar new" x="258" y="165" width="28" height="55" rx="2"/>
+        <rect class="bar" x="301" y="22" width="28" height="198" rx="2"/><rect class="bar new" x="301" y="154" width="28" height="66" rx="2"/>
+        <rect class="bar" x="344" y="51" width="28" height="169" rx="2"/><rect class="bar new" x="344" y="164" width="28" height="56" rx="2"/>
+        <rect class="bar" x="387" y="31" width="28" height="189" rx="2"/><rect class="bar new" x="387" y="173" width="28" height="47" rx="2"/>
+        <rect class="bar" x="430" y="52" width="28" height="168" rx="2"/><rect class="bar new" x="430" y="164" width="28" height="56" rx="2"/>
+        <rect class="bar" x="473" y="58" width="28" height="162" rx="2"/><rect class="bar new" x="473" y="160" width="28" height="60" rx="2"/>
+        <rect class="bar" x="516" y="36" width="28" height="184" rx="2"/><rect class="bar new" x="516" y="163" width="28" height="57" rx="2"/>
+        <rect class="bar" x="559" y="41" width="28" height="179" rx="2"/><rect class="bar new" x="559" y="158" width="28" height="62" rx="2"/>
+        <rect class="bar" x="602" y="41" width="28" height="179" rx="2"/><rect class="bar new" x="602" y="172" width="28" height="48" rx="2"/>
+        <rect class="bar" x="645" y="23" width="28" height="197" rx="2"/><rect class="bar new" x="645" y="179" width="28" height="41" rx="2"/>
+        <rect class="bar" x="688" y="44" width="28" height="176" rx="2"/><rect class="bar new" x="688" y="165" width="28" height="55" rx="2"/>
+        <rect class="bar" x="731" y="51" width="28" height="169" rx="2"/><rect class="bar new" x="731" y="182" width="28" height="38" rx="2"/>
+        <rect class="bar" x="774" y="33" width="28" height="187" rx="2"/><rect class="bar new" x="774" y="167" width="28" height="53" rx="2"/>
+        <rect class="bar" x="817" y="38" width="28" height="182" rx="2"/><rect class="bar new" x="817" y="166" width="28" height="54" rx="2"/>
+        <rect class="bar" x="860" y="52" width="28" height="168" rx="2"/><rect class="bar new" x="860" y="170" width="28" height="50" rx="2"/>
+        <rect class="bar" x="903" y="40" width="28" height="180" rx="2"/><rect class="bar new" x="903" y="172" width="28" height="48" rx="2"/>
+        <rect class="bar" x="946" y="44" width="28" height="176" rx="2"/><rect class="bar new" x="946" y="167" width="28" height="53" rx="2"/>
+        <rect class="bar" x="989" y="20" width="28" height="200" rx="2"/><rect class="bar new" x="989" y="170" width="28" height="50" rx="2"/>
+        <rect class="bar" x="1032" y="40" width="28" height="180" rx="2"/><rect class="bar new" x="1032" y="172" width="28" height="48" rx="2"/>
+        <rect class="bar" x="1075" y="55" width="28" height="165" rx="2"/><rect class="bar new" x="1075" y="167" width="28" height="53" rx="2"/>
+        <rect class="bar" x="1118" y="58" width="28" height="162" rx="2"/><rect class="bar new" x="1118" y="163" width="28" height="57" rx="2"/>
+        <rect class="bar" x="1161" y="32" width="28" height="188" rx="2"/><rect class="bar new" x="1161" y="169" width="28" height="51" rx="2"/>
+        <rect class="bar" x="1204" y="54" width="28" height="166" rx="2"/><rect class="bar new" x="1204" y="168" width="28" height="52" rx="2"/>
+        <rect class="bar" x="1247" y="36" width="28" height="184" rx="2"/><rect class="bar new" x="1247" y="172" width="28" height="48" rx="2"/>
+        <rect class="bar warn" x="1290" y="187" width="28" height="33" rx="2"/><rect class="bar new" x="1290" y="206" width="28" height="14" rx="2"/>
+        <line class="base" x1="0" y1="220" x2="1324" y2="220"/>
+        <line class="tick" x1="14" y1="220" x2="14" y2="228"/><text class="axis" x="0" y="252">Day -30</text>
+        <line class="tick" x1="444" y1="220" x2="444" y2="228"/><text class="axis" x="430" y="252">Day -20</text>
+        <line class="tick" x1="874" y1="220" x2="874" y2="228"/><text class="axis" x="860" y="252">Day -10</text>
+        <line class="tick" x1="1304" y1="220" x2="1304" y2="228"/><text class="axis" x="1318" y="252" text-anchor="end">Run day (partial)</text>
+        <text class="note m" x="0" y="18">cms_ratings (~165/day, max 189) · promo_redemptions (~50/day, max 62)</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Bad records, domain anomalies and placeholder tokens</h2>
+    <p class="one">41 records violate temporal domain rules (under-21 loyalty enrollment or redemption prior to enrollment), and 1 hardcoded dummy player row is unioned directly into the silver identity spine.</p>
+    <div class="vis">
+      <table class="t ph">
+        <tr><th>Anomaly / Token</th><th>Table &amp; Column</th><th class="num">Rows</th><th class="grow">Finding</th></tr>
+        <tr><td class="m"><span class="chip">age &lt; 21 at enroll</span></td><td class="m dim">loyalty_members.enroll_date vs dob</td><td class="num red">26</td><td class="dim">enrolled between age 16.57 and 20.98 (<span class="id">dob</span> allows age 21 today while <span class="id">enroll_date</span> looks back 5 years)</td></tr>
+        <tr><td class="m"><span class="chip">redemption &lt; enroll</span></td><td class="m dim">promo_redemptions.redemption_ts</td><td class="num red">15</td><td class="dim">offer redeemed before the member's <span class="id">enroll_date</span> (sampled independently without causal bound)</td></tr>
+        <tr><td class="m"><span class="chip">UNKNOWN_PLAYER</span></td><td class="m dim">int_player_identity_map / dim_players</td><td class="num orange">1</td><td class="dim">hardcoded sentinel row (<span class="id">1900-01-01</span>, <span class="id">unknown@casino.com</span>) snapshotted into <span class="id">snp_players</span></td></tr>
+        <tr><td class="m"><span class="chip">SCD2 snapshot bloat</span></td><td class="m dim">snapshots.snp_players / dim_players</td><td class="num orange">1,875</td><td class="dim">regenerating random timestamps/attributes on <span class="id">WRITE_TRUNCATE</span> creates duplicate historical versions per natural key</td></tr>
+        <tr><td class="m"><span class="chip">0.08 / 0.015</span></td><td class="m dim">cms_ratings.house_edge</td><td class="num dim">5,000</td><td class="dim">constant lookup embedded in fact telemetry (3,592 Slots at 8.0 %, 1,408 table games at 1.5 %)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Columns, constants and missing audit lineage</h2>
+    <p class="one">All 25 bronze columns are 100 % populated (4 are constant batch timestamps), but 3 of the 4 required platform audit columns (<span class="id">_ingest_run_id</span>, <span class="id">_source_file_name</span>, <span class="id">_record_hash</span>) are absent from every table.</p>
+    <div class="vis">
+      <div class="strips">
+        <div class="strip">
+          <span class="nm id">bronze.cms_players</span>
+          <span class="cells"><i class="ok" title="cms_player_id"></i><i class="ok" title="first_name"></i><i class="ok" title="last_name"></i><i class="ok" title="email"></i><i class="ok" title="dob"></i><i class="const" title="_loaded_at (constant)"></i><i class="miss" title="missing _ingest_run_id"></i><i class="miss" title="missing _source_file_name"></i><i class="miss" title="missing _record_hash"></i></span>
+          <span class="cnt">5 active, <b class="orange">1 const</b>, <b class="red">3 audit missing</b></span>
+        </div>
+        <div class="strip">
+          <span class="nm id">bronze.loyalty_members</span>
+          <span class="cells"><i class="ok" title="member_no"></i><i class="ok" title="first_name"></i><i class="ok" title="last_name"></i><i class="ok" title="email"></i><i class="ok" title="dob"></i><i class="ok" title="tier"></i><i class="ok" title="enroll_date"></i><i class="const" title="_loaded_at (constant)"></i><i class="miss" title="missing _ingest_run_id"></i><i class="miss" title="missing _source_file_name"></i><i class="miss" title="missing _record_hash"></i></span>
+          <span class="cnt">7 active, <b class="orange">1 const</b>, <b class="red">3 audit missing</b></span>
+        </div>
+        <div class="strip">
+          <span class="nm id">bronze.cms_ratings</span>
+          <span class="cells"><i class="ok" title="cms_player_id"></i><i class="ok" title="rating_ts"></i><i class="ok" title="game_type"></i><i class="ok" title="coin_in"></i><i class="ok" title="house_edge"></i><i class="const" title="_loaded_at (constant)"></i><i class="miss" title="missing _ingest_run_id"></i><i class="miss" title="missing _source_file_name"></i><i class="miss" title="missing _record_hash"></i></span>
+          <span class="cnt">5 active, <b class="orange">1 const</b>, <b class="red">3 audit missing</b></span>
+        </div>
+        <div class="strip">
+          <span class="nm id">bronze.promo_redemptions</span>
+          <span class="cells"><i class="ok" title="campaign_id"></i><i class="ok" title="member_no"></i><i class="ok" title="redemption_ts"></i><i class="ok" title="offer_amount"></i><i class="const" title="_loaded_at (constant)"></i><i class="miss" title="missing _ingest_run_id"></i><i class="miss" title="missing _source_file_name"></i><i class="miss" title="missing _record_hash"></i></span>
+          <span class="cnt">4 active, <b class="orange">1 const</b>, <b class="red">3 audit missing</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Categorical distributions and campaign reconciliation</h2>
+    <p class="one">The 4 campaigns in <span class="id">promo_redemptions</span> reconcile to the exact cent with <span class="id">data/campaign_summary_failsafe.csv</span> (<span class="nw">$199,236.00</span> total offers across 1,500 redemptions).</p>
+    <div class="vis">
+      <table class="t cur">
+        <tr><th>Campaign / Category</th><th class="num">Rows</th><th></th><th class="num">Bronze Offer / Coin-In</th><th class="num">Failsafe CSV Offer</th><th class="grow">Failsafe Trip Coin-In &amp; ROI</th></tr>
+        <tr><td class="m"><span class="chip">CMP_003</span></td><td class="num">382</td><td class="bar"><svg viewBox="0 0 160 18" width="160" height="18"><rect class="b" x="0" y="2" width="160" height="14" rx="1"/></svg></td><td class="num m">$47,814.24</td><td class="num m">$47,814.24</td><td class="dim">$164,805.48 coin-in · -$37,324.91 margin (-0.78x)</td></tr>
+        <tr><td class="m"><span class="chip">CMP_002</span></td><td class="num">378</td><td class="bar"><svg viewBox="0 0 160 18" width="160" height="18"><rect class="b" x="0" y="2" width="158" height="14" rx="1"/></svg></td><td class="num m">$51,238.39</td><td class="num m">$51,238.39</td><td class="dim">$130,059.97 coin-in · -$43,008.64 margin (-0.84x)</td></tr>
+        <tr><td class="m"><span class="chip">CMP_001</span></td><td class="num">370</td><td class="bar"><svg viewBox="0 0 160 18" width="160" height="18"><rect class="b" x="0" y="2" width="155" height="14" rx="1"/></svg></td><td class="num m">$50,125.64</td><td class="num m">$50,125.64</td><td class="dim">$174,076.70 coin-in · -$39,479.13 margin (-0.79x)</td></tr>
+        <tr><td class="m"><span class="chip">CMP_004</span></td><td class="num">370</td><td class="bar"><svg viewBox="0 0 160 18" width="160" height="18"><rect class="b" x="0" y="2" width="155" height="14" rx="1"/></svg></td><td class="num m">$50,057.73</td><td class="num m">$50,057.73</td><td class="dim">$148,618.33 coin-in · -$42,127.27 margin (-0.84x)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Comparison with metadata and tests</h2>
+    <p class="one">25 bronze columns are undocumented in <span class="id">sources.yml</span>, 2 column names in <span class="id">schema.yml</span> do not exist in <span class="id">dim_players.sql</span>, and 2 test/profiler SQL files reference obsolete table and column identifiers.</p>
+    <div class="vis">
+      <table class="t names">
+        <tr><th>Metadata / File</th><th class="num">Mismatches</th><th class="grow">Drift between metadata and actual schema / code</th></tr>
+        <tr><td class="col">models/sources.yml</td><td class="num red">25 columns</td><td class="dim">declares 4 bronze tables (<span class="id">cms_players</span>, <span class="id">loyalty_members</span>, <span class="id">cms_ratings</span>, <span class="id">promo_redemptions</span>) with 0 column definitions or data types</td></tr>
+        <tr><td class="col">models/schema.yml (dim_players)</td><td class="num red">2 columns</td><td class="dim">documents <span class="id">casino_account_id</span> and <span class="id">is_current_record</span>; actual model outputs <span class="id">cms_player_id</span> and <span class="id">is_current</span> (12 of 17 columns undocumented)</td></tr>
+        <tr><td class="col">models/schema.yml (fct_ratings)</td><td class="num orange">1 key definition</td><td class="dim">description says <span class="id">sk_rating_id</span> hashes <span class="id">cms_player_id, rating_ts, game_type</span>; <span class="id">fct_ratings.sql</span> hashes only <span class="id">cms_player_id, rating_ts</span></td></tr>
+        <tr><td class="col">tests/assert_crossover_guests_exist.sql</td><td class="num red">3 identifiers</td><td class="dim">queries <span class="id">guest_master_sk</span>, <span class="id">fct_gaming_revenue</span> and <span class="id">fct_hotel_revenue</span> (actual: <span class="id">player_sk</span>, <span class="id">fct_ratings</span>, <span class="id">fct_campaign_redemption</span>)</td></tr>
+        <tr><td class="col">sql/data_anomaly_detection.sql</td><td class="num red">3 errors</td><td class="dim">line 1 has invalid <span class="id">SELECT FROM</span>; queries <span class="id">cms_rating_id</span> and <span class="id">theo_amount</span> instead of <span class="id">sk_rating_id</span> and <span class="id">theoretical_win</span></td></tr>
+        <tr><td class="col">app.py &amp; exec_daily_dashboard.sql</td><td class="num orange">2 files</td><td class="dim"><span class="id">app.py</span> reads <span class="id">campaign_summary_failsafe.csv</span> from repo root (actual path: <span class="id">data/campaign_summary_failsafe.csv</span>); <span class="id">exec_daily_dashboard.sql</span> is 0 bytes</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Personal data (PII)</h2>
+    <p class="one">8 bronze columns hold direct personal identifiers across 1,500 rows (937 distinct individuals) and flow unmasked into silver and gold tables; all values are masked below.</p>
+    <div class="vis">
+      <table class="t pii">
+        <tr><th>Column</th><th class="num">Filled rows</th><th class="num">Distinct</th><th>Masked sample</th><th class="grow">Data category &amp; downstream exposure</th></tr>
+        <tr><td class="m col">cms_players.email</td><td class="num">800</td><td class="num">800</td><td class="m dim">usr_0_j***@example.net</td><td class="dim">email address · join key in <span class="id">int_player_identity_map</span>, stored in <span class="id">dim_players</span></td></tr>
+        <tr><td class="m col">loyalty_members.email</td><td class="num">700</td><td class="num">700</td><td class="m dim">usr_0_r***@example.net</td><td class="dim">email address · join key in <span class="id">int_player_identity_map</span>, stored in <span class="id">dim_players</span></td></tr>
+        <tr><td class="m col">cms_players.first_name / last_name</td><td class="num">800</td><td class="num">325 / 423</td><td class="m dim">J*** M***</td><td class="dim">person name · exposed in <span class="id">dim_players</span> and gold <span class="id">mart_player_daily_summary</span></td></tr>
+        <tr><td class="m col">loyalty_members.first_name / last_name</td><td class="num">700</td><td class="num">288 / 402</td><td class="m dim">A*** Y***</td><td class="dim">person name · exposed in <span class="id">dim_players</span> and gold <span class="id">mart_player_daily_summary</span></td></tr>
+        <tr><td class="m col">cms_players.dob</td><td class="num">800</td><td class="num">788</td><td class="m dim">19**-06-**</td><td class="dim">date of birth (ages 21–80) · stored unmasked in <span class="id">snp_players</span> and <span class="id">dim_players</span></td></tr>
+        <tr><td class="m col">loyalty_members.dob</td><td class="num">700</td><td class="num">686</td><td class="m dim">19**-11-**</td><td class="dim">date of birth (ages 21–80) · stored unmasked in <span class="id">snp_players</span> and <span class="id">dim_players</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Findings</h2>
+    <p class="one">14 ranked findings, each with the exact rows affected and the decision needed for the data contract or the pipeline.</p>
+    <div class="vis">
+      <table class="t find">
+        <tr><th></th><th>Finding</th><th class="num">Affected</th><th class="grow">Contract / Pipeline decision</th></tr>
+        <tr><td class="num dim">1</td><td class="col">Uncommitted email overwrite breaks crossover spine</td><td class="num red">563 guests (1,500 rows)</td><td class="wrap dim"><b>Pipeline:</b> revert <span class="id">email=lambda x: ...</span> on line 41 of <span class="id">scripts/erd_data_generator.py</span> so <span class="id">loyalty_members</span> preserves <span class="id">base_profiles.email</span> for the 563 shared guests</td></tr>
+        <tr><td class="num dim">2</td><td class="col">Same-day join drops 84.5 % of redemptions from gaming ROI</td><td class="num orange">1,268 of 1,500 rows</td><td class="wrap dim"><b>Contract &amp; Pipeline:</b> document whether campaign attribution is strictly same-calendar-day (<span class="id">play_date = DATE(redemption_date)</span>, 232 matches) or a multi-day trip window (e.g. ±3 days), and flag the 306 loyalty-only redemptions separately</td></tr>
+        <tr><td class="num dim">3</td><td class="col">Missing mandatory platform audit columns</td><td class="num red">8,000 rows (4 tables)</td><td class="wrap dim"><b>Contract:</b> add <span class="id">_ingest_run_id</span>, <span class="id">_source_file_name</span>, <span class="id">_record_hash</span> and rename <span class="id">_loaded_at</span> to <span class="id">_loaded_at_utc</span> across ingestion and staging</td></tr>
+        <tr><td class="num dim">4</td><td class="col">Loyalty enrollment before age 21</td><td class="num red">26 rows (3.7 %)</td><td class="wrap dim"><b>Contract &amp; Generator:</b> enforce <span class="id">enroll_date &gt;= DATE_ADD(dob, INTERVAL 21 YEAR)</span> at source generation and add a dbt check constraint</td></tr>
+        <tr><td class="num dim">5</td><td class="col">Promo redemptions prior to loyalty enrollment</td><td class="num red">15 rows (1.0 %)</td><td class="wrap dim"><b>Contract &amp; Generator:</b> bound <span class="id">redemption_ts &gt;= enroll_date</span> per member and quarantine pre-enrollment redemptions</td></tr>
+        <tr><td class="num dim">6</td><td class="col">SCD2 snapshot bloat from non-idempotent full refreshes</td><td class="num orange">1,875 rows in dim_players</td><td class="wrap dim"><b>Pipeline:</b> <span class="id">dim_players</span> selects all historical versions from <span class="id">snp_players</span> without filtering <span class="id">WHERE is_current = true</span> in downstream consumers; filter or key fact joins on <span class="id">player_version_sk</span></td></tr>
+        <tr><td class="num dim">7</td><td class="col">No native primary key on <span class="id">cms_ratings</span> or <span class="id">promo_redemptions</span></td><td class="num orange">6,500 rows</td><td class="wrap dim"><b>Contract &amp; Pipeline:</b> include <span class="id">game_type</span> in <span class="id">fct_ratings.sk_rating_id</span> to match <span class="id">schema.yml</span> and require native event IDs (<span class="id">rating_id</span>, <span class="id">redemption_id</span>) in the source contract</td></tr>
+        <tr><td class="num dim">8</td><td class="col">Direct PII propagated unmasked to gold mart</td><td class="num orange">1,500 rows (8 columns)</td><td class="wrap dim"><b>Contract &amp; Pipeline:</b> apply BigQuery policy tags / masking on <span class="id">email</span>, <span class="id">first_name</span>, <span class="id">last_name</span>, <span class="id">dob</span> and remove raw names from <span class="id">mart_player_daily_summary</span></td></tr>
+        <tr><td class="num dim">9</td><td class="col">Timezone-naive timestamps across all 4 bronze tables</td><td class="num orange">8,000 rows</td><td class="wrap dim"><b>Contract:</b> generate and ingest all timestamps in explicit UTC (<span class="id">pd.Timestamp.now(tz='UTC')</span>)</td></tr>
+        <tr><td class="num dim">10</td><td class="col">Drifted column names in <span class="id">schema.yml</span> and <span class="id">sources.yml</span></td><td class="num orange">27 columns</td><td class="wrap dim"><b>Pipeline:</b> update <span class="id">schema.yml</span> (<span class="id">cms_player_id</span>, <span class="id">is_current</span>) and populate all 25 bronze column schemas and contracts in <span class="id">sources.yml</span></td></tr>
+        <tr><td class="num dim">11</td><td class="col">Broken column/table names in singular test &amp; anomaly SQL</td><td class="num red">2 files</td><td class="wrap dim"><b>Pipeline:</b> update <span class="id">tests/assert_crossover_guests_exist.sql</span> and <span class="id">sql/data_anomaly_detection.sql</span> to reference <span class="id">player_sk</span>, <span class="id">fct_ratings</span>, and <span class="id">fct_campaign_redemption</span></td></tr>
+        <tr><td class="num dim">12</td><td class="col">Failsafe CSV path mismatch in <span class="id">app.py</span></td><td class="num orange">4 rows (1 file)</td><td class="wrap dim"><b>Pipeline:</b> <span class="id">app.py</span> and <span class="id">extract_campaign_data.py</span> reference <span class="id">campaign_summary_failsafe.csv</span> in root instead of <span class="id">data/campaign_summary_failsafe.csv</span></td></tr>
+        <tr><td class="num dim">13</td><td class="col">Hardcoded <span class="id">UNKNOWN_PLAYER</span> sentinel row in snapshot spine</td><td class="num dim">1 row</td><td class="wrap dim"><b>Pipeline:</b> union the unknown member default in <span class="id">dim_players</span> after snapshotting rather than inside <span class="id">int_player_identity_map</span></td></tr>
+        <tr><td class="num dim">14</td><td class="col">Empty gold model <span class="id">exec_daily_dashboard.sql</span> &amp; unused macro</td><td class="num dim">0 bytes / 0 calls</td><td class="wrap dim"><b>Pipeline:</b> implement or remove <span class="id">models/gold/exec_daily_dashboard.sql</span> and apply <span class="id">clean_placeholders</span> in staging string columns</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="s">
+    <h2>Input for the data contract and the pipeline</h2>
+    <p class="one">The profile modified 0 project files. The data contract and the pipeline start from these 16 facts.</p>
+    <div class="vis copy">
+      <button onclick="navigator.clipboard.writeText(document.getElementById('contract-spec').innerText);this.innerText='COPIED';this.classList.add('done');">COPY</button>
+      <pre id="contract-spec"><span class="f"><b>Source systems:</b> BigQuery dataset nwr-data-platform.bronze (4 tables: cms_players, loyalty_members, cms_ratings, promo_redemptions) + local extract data/campaign_summary_failsafe.csv</span><span class="f"><b>Delivery &amp; format:</b> Python DataFrame load via WRITE_TRUNCATE (8,000 bronze rows); UTF-8 CSV with comma delimiter and CRLF line endings (4 rows, 411 bytes)</span><span class="f"><b>Audit &amp; lineage columns:</b> add _ingest_run_id (STRING), _source_file_name (STRING), _loaded_at_utc (TIMESTAMP UTC), and _record_hash (STRING) across all 4 bronze tables and staging views</span><span class="f"><b>Primary &amp; natural keys:</b> cms_players: cms_player_id (CMS00000..CMS00799); loyalty_members: member_no (LOY00000..LOY00699); cms_ratings: composite (cms_player_id, rating_ts, game_type); promo_redemptions: composite (campaign_id, member_no, redemption_ts)</span><span class="f"><b>Cross-system identity key:</b> email links cms_players (800) and loyalty_members (700) into 937 distinct individuals (563 crossover, 237 casino-only, 137 loyalty-only); do not overwrite loyalty_members.email after sampling base_profiles</span><span class="f"><b>Foreign keys &amp; orphans:</b> cms_ratings.cms_player_id -> cms_players.cms_player_id (0.0 % orphans; 798/800 active); promo_redemptions.member_no -> loyalty_members.member_no (0.0 % orphans; 619/700 active)</span><span class="f"><b>Trip attribution grain:</b> 232 of 1,500 redemptions (15.5 %) have a matching casino rating on the exact redemption date ($617,560.48 coin-in, $37,296.06 theo win); 962 belong to crossover players without same-day play; 306 belong to loyalty-only members</span><span class="f"><b>Dates &amp; timestamps:</b> dob (1946-01-21..2005-10-20) and enroll_date (2021-12-09..2026-11-27) as DATE; rating_ts and redemption_ts as UTC TIMESTAMP across a continuous 31-day window (0 missing days)</span><span class="f"><b>Numeric &amp; currency types:</b> coin_in (50.00..5000.00), offer_amount (10.00..250.00), and house_edge (0.08 Slots, 0.015 Table Games) cast from FLOAT64 to NUMERIC(18,4) in staging</span><span class="f"><b>Domain &amp; causal rules:</b> enforce age_at_enrollment >= 21 (26 violations in current seed) and DATE(redemption_ts) >= enroll_date (15 violations in current seed)</span><span class="f"><b>Placeholder &amp; null handling:</b> apply clean_placeholders macro to all staging text columns; move the UNKNOWN_PLAYER sentinel row out of int_player_identity_map so it is not snapshotted in snp_players</span><span class="f"><b>SCD Type 2 consumption:</b> filter dim_players on is_current = true when joining to current-state marts, or join facts on valid_from / valid_to window</span><span class="f"><b>Restricted PII columns:</b> first_name, last_name, email, and dob in cms_players and loyalty_members require masking / policy tags; drop first_name and last_name from gold mart_player_daily_summary</span><span class="f"><b>Code lists:</b> loyalty_members.tier in ('Classic' 49.7%, 'Silver' 29.7%, 'Gold' 15.0%, 'Platinum' 5.6%); cms_ratings.game_type in ('Slots' 71.8%, 'Blackjack' 9.7%, 'Roulette' 9.7%, 'Baccarat' 8.7%); promo_redemptions.campaign_id in ('CMP_001', 'CMP_002', 'CMP_003', 'CMP_004')</span><span class="f"><b>Metadata alignment:</b> document all 25 bronze columns in sources.yml; align schema.yml (cms_player_id, is_current) and fct_ratings.sql (include game_type in sk_rating_id)</span><span class="f"><b>Test &amp; app alignment:</b> fix column references in tests/assert_crossover_guests_exist.sql and sql/data_anomaly_detection.sql; point app.py to data/campaign_summary_failsafe.csv</span></pre>
+    </div>
+  </section>
+</main>
+</body>
+</html>

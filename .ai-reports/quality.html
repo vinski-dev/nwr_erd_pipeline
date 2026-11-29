@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Quality &amp; Freshness — NWR ERD Analytics Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Bricolage Grotesque';
+    src: url('../.gemini/skills/quality/references/fonts/BricolageGrotesque-700.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../.gemini/skills/quality/references/fonts/JetBrainsMono-500.woff2') format('woff2');
+    font-weight: 500; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --bg: #14111f;
+    --bg-deep: #0d0b14;
+    --panel: #1c182b;
+    --panel-2: #241f37;
+    --panel-3: #2d2744;
+    --ink: #f0ecf9;
+    --ink-dim: #b4a9cf;
+    --muted: #766a94;
+    --line: #2e2846;
+    --line-2: #3b3358;
+    --brand-purple: #9d7fe8;
+    --brand-pink: #e56b93;
+    --ok: #3ec995;
+    --warn: #f0b449;
+    --bad: #f06575;
+    --blue: #5ea4f5;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background:
+      radial-gradient(950px 460px at 88% -8%, rgba(229,107,147,0.12), transparent 60%),
+      radial-gradient(850px 460px at 8% -5%, rgba(157,127,232,0.14), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1460px; margin: 0 auto; padding: 28px 28px 80px; }
+
+  header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .brand-dot {
+    width: 11px; height: 11px; border-radius: 3px;
+    background: linear-gradient(135deg, var(--brand-purple), var(--brand-pink));
+    box-shadow: 0 0 14px rgba(229,107,147,0.45);
+  }
+  .eyebrow {
+    color: var(--brand-purple); font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  h1 {
+    font-family: var(--display); margin: 0; font-size: 27px; font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .sub { color: var(--ink-dim); font-size: 12.5px; margin-top: 6px; font-family: var(--mono); }
+
+  .meta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 7px 12px; font-family: var(--mono); font-size: 11.5px; color: var(--ink-dim);
+  }
+  .pill b { color: var(--ink); font-weight: 600; }
+
+  .kpis {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 20px;
+  }
+  .kpi {
+    background: linear-gradient(180deg, var(--panel) 0%, rgba(28,24,43,0.72) 100%);
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    position: relative; overflow: hidden;
+  }
+  .kpi::before {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--brand-purple), var(--brand-pink));
+    opacity: 0.7;
+  }
+  .kpi .k { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+  .kpi .v { font-family: var(--display); font-size: 24px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+  .kpi .s { color: var(--ink-dim); font-size: 11.5px; margin-top: 2px; font-family: var(--mono); }
+
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 30px 0 12px; gap: 12px; flex-wrap: wrap;
+  }
+  .sec-head h2 {
+    font-family: var(--display); margin: 0; font-size: 15px; font-weight: 700;
+    letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sec-head h2::before {
+    content: ""; width: 4px; height: 14px; border-radius: 2px;
+    background: linear-gradient(180deg, var(--brand-purple), var(--brand-pink));
+    display: inline-block;
+  }
+  .sec-head .hint { color: var(--muted); font-family: var(--mono); font-size: 11.5px; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px; overflow: hidden;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+
+  .findings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .finding {
+    background: var(--panel); border: 1px solid var(--line);
+    border-left: 3px solid var(--warn); border-radius: 10px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .finding.bad { border-left-color: var(--bad); }
+  .finding.ok  { border-left-color: var(--ok); }
+  .finding .f-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .finding .f-title { font-weight: 600; color: var(--ink); font-size: 13.5px; }
+  .finding .f-tag {
+    font-family: var(--mono); font-size: 10.5px; padding: 2px 8px; border-radius: 99px;
+    background: var(--panel-2); color: var(--ink-dim); border: 1px solid var(--line-2);
+  }
+  .finding.bad .f-tag { color: var(--bad); border-color: rgba(240,101,117,0.45); background: rgba(240,101,117,0.1); }
+  .finding.warn .f-tag { color: var(--warn); border-color: rgba(240,180,73,0.45); background: rgba(240,180,73,0.1); }
+  .finding.ok .f-tag { color: var(--ok); border-color: rgba(62,201,149,0.45); background: rgba(62,201,149,0.1); }
+  .finding .f-body { color: var(--ink-dim); font-size: 12.5px; }
+  .finding code {
+    font-family: var(--mono); font-size: 11.5px; background: var(--bg-deep);
+    padding: 1px 5px; border-radius: 4px; color: var(--ink); border: 1px solid var(--line);
+  }
+
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+  table.tbl th, table.tbl td {
+    text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  table.tbl th {
+    color: var(--muted); font-weight: 600; font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: 0.08em; background: var(--bg-deep);
+  }
+  table.tbl tr:hover td { background: rgba(157,127,232,0.06); }
+  .num { font-family: var(--mono); text-align: right !important; font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--mono); }
+
+  .badge {
+    display: inline-block; font-family: var(--mono); font-size: 10.5px;
+    padding: 2px 7px; border-radius: 4px; border: 1px solid var(--line-2);
+    background: var(--panel-2); color: var(--ink-dim);
+  }
+  .badge.ok   { color: var(--ok);   border-color: rgba(62,201,149,0.45); background: rgba(62,201,149,0.1); }
+  .badge.warn { color: var(--warn); border-color: rgba(240,180,73,0.45); background: rgba(240,180,73,0.1); }
+  .badge.bad  { color: var(--bad);  border-color: rgba(240,101,117,0.45); background: rgba(240,101,117,0.12); }
+  .badge.purple { color: var(--brand-purple); border-color: rgba(157,127,232,0.45); background: rgba(157,127,232,0.12); }
+
+  .legend { display: flex; gap: 16px; font-family: var(--mono); font-size: 11px; color: var(--ink-dim); flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+  svg { display: block; width: 100%; height: auto; }
+
+  @media (max-width: 1080px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .grid-2, .grid-3, .findings { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="eyebrow">NWR Resort &amp; Casino · Airflow + dbt BigQuery Platform · Quality Report</span>
+      </div>
+      <h1>Data Quality, Check Results &amp; Table Readiness</h1>
+      <div class="sub">DAG: nwr_end_to_end_campaign_pipeline · Window: 2026-10-19 → 2026-11-29 (22 DAG runs) · Latest run: 2026-11-28T21:20:52Z (34/34 PASS)</div>
+    </div>
+    <div class="meta">
+      <div class="pill">SLA <b>05:00 UTC daily</b></div>
+      <div class="pill">dbt build <b>34/34 PASS</b></div>
+      <div class="pill">Data tests <b>22 + 1 unit test</b></div>
+      <div class="pill">Verdict <b>6 safe · 2 care · 1 do not use</b></div>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k">Latest Run Checks</div>
+      <div class="v" style="color:var(--ok)">34 / 34</div>
+      <div class="s">11 models/snap · 23 tests PASS</div>
+    </div>
+    <div class="kpi">
+      <div class="k">DAG Runs (40d)</div>
+      <div class="v">22</div>
+      <div class="s">14 passed · 8 failed (Nov 6–28)</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Cross-System Identity</div>
+      <div class="v" style="color:var(--ok)">563 / 937</div>
+      <div class="s">60.1% crossover guests resolved</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Domain Rule Warnings</div>
+      <div class="v" style="color:var(--warn)">41 rows</div>
+      <div class="s">26 under-21 · 15 pre-enroll redeem</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Offer Reconciliation</div>
+      <div class="v" style="color:var(--ok)">$0.00 diff</div>
+      <div class="s">$199,236.00 bronze = gold = CSV</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Latest Freshness</div>
+      <div class="v" style="color:var(--ok)">&lt; 15m</div>
+      <div class="s">Refreshed 2026-11-28 21:22 UTC</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: TABLE VERDICT SUMMARY -->
+  <div class="sec-head">
+    <h2>Table-by-Table Consumption Verdict Today</h2>
+    <div class="hint">Verified against live BigQuery datasets (bronze, snapshots, dbt_erd_nwr_silver, dbt_erd_nwr_gold) &amp; dbt run_results.json [high]</div>
+  </div>
+  <div class="card">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Table / View / Artifact</th>
+          <th class="num">Row Count</th>
+          <th>Last Refreshed (UTC)</th>
+          <th>Checks Covering Table</th>
+          <th>Verdict Today</th>
+          <th>Consumption Guidance &amp; Known Caveats</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge purple">GOLD</span></td>
+          <td class="mono"><b>dbt_erd_nwr_gold.mart_campaign_performance</b></td>
+          <td class="num">1,500</td>
+          <td class="mono">2026-11-28 21:21:55</td>
+          <td class="mono">6 / 6 PASS</td>
+          <td><span class="badge warn">use with care</span></td>
+          <td>All 6 dbt tests pass (`sk_redemption_id` unique/not_null, `player_sk` FK, `offer_amount >= 0`, `trip_coin_in >= 0`, `campaign_net_margin` numeric). <b>Caveat:</b> Same-day join (`CAST(redemption_date AS DATE) = play_date`) attributes play on 233 of 1,500 redemptions (`$635,229.52` `trip_coin_in`), and 16 player-days with 2 redemptions duplicate that day's coin-in across both rows (`+$17,669.04`).</td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">GOLD</span></td>
+          <td class="mono"><b>dbt_erd_nwr_gold.mart_player_daily_summary</b></td>
+          <td class="num">4,447</td>
+          <td class="mono">2026-11-28 21:21:51</td>
+          <td class="mono">3 / 3 PASS</td>
+          <td><span class="badge warn">use with care</span></td>
+          <td>Partitioned by `play_date` (50-day expiration), clustered by `loyalty_tier, player_sk`. Reconciles 100% with `fct_ratings` (`$12,612,543.87` coin-in, `$781,686.76` theo win). <b>Caveat:</b> Exposes unmasked `first_name` and `last_name` PII in Gold layer; restrict BI query access.</td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">GOLD</span></td>
+          <td class="mono"><b>data/campaign_summary_failsafe.csv</b></td>
+          <td class="num">4</td>
+          <td class="mono">2026-11-28 21:22:02</td>
+          <td class="mono">Reconciled ($0.00 diff)</td>
+          <td><span class="badge ok">safe to use</span></td>
+          <td>Extracted by `extract_dashboard_data` immediately after `dbt_build_models`. Matches `mart_campaign_performance` totals to the cent (`$199,236.00` offer, `$635,229.52` trip coin-in, `$37,252.32` theo win, `-$161,983.68` net margin).</td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">GOLD</span></td>
+          <td class="mono"><b>models/gold/exec_daily_dashboard.sql</b></td>
+          <td class="num">0 (unbuilt)</td>
+          <td class="mono">Never built</td>
+          <td class="mono">0 checks</td>
+          <td><span class="badge bad">do not use</span></td>
+          <td>File `nwr_erd_pipeline/models/gold/exec_daily_dashboard.sql` is a 0-byte placeholder and is skipped by `dbt build`. Consumers needing executive KPIs should query `mart_campaign_performance` or `campaign_summary_failsafe.csv`.</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono"><b>dbt_erd_nwr_silver.dim_players</b> ( &amp; <span class="mono">snapshots.snp_players</span>)</td>
+          <td class="num">938</td>
+          <td class="mono">2026-11-28 21:21:44</td>
+          <td class="mono">5 / 5 PASS</td>
+          <td><span class="badge ok">safe to use</span></td>
+          <td>SCD Type 2 dimension over `snp_players` (937 distinct individuals + 1 `UNKNOWN_PLAYER` sentinel). Singular test `assert_crossover_guests_exist` enforces &gt;0 `Omni-Channel Crossover` guests (563 active).</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono"><b>dbt_erd_nwr_silver.fct_ratings</b></td>
+          <td class="num">5,000</td>
+          <td class="mono">2026-11-28 21:21:46</td>
+          <td class="mono">5 / 5 PASS</td>
+          <td><span class="badge ok">safe to use</span></td>
+          <td>Incremental `merge` on `sk_rating_id`. Unit test `test_valid_theoretical_win_math` verifies `coin_in * house_edge` calculation (`Slots` 8%, table games 1.5%). Zero orphan `player_sk` keys.</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono"><b>dbt_erd_nwr_silver.fct_campaign_redemption</b></td>
+          <td class="num">1,500</td>
+          <td class="mono">2026-11-28 21:21:45</td>
+          <td class="mono">4 / 4 PASS</td>
+          <td><span class="badge ok">safe to use</span></td>
+          <td>Incremental `insert_overwrite` partitioned by `DAY(redemption_date)` with 50-day partition expiry. All 1,500 redemptions map cleanly to valid `player_sk` records in `dim_players`.</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono"><b>dbt_erd_nwr.int_player_identity_map</b></td>
+          <td class="num">938</td>
+          <td class="mono">2026-11-28 21:21:33</td>
+          <td class="mono">Covered by downstream</td>
+          <td><span class="badge ok">safe to use</span></td>
+          <td>Full outer join view combining `stg_cms_players` (800) and `stg_loyalty_members` (700) on normalized email (`563` crossover, `237` casino-only, `137` loyalty-only, `1` sentinel).</td>
+        </tr>
+        <tr>
+          <td><span class="badge">BRONZE</span></td>
+          <td class="mono"><b>bronze.cms_players / loyalty_members / cms_ratings / promo_redemptions</b></td>
+          <td class="num">8,000</td>
+          <td class="mono">2026-11-28 21:21:05</td>
+          <td class="mono">Raw profiler PASS</td>
+          <td><span class="badge ok">safe to use</span></td>
+          <td>0% NULL values across all 25 columns; 0 duplicate primary keys; 0 orphan foreign keys. 41 synthetic temporal rows (`26` under-21 enrollments, `15` pre-enrollment redemptions) documented in contract.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 2: KEY FINDINGS -->
+  <div class="sec-head">
+    <h2>What Needs Attention</h2>
+    <div class="hint">4 operational &amp; modeling findings ranked by downstream consumer impact</div>
+  </div>
+  <div class="findings">
+    <div class="finding ok">
+      <div class="f-top">
+        <div class="f-title">1. Nov 6–28 BigQuery Sandbox Outage Resolved (34/34 Checks Passing)</div>
+        <span class="f-tag">[high] RESOLVED · 2026-11-28</span>
+      </div>
+      <div class="f-body">
+        Between <code>2026-11-06</code> and <code>2026-11-28</code>, 8 scheduled Airflow runs failed because BigQuery Sandbox rejected tables/partitions without a &lt;60-day expiration (HTTP 403) and rejected temp-table DML in <code>bq_data_profiler_01.sql</code> (HTTP 400). Dataset default expirations (50 days), dbt model <code>+hours_to_expiration: 1200</code> / <code>partition_expiration_days=50</code>, and a pure-CTE dynamic profiler query are now deployed and verified on run <code>manual__2026-11-28T21:20:52+00:00</code>.
+      </div>
+    </div>
+
+    <div class="finding ok">
+      <div class="f-top">
+        <div class="f-title">2. Cross-System Identity Spine Guarded by New Singular Test</div>
+        <span class="f-tag">[high] GUARDED · 563 CROSSOVERS</span>
+      </div>
+      <div class="f-body">
+        A regression in <code>scripts/erd_data_generator.py</code> previously overwrote <code>loyalty_members.email</code> with unique loyalty-only addresses, severing the join to <code>cms_players.email</code> and dropping attributed <code>trip_coin_in</code> to <code>$0.00</code>. The generator fix restored all 563 crossover guests, and <code>tests/assert_crossover_guests_exist.sql</code> now fails the dbt build if crossover count ever drops to 0.
+      </div>
+    </div>
+
+    <div class="finding warn">
+      <div class="f-top">
+        <div class="f-title">3. Same-Day Multi-Redemption Fan-Out in mart_campaign_performance</div>
+        <span class="f-tag">[high] MODELING CAVEAT · +$17,669.04</span>
+      </div>
+      <div class="f-body">
+        <code>mart_campaign_performance</code> joins redemptions to <code>mart_player_daily_summary</code> on <code>player_sk</code> and <code>CAST(redemption_date AS DATE) = play_date</code>. When a guest redeems 2 offers on the same calendar date (16 player-days / 32 redemption rows), that day's <code>total_coin_in</code> is attributed to both redemptions, adding <code>$17,669.04</code> coin-in (<code>$1,059.41</code> theo win) above distinct player-day volume (<code>$617,560.48</code>).
+      </div>
+    </div>
+
+    <div class="finding bad">
+      <div class="f-top">
+        <div class="f-title">4. 41 Upstream Temporal Domain Violations &amp; Unbuilt exec_daily_dashboard</div>
+        <span class="f-tag">[high] 41 ROWS · 1 EMPTY MODEL</span>
+      </div>
+      <div class="f-body">
+        In <code>bronze.loyalty_members</code>, 26 rows have <code>enroll_date</code> prior to the guest's 21st birthday (min age 16.57 yrs). In <code>bronze.promo_redemptions</code>, 15 rows have <code>DATE(redemption_ts) &lt; enroll_date</code>. Neither rule is currently enforced as a quarantine filter in staging. Additionally, <code>models/gold/exec_daily_dashboard.sql</code> is an empty 0-byte file.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: WHEN GOLD WAS READY (SLA CHART) -->
+  <div class="sec-head">
+    <h2>When Gold Was Ready — 22 Airflow DAG Runs vs 05:00 UTC SLA</h2>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--ok)"></i>Met 05:00 UTC schedule (&lt;15m duration)</span>
+      <span><i class="sw" style="background:var(--blue)"></i>Manual recovery run (34/34 PASS)</span>
+      <span><i class="sw" style="background:var(--bad)"></i>Failed in Sandbox outage (dbt skipped)</span>
+    </div>
+  </div>
+  <div class="card">
+    <svg viewBox="0 0 1100 225" aria-label="DAG Run History and SLA Chart">
+      <line x1="65" y1="30" x2="1070" y2="30" stroke="#2e2846" stroke-dasharray="3 3"/>
+      <line x1="65" y1="75" x2="1070" y2="75" stroke="#f0b449" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <line x1="65" y1="125" x2="1070" y2="125" stroke="#2e2846" stroke-dasharray="3 3"/>
+      <line x1="65" y1="175" x2="1070" y2="175" stroke="#2e2846"/>
+
+      <text x="58" y="34" fill="#766a94" font-family="JetBrains Mono" font-size="10" text-anchor="end">30m</text>
+      <text x="58" y="79" fill="#f0b449" font-family="JetBrains Mono" font-size="10" text-anchor="end">15m SLA</text>
+      <text x="58" y="129" fill="#766a94" font-family="JetBrains Mono" font-size="10" text-anchor="end">7.5m</text>
+      <text x="58" y="179" fill="#766a94" font-family="JetBrains Mono" font-size="10" text-anchor="end">0m</text>
+
+      <!-- 13 passing scheduled runs: Oct 20 - Nov 05 -->
+      <g>
+        <!-- Run 1: Oct 19 manual init -->
+        <rect x="78" y="150" width="28" height="25" rx="3" fill="#3ec995"/>
+        <text x="92" y="145" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1.8m</text>
+        <text x="92" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">10-19</text>
+
+        <!-- Run 2: Oct 20 -->
+        <rect x="123" y="148" width="28" height="27" rx="3" fill="#3ec995"/>
+        <text x="137" y="143" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">2.1m</text>
+        <text x="137" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">10-20</text>
+
+        <!-- Run 3: Oct 21 -->
+        <rect x="168" y="149" width="28" height="26" rx="3" fill="#3ec995"/>
+        <text x="182" y="144" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">2.0m</text>
+        <text x="182" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">10-21</text>
+
+        <!-- Run 4: Oct 24 -->
+        <rect x="213" y="147" width="28" height="28" rx="3" fill="#3ec995"/>
+        <text x="227" y="142" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">2.2m</text>
+        <text x="227" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">10-24</text>
+
+        <!-- Run 5: Oct 26 -->
+        <rect x="258" y="149" width="28" height="26" rx="3" fill="#3ec995"/>
+        <text x="272" y="144" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1.9m</text>
+        <text x="272" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">10-26</text>
+
+        <!-- Run 6: Oct 27 -->
+        <rect x="303" y="148" width="28" height="27" rx="3" fill="#3ec995"/>
+        <text x="317" y="143" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">2.0m</text>
+        <text x="317" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">10-27</text>
+
+        <!-- Run 7: Oct 28 -->
+        <rect x="348" y="150" width="28" height="25" rx="3" fill="#3ec995"/>
+        <text x="362" y="145" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1.8m</text>
+        <text x="362" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">10-28</text>
+
+        <!-- Run 8: Oct 29 -->
+        <rect x="393" y="149" width="28" height="26" rx="3" fill="#3ec995"/>
+        <text x="407" y="144" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1.9m</text>
+        <text x="407" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">10-29</text>
+
+        <!-- Run 9: Oct 31 -->
+        <rect x="438" y="147" width="28" height="28" rx="3" fill="#3ec995"/>
+        <text x="452" y="142" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">2.1m</text>
+        <text x="452" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">10-31</text>
+
+        <!-- Run 10: Nov 01 -->
+        <rect x="483" y="148" width="28" height="27" rx="3" fill="#3ec995"/>
+        <text x="497" y="143" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">2.0m</text>
+        <text x="497" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-01</text>
+
+        <!-- Run 11: Nov 02 -->
+        <rect x="528" y="149" width="28" height="26" rx="3" fill="#3ec995"/>
+        <text x="542" y="144" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">1.9m</text>
+        <text x="542" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-02</text>
+
+        <!-- Run 12: Nov 04 -->
+        <rect x="573" y="148" width="28" height="27" rx="3" fill="#3ec995"/>
+        <text x="587" y="143" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">2.0m</text>
+        <text x="587" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-04</text>
+
+        <!-- Run 13: Nov 05 -->
+        <rect x="618" y="146" width="28" height="29" rx="3" fill="#3ec995"/>
+        <text x="632" y="141" fill="#b4a9cf" font-family="JetBrains Mono" font-size="9" text-anchor="middle">2.2m</text>
+        <text x="632" y="195" fill="#766a94" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-05</text>
+
+        <!-- 8 Failed Runs: Nov 06 to Nov 28 -->
+        <rect x="663" y="45" width="28" height="130" rx="3" fill="rgba(240,101,117,0.28)" stroke="#f06575"/>
+        <text x="677" y="39" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">FAIL</text>
+        <text x="677" y="195" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-06</text>
+
+        <rect x="708" y="45" width="28" height="130" rx="3" fill="rgba(240,101,117,0.28)" stroke="#f06575"/>
+        <text x="722" y="39" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">FAIL</text>
+        <text x="722" y="195" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-19</text>
+
+        <rect x="753" y="45" width="28" height="130" rx="3" fill="rgba(240,101,117,0.28)" stroke="#f06575"/>
+        <text x="767" y="39" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">FAIL</text>
+        <text x="767" y="195" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-20</text>
+
+        <rect x="798" y="45" width="28" height="130" rx="3" fill="rgba(240,101,117,0.28)" stroke="#f06575"/>
+        <text x="812" y="39" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">FAIL</text>
+        <text x="812" y="195" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-21</text>
+
+        <rect x="843" y="45" width="28" height="130" rx="3" fill="rgba(240,101,117,0.28)" stroke="#f06575"/>
+        <text x="857" y="39" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">FAIL</text>
+        <text x="857" y="195" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-22</text>
+
+        <rect x="888" y="45" width="28" height="130" rx="3" fill="rgba(240,101,117,0.28)" stroke="#f06575"/>
+        <text x="902" y="39" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">FAIL</text>
+        <text x="902" y="195" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-23</text>
+
+        <rect x="933" y="45" width="28" height="130" rx="3" fill="rgba(240,101,117,0.28)" stroke="#f06575"/>
+        <text x="947" y="39" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">FAIL</text>
+        <text x="947" y="195" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-27</text>
+
+        <rect x="978" y="45" width="28" height="130" rx="3" fill="rgba(240,101,117,0.28)" stroke="#f06575"/>
+        <text x="992" y="39" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">FAIL</text>
+        <text x="992" y="195" fill="#f06575" font-family="JetBrains Mono" font-size="9" text-anchor="middle">11-28</text>
+
+        <!-- Run 22: Nov 28 Recovery Run -->
+        <rect x="1023" y="152" width="32" height="23" rx="3" fill="#5ea4f5"/>
+        <text x="1039" y="146" fill="#5ea4f5" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle">1.4m</text>
+        <text x="1039" y="195" fill="#5ea4f5" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle">11-28R</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- SECTION 4: EVERY CHECK across layers -->
+  <div class="sec-head">
+    <h2>Every Check Across the Pipeline — Latest Build &amp; 22-Run History</h2>
+    <div class="hint">22 dbt schema/data tests · 1 dbt unit test · 2 SQL profiler gates · 2 domain audits</div>
+  </div>
+  <div class="card">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Target Model / Table</th>
+          <th>Check / Test Name</th>
+          <th>Rule Type</th>
+          <th class="num">Oct 20–Nov 05 (13 runs)</th>
+          <th class="num">Nov 06–Nov 28 (8 runs)</th>
+          <th>Latest Run (Nov 28 21:20Z)</th>
+          <th class="num">Exec Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge">BRONZE</span></td>
+          <td class="mono">bronze.* (4 tables)</td>
+          <td class="mono">profile_raw_data (bq_data_profiler_01.sql)</td>
+          <td>Dynamic CTE schema &amp; null/distinct profiler</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge bad">8 FAIL (DML/403)</span></td>
+          <td><span class="badge ok">PASS (25 cols profiled)</span></td>
+          <td class="num">2.41s</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono">dim_players</td>
+          <td class="mono">not_null_dim_players_player_sk</td>
+          <td>Primary / master key non-null</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (0 failures)</span></td>
+          <td class="num">1.76s</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono">dim_players</td>
+          <td class="mono">not_null_dim_players_player_version_sk</td>
+          <td>SCD2 version surrogate key non-null</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (0 failures)</span></td>
+          <td class="num">1.72s</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono">dim_players</td>
+          <td class="mono">unique_dim_players_player_version_sk</td>
+          <td>SCD2 version surrogate key uniqueness</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (0 duplicates)</span></td>
+          <td class="num">1.76s</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono">dim_players</td>
+          <td class="mono">dbt_expectations...email_match_regex</td>
+          <td>RFC email format validation</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (937 valid emails)</span></td>
+          <td class="num">1.79s</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono">dim_players</td>
+          <td class="mono"><b>assert_crossover_guests_exist</b></td>
+          <td>Singular test: Omni-Channel Crossover &gt; 0</td>
+          <td class="num"><span class="badge">N/A (Added Nov 28)</span></td>
+          <td class="num"><span class="badge">N/A</span></td>
+          <td><span class="badge ok">PASS (563 crossovers)</span></td>
+          <td class="num">1.88s</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono">fct_ratings</td>
+          <td class="mono"><b>fct_ratings::test_valid_theoretical_win_math</b></td>
+          <td>dbt Unit Test (Slots 8% &amp; Table 1.5% math)</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (unit fixture)</span></td>
+          <td class="num">2.28s</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono">fct_ratings</td>
+          <td class="mono">not_null &amp; unique_fct_ratings_sk_rating_id</td>
+          <td>Fact surrogate key integrity (2 tests)</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (5,000 rows)</span></td>
+          <td class="num">1.91s</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono">fct_ratings</td>
+          <td class="mono">not_null &amp; relationships_fct_ratings_player_sk</td>
+          <td>Referential integrity -&gt; dim_players.player_sk (2 tests)</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (0 orphans)</span></td>
+          <td class="num">2.08s</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono">fct_ratings</td>
+          <td class="mono">dbt_expectations...theoretical_win_between</td>
+          <td>Range check: theoretical_win &gt;= 0</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (min $0.75)</span></td>
+          <td class="num">1.64s</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono">fct_campaign_redemption</td>
+          <td class="mono">not_null &amp; unique_sk_redemption_id</td>
+          <td>Fact surrogate key integrity (2 tests)</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (1,500 rows)</span></td>
+          <td class="num">1.74s</td>
+        </tr>
+        <tr>
+          <td><span class="badge">SILVER</span></td>
+          <td class="mono">fct_campaign_redemption</td>
+          <td class="mono">not_null_player_sk / sk_campaign_id &amp; relationships</td>
+          <td>Referential integrity -&gt; dim_players.player_sk (3 tests)</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (0 orphans)</span></td>
+          <td class="num">2.24s</td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">GOLD</span></td>
+          <td class="mono">mart_player_daily_summary</td>
+          <td class="mono">not_null_player_sk &amp; play_date / total_coin_in &gt;= 0</td>
+          <td>Grain &amp; non-negative metric checks (3 tests)</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (4,447 rows)</span></td>
+          <td class="num">1.88s</td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">GOLD</span></td>
+          <td class="mono">mart_campaign_performance</td>
+          <td class="mono">unique &amp; not_null_sk_redemption_id / player_sk FK</td>
+          <td>Mart grain &amp; dim_players FK checks (3 tests)</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (1,500 rows)</span></td>
+          <td class="num">1.88s</td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">GOLD</span></td>
+          <td class="mono">mart_campaign_performance</td>
+          <td class="mono">offer_amount &gt;= 0 / trip_coin_in &gt;= 0 / net_margin</td>
+          <td>Financial domain &amp; ROI metric checks (3 tests)</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (0 violations)</span></td>
+          <td class="num">1.68s</td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">GOLD</span></td>
+          <td class="mono">dbt_erd_nwr_silver / gold</td>
+          <td class="mono">profile_transformed_data (profile_table.py)</td>
+          <td>Post-build statistical profiler across 5 tables</td>
+          <td class="num"><span class="badge ok">13 PASS</span></td>
+          <td class="num"><span class="badge">8 SKIPPED</span></td>
+          <td><span class="badge ok">PASS (5 tables profiled)</span></td>
+          <td class="num">4.82s</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 5: DOMAIN ANOMALIES & MISSED SLA LOG -->
+  <div class="grid-2" style="margin-top:14px;">
+    <div>
+      <div class="sec-head" style="margin-top:16px;">
+        <h2>Unquarantined Domain Anomalies in Source</h2>
+        <div class="hint">41 rows passing through staging without filter</div>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Source Table</th>
+              <th>Domain Rule</th>
+              <th class="num">Flagged Rows</th>
+              <th class="num">% of Table</th>
+              <th>Observed Extremes (Masked)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">bronze.loyalty_members</td>
+              <td><code>enroll_date &gt;= dob + 21 years</code></td>
+              <td class="num" style="color:var(--warn);font-weight:600;">26</td>
+              <td class="num">3.71%</td>
+              <td class="mono">Min age at enrollment: 16.57 yrs (LOY00***)</td>
+            </tr>
+            <tr>
+              <td class="mono">bronze.promo_redemptions</td>
+              <td><code>DATE(redemption_ts) &gt;= enroll_date</code></td>
+              <td class="num" style="color:var(--warn);font-weight:600;">15</td>
+              <td class="num">1.00%</td>
+              <td class="mono">Redemption up to 25 days before enroll_date</td>
+            </tr>
+            <tr>
+              <td class="mono">dbt_erd_nwr_gold.mart_player_daily_summary</td>
+              <td><code>PII masking in Gold BI layer</code></td>
+              <td class="num" style="color:var(--warn);font-weight:600;">4,447</td>
+              <td class="num">100.0%</td>
+              <td class="mono">Exposes unmasked first_name &amp; last_name</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-head" style="margin-top:16px;">
+        <h2>The Days the SLA Was Missed (Nov 6–28)</h2>
+        <div class="hint">Root cause &amp; permanent fix verified</div>
+      </div>
+      <div class="card">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Run Date(s)</th>
+              <th>Failed Task</th>
+              <th>Error Code &amp; Root Cause</th>
+              <th>Fix Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">2026-11-06 → 2026-11-28 (8 runs)</td>
+              <td class="mono">ingest_raw_data (silent) &amp; dbt_build_models</td>
+              <td><code>403 Forbidden</code>: BigQuery Sandbox requires <code>default_table_expiration_ms</code> and partition expiration &lt; 60 days.</td>
+              <td><span class="badge ok">FIXED (50-day expiry)</span></td>
+            </tr>
+            <tr>
+              <td class="mono">2026-11-06 → 2026-11-28 (8 runs)</td>
+              <td class="mono">profile_raw_data</td>
+              <td><code>400 Bad Request</code>: <code>CREATE TEMP TABLE</code> / <code>INSERT INTO</code> blocked by BigQuery Sandbox free-tier DML restriction.</td>
+              <td><span class="badge ok">FIXED (Dynamic CTE)</span></td>
+            </tr>
+            <tr>
+              <td class="mono">Pre-2026-11-28 working tree</td>
+              <td class="mono">ingest_raw_data</td>
+              <td>Synthetic generator overwrote <code>loyalty_members.email</code>, reducing crossover players from 563 to 0.</td>
+              <td><span class="badge ok">FIXED + DBT TEST</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
