@@ -17,20 +17,30 @@ macro-paths: ["macros"]
 snapshot-paths: ["snapshots"]
 
 models:
-  nwr_erd_pipeline: # Replace with the actual project name from the top of your file
+  nwr_erd_pipeline:
 
-    # Your existing Silver configuration
+    # Silver configuration
     silver:
       +schema: silver
-      +materialized: table
 
       staging:
         +materialized: view
 
       intermediate:
+        +schema: silver
         +materialized: table
+        +hours_to_expiration: 1200
 
-    # Add this new block for the Gold layer
+      +schema: silver
+      +materialized: table
+      +hours_to_expiration: 1200
+
+    # Gold configuration
     gold:
       +schema: gold
       +materialized: table
+      +hours_to_expiration: 1200
+
+snapshots:
+  nwr_erd_pipeline:
+    +hours_to_expiration: 1200
