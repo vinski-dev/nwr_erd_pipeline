@@ -1067,3 +1067,473 @@ where redemption_date is null
 [0m21:45:56.350827 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f6474a9e870>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f64986c3d10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f6454108350>]}
 [0m21:45:56.353128 [debug] [MainThread]: Flushing usage events
 [0m21:45:57.520155 [debug] [MainThread]: An error was encountered while trying to flush usage events
+==================== 2026-10-23T14:48:07.817977Z | 01a1693b-c5d8-78e2-bf0c-3882225f179e ====================
+14:48:29.802205 [info ]: 
+==================== Execution Summary =====================
+Finished 'internal' successfully [22.0s]
+[0m23:28:10.273608 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000249B90BA650>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000249B90BA790>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000249B90BA610>]}
+
+
+============================== 23:28:10.345993 | e170dcf0-bbc7-4777-8105-c6e88769fdea ==============================
+[0m23:28:10.345993 [info ] [MainThread]: Running with dbt=1.13.0-b1
+[0m23:28:10.351425 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\Alexis Allen Manuel\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'invocation_command': 'dbt parse', 'log_path': 'D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\logs'}
+[0m23:28:10.356514 [debug] [MainThread]: Tracking: tracking
+[0m23:28:44.637273 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'e170dcf0-bbc7-4777-8105-c6e88769fdea', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000249CA6D8FD0>]}
+[0m23:28:44.880122 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'e170dcf0-bbc7-4777-8105-c6e88769fdea', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000249B48CBC90>]}
+[0m23:28:44.884132 [info ] [MainThread]: Registered adapter: bigquery=1.12.1
+[0m23:28:54.767682 [debug] [MainThread]: checksum: 1970978fb469199bd00e33fac6a2989ccbb59a2c70531d972d505f564af15a48, vars: {}, profile: nwr_erd_pipeline, target: dev, version: 1.13.0b1
+[0m23:29:05.803891 [debug] [MainThread]: Partial parsing enabled: 363 files deleted, 363 files added, 0 files changed.
+[0m23:29:05.808464 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\cast.sql
+[0m23:29:05.812030 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\date.sql
+[0m23:29:05.829123 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\utils\datatypes.sql
+[0m23:29:05.832441 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\utils\md5.sql
+[0m23:29:05.835470 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\day_of_month.sql
+[0m23:29:05.838640 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\safe_add.sql
+[0m23:29:05.842649 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\width_bucket.sql
+[0m23:29:05.845641 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\materialized_view\rename.sql
+[0m23:29:05.849723 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\silver\dim_players.sql
+[0m23:29:05.858774 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\column_values_basic\expect_column_values_to_not_be_in_set.sql
+[0m23:29:05.863487 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\multi-column\expect_column_pair_values_A_to_be_greater_than_B.sql
+[0m23:29:05.866037 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\materialized_view\refresh.sql
+[0m23:29:05.869623 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\jinja_helpers\slugify.sql
+[0m23:29:05.874212 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\options.sql
+[0m23:29:05.876733 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\functions\scalar.sql
+[0m23:29:05.881660 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\table\replace.sql
+[0m23:29:05.885208 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\functions\scalar.sql
+[0m23:29:05.888216 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_unique_value_count_to_be_between.sql
+[0m23:29:05.892781 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\adapters\columns.sql
+[0m23:29:05.895347 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\table.sql
+[0m23:29:05.898443 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\_utils\date_spine.sql
+[0m23:29:05.903101 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\next_month.sql
+[0m23:29:05.906090 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\multi-column\expect_column_pair_values_to_be_equal.sql
+[0m23:29:05.909851 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\silver\staging\stg_loyalty_members.sql
+[0m23:29:05.913900 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_column_count_to_equal.sql
+[0m23:29:05.917450 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_row_count_to_equal.sql
+[0m23:29:05.920462 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\validate_sql.sql
+[0m23:29:05.924452 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_proportion_of_unique_values_to_be_between.sql
+[0m23:29:05.927299 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\string_matching\expect_column_values_to_match_like_pattern_list.sql
+[0m23:29:05.930831 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\drop.sql
+[0m23:29:05.933367 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\materialized_view.sql
+[0m23:29:05.936365 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\snapshots\strategies.sql
+[0m23:29:05.938363 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\unique_combination_of_columns.sql
+[0m23:29:05.941377 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\silver\intermediate\int_player_identity_map.sql
+[0m23:29:05.943387 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\jinja_helpers\_is_relation.sql
+[0m23:29:05.946736 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\right.sql
+[0m23:29:05.950277 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\_generalized\_truth_expression.sql
+[0m23:29:05.953277 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\string_matching\expect_column_values_to_match_like_pattern.sql
+[0m23:29:05.955275 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\jinja_helpers\_is_ephemeral.sql
+[0m23:29:05.958735 [debug] [MainThread]: Partial parsing: added file: dbt://macros\get_custom_name\get_latest_version_pointer_alias.sql
+[0m23:29:05.961246 [debug] [MainThread]: Partial parsing: added file: dbt://macros\python_model\python.sql
+[0m23:29:05.964234 [debug] [MainThread]: Partial parsing: added file: dbt://macros\unit_test_sql\get_fixture_sql.sql
+[0m23:29:05.966780 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\_generalized\expression_between.sql
+[0m23:29:05.968776 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\timestamps.sql
+[0m23:29:05.971774 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://snapshots\dim_players_snapshot.sql
+[0m23:29:05.974735 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\escape_single_quotes.sql
+[0m23:29:05.977767 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\dateadd.sql
+[0m23:29:05.980756 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\functions\aggregate.sql
+[0m23:29:05.982758 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\recency.sql
+[0m23:29:05.985311 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\materialized_view\drop.sql
+[0m23:29:05.987818 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\cast_bool_to_text.sql
+[0m23:29:05.991836 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\jinja_helpers\pretty_time.sql
+[0m23:29:05.993831 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\array_concat.sql
+[0m23:29:05.995838 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\fiscal_date\get_fiscal_year_dates.sql
+[0m23:29:05.999372 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\week_start.sql
+[0m23:29:06.001371 [debug] [MainThread]: Partial parsing: added file: dbt://macros\generic_test_sql\unique.sql
+[0m23:29:06.003917 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_stdev_to_be_between.sql
+[0m23:29:06.007667 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\hash.sql
+[0m23:29:06.010671 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\catalog\catalog.sql
+[0m23:29:06.012677 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\next_month_number.sql
+[0m23:29:06.015664 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\functions\aggregate.sql
+[0m23:29:06.017663 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\date_part.sql
+[0m23:29:06.019667 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\web\get_url_host.sql
+[0m23:29:06.024208 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\distributional\expect_column_values_to_be_within_n_stdevs.sql
+[0m23:29:06.027461 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\silver\staging\stg_cms_ratings.sql
+[0m23:29:06.029618 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://macros\clean_placeholders.sql
+[0m23:29:06.031625 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\array_construct.sql
+[0m23:29:06.034627 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\union.sql
+[0m23:29:06.036628 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_distinct_values_to_contain_set.sql
+[0m23:29:06.038622 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\apply_grants.sql
+[0m23:29:06.043074 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\materialized_view\alter.sql
+[0m23:29:06.046607 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\clone\clone.sql
+[0m23:29:06.049610 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\data_types.sql
+[0m23:29:06.052615 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\any_value.sql
+[0m23:29:06.057170 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\view\rename.sql
+[0m23:29:06.060719 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\_utils\generate_series.sql
+[0m23:29:06.064045 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_column_to_exist.sql
+[0m23:29:06.067379 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\n_days_away.sql
+[0m23:29:06.070382 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\iso_week_start.sql
+[0m23:29:06.073937 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\listagg.sql
+[0m23:29:06.078056 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://tests\assert_valid_rating_metrics.sql
+[0m23:29:06.081588 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\to_unixtimestamp.sql
+[0m23:29:06.086134 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_columns_to_match_ordered_list.sql
+[0m23:29:06.093694 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\column_values_basic\expect_column_values_to_be_in_set.sql
+[0m23:29:06.096683 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\view\drop.sql
+[0m23:29:06.103234 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\last_month_number.sql
+[0m23:29:06.111594 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\split_part.sql
+[0m23:29:06.116109 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\today.sql
+[0m23:29:06.121123 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\fewer_rows_than.sql
+[0m23:29:06.140788 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\catalog\by_schema.sql
+[0m23:29:06.145300 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\silver\fct_campaign_redemption.sql
+[0m23:29:06.149770 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\etc.sql
+[0m23:29:06.153026 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\seeds\seed.sql
+[0m23:29:06.156996 [debug] [MainThread]: Partial parsing: added file: dbt://macros\etc\datetime.sql
+[0m23:29:06.159120 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\functions\scalar_js.sql
+[0m23:29:06.162577 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\date.sql
+[0m23:29:06.166578 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_median_to_be_between.sql
+[0m23:29:06.169589 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_column_count_to_equal_other_table.sql
+[0m23:29:06.172591 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://tests\assert_player_scd2_valid_dates.sql
+[0m23:29:06.178191 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\gold\exec_daily_dashboard.sql
+[0m23:29:06.181184 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\seeds\helpers.sql
+[0m23:29:06.184711 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\expression_is_true.sql
+[0m23:29:06.187739 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\incremental\strategies.sql
+[0m23:29:06.192720 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\adapters.sql
+[0m23:29:06.196300 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\column_values_basic\expect_column_values_to_be_in_type_list.sql
+[0m23:29:06.200394 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\mutually_exclusive_ranges.sql
+[0m23:29:06.203624 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_mean_to_be_between.sql
+[0m23:29:06.208027 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\utils\groupby.sql
+[0m23:29:06.211469 [debug] [MainThread]: Partial parsing: added file: dbt://macros\get_custom_name\get_custom_database.sql
+[0m23:29:06.214978 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\multi-column\expect_select_column_values_to_be_unique_within_record.sql
+[0m23:29:06.217995 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_columns_to_not_contain_set.sql
+[0m23:29:06.222561 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\get_tables_by_pattern_sql.sql
+[0m23:29:06.227125 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\get_single_value.sql
+[0m23:29:06.230728 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\week_end.sql
+[0m23:29:06.233738 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\web\get_url_path.sql
+[0m23:29:06.236742 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\snapshot.sql
+[0m23:29:06.242130 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\snapshots\helpers.sql
+[0m23:29:06.246146 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\incremental\merge.sql
+[0m23:29:06.248724 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_columns_to_match_set.sql
+[0m23:29:06.251720 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\string_matching\_get_like_pattern_expression.sql
+[0m23:29:06.255242 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\schema.yml
+[0m23:29:06.258261 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\functions\helpers.sql
+[0m23:29:06.260257 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\next_week.sql
+[0m23:29:06.263756 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\table.sql
+[0m23:29:06.266265 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\next_month_name.sql
+[0m23:29:06.269786 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\at_least_one.sql
+[0m23:29:06.272299 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\get_relations_by_pattern.sql
+[0m23:29:06.276311 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\day_name.sql
+[0m23:29:06.279314 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\string_matching\expect_column_value_lengths_to_equal.sql
+[0m23:29:06.282829 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\column_values_basic\expect_column_values_to_be_decreasing.sql
+[0m23:29:06.286351 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\get_columns_spec_ddl.sql
+[0m23:29:06.289920 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\generate_surrogate_key.sql
+[0m23:29:06.294915 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\tomorrow.sql
+[0m23:29:06.296895 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\n_months_away.sql
+[0m23:29:06.299899 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\materialized_view\create.sql
+[0m23:29:06.302927 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\haversine_distance.sql
+[0m23:29:06.305918 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\partition.sql
+[0m23:29:06.308453 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\materialized_view\replace.sql
+[0m23:29:06.311471 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_max_to_be_between.sql
+[0m23:29:06.314468 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\intersect.sql
+[0m23:29:06.318001 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_columns_to_contain_set.sql
+[0m23:29:06.321001 [debug] [MainThread]: Partial parsing: added file: dbt://macros\etc\statement.sql
+[0m23:29:06.324006 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\equals.sql
+[0m23:29:06.327086 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\array_construct.sql
+[0m23:29:06.331565 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\week_of_year.sql
+[0m23:29:06.337073 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\yesterday.sql
+[0m23:29:06.339098 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_distinct_count_to_equal_other_table.sql
+[0m23:29:06.344072 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_min_to_be_between.sql
+[0m23:29:06.348601 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\string_matching\expect_column_values_to_not_match_regex.sql
+[0m23:29:06.354119 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\column_values_basic\expect_column_values_to_have_consistent_casing.sql
+[0m23:29:06.358583 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\column_values_basic\expect_column_values_to_be_between.sql
+[0m23:29:06.362264 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\freshness.sql
+[0m23:29:06.365775 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\configs.sql
+[0m23:29:06.368332 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\columns.sql
+[0m23:29:06.371243 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\distributional\expect_column_values_to_be_within_n_moving_stdevs.sql
+[0m23:29:06.374263 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\table\drop.sql
+[0m23:29:06.377255 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\n_months_ago.sql
+[0m23:29:06.380279 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\surrogate_key.sql
+[0m23:29:06.383278 [debug] [MainThread]: Partial parsing: added file: dbt://macros\generic_test_sql\relationships.sql
+[0m23:29:06.387498 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\string_literal.sql
+[0m23:29:06.391255 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\iso_week_of_year.sql
+[0m23:29:06.394537 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\get_base_dates.sql
+[0m23:29:06.402105 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\copy.sql
+[0m23:29:06.405813 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\incremental\is_incremental.sql
+[0m23:29:06.410339 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\view.sql
+[0m23:29:06.413871 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\multi-column\expect_column_pair_values_to_be_in_set.sql
+[0m23:29:06.417639 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\schema.sql
+[0m23:29:06.421660 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\incremental\on_schema_change.sql
+[0m23:29:06.426424 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\sources.yml
+[0m23:29:06.429683 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\string_matching\expect_column_values_to_match_regex_list.sql
+[0m23:29:06.432736 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\_generalized\_ignore_row_if_expression.sql
+[0m23:29:06.437764 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\now.sql
+[0m23:29:06.443765 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\from_unixtimestamp.sql
+[0m23:29:06.446774 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_distinct_values_to_equal_set.sql
+[0m23:29:06.450290 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_quantile_values_to_be_between.sql
+[0m23:29:06.456324 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\incremental_strategy\common.sql
+[0m23:29:06.461714 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\n_weeks_ago.sql
+[0m23:29:06.464717 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\catalog\by_relation.sql
+[0m23:29:06.468253 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\replace.sql
+[0m23:29:06.472783 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\materialized_view\alter.sql
+[0m23:29:06.477784 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\tests\helpers.sql
+[0m23:29:06.480993 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\fiscal_date\get_fiscal_periods.sql
+[0m23:29:06.484997 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\table\rename.sql
+[0m23:29:06.491694 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_distinct_count_to_equal.sql
+[0m23:29:06.495247 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\view\replace.sql
+[0m23:29:06.498785 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\column_values_basic\expect_column_values_to_be_of_type.sql
+[0m23:29:06.501788 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\show.sql
+[0m23:29:06.504864 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\hash.sql
+[0m23:29:06.508888 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\drop_backup.sql
+[0m23:29:06.512903 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\table\drop.sql
+[0m23:29:06.515923 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\string_matching\expect_column_value_lengths_to_be_between.sql
+[0m23:29:06.522188 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\table\create.sql
+[0m23:29:06.525186 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\except.sql
+[0m23:29:06.529182 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\gold\mart_player_daily_summary.sql
+[0m23:29:06.533925 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_sum_to_be_between.sql
+[0m23:29:06.537433 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\materialized_view\drop.sql
+[0m23:29:06.539451 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\date_spine.sql
+[0m23:29:06.543519 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\relation.sql
+[0m23:29:06.545545 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\indexes.sql
+[0m23:29:06.549125 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\date_spine.sql
+[0m23:29:06.552195 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_distinct_values_to_be_in_set.sql
+[0m23:29:06.555175 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\table\rename.sql
+[0m23:29:06.557178 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\right.sql
+[0m23:29:06.560367 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_row_count_to_equal_other_table_times_factor.sql
+[0m23:29:06.566689 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\bool_or.sql
+[0m23:29:06.571283 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\deduplicate.sql
+[0m23:29:06.578427 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\generate_series.sql
+[0m23:29:06.581493 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\iso_week_end.sql
+[0m23:29:06.586836 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\view\replace.sql
+[0m23:29:06.589826 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\unpivot.sql
+[0m23:29:06.593352 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://macros\generate_schema_name.sql
+[0m23:29:06.596371 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\safe_cast.sql
+[0m23:29:06.598368 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\runtime.sql
+[0m23:29:06.601902 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\incremental_strategy\insert_overwrite.sql
+[0m23:29:06.604912 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\string_matching\expect_column_values_to_match_regex.sql
+[0m23:29:06.608970 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\silver\staging\stg_cms_players.sql
+[0m23:29:06.611498 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\_generalized\expression_is_true.sql
+[0m23:29:06.615031 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\incremental_strategy\microbatch.sql
+[0m23:29:06.618038 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\view\drop.sql
+[0m23:29:06.620032 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\clone\create_or_replace_clone.sql
+[0m23:29:06.623607 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\multi-column\expect_compound_columns_to_be_unique.sql
+[0m23:29:06.626620 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\get_query_results_as_dict.sql
+[0m23:29:06.630624 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\string_matching\expect_column_values_to_not_match_like_pattern.sql
+[0m23:29:06.633076 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\_list_intersect.sql
+[0m23:29:06.635113 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\length.sql
+[0m23:29:06.638082 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\math\rand.sql
+[0m23:29:06.641985 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\adapters\apply_grants.sql
+[0m23:29:06.644994 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\convert_timezone.sql
+[0m23:29:06.646995 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\position.sql
+[0m23:29:06.650159 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\column\columns_spec_ddl.sql
+[0m23:29:06.652626 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\regex\regexp_instr.sql
+[0m23:29:06.656023 [debug] [MainThread]: Partial parsing: added file: dbt://docs\overview.md
+[0m23:29:06.658559 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\get_relations_by_prefix.sql
+[0m23:29:06.661559 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_distinct_count_to_be_less_than.sql
+[0m23:29:06.664898 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_row_count_to_be_between.sql
+[0m23:29:06.667427 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\groupby.sql
+[0m23:29:06.670423 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\materialized_view\create.sql
+[0m23:29:06.674770 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\day_of_year.sql
+[0m23:29:06.678681 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\equality.sql
+[0m23:29:06.681679 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\schema.sql
+[0m23:29:06.685216 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\python_model\python.sql
+[0m23:29:06.688226 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\safe_cast.sql
+[0m23:29:06.692227 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\last_week.sql
+[0m23:29:06.695213 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\periods_since.sql
+[0m23:29:06.698215 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\incremental_strategy\merge.sql
+[0m23:29:06.701213 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\string_matching\expect_column_values_to_not_match_regex_list.sql
+[0m23:29:06.705773 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\create.sql
+[0m23:29:06.708765 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\_get_column_list.sql
+[0m23:29:06.712762 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\web\get_url_parameter.sql
+[0m23:29:06.715752 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\incremental\incremental.sql
+[0m23:29:06.718757 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\drop.sql
+[0m23:29:06.722292 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\accepted_range.sql
+[0m23:29:06.727401 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\timestamps.sql
+[0m23:29:06.730642 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\math\percentile_cont.sql
+[0m23:29:06.732697 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\bool_or.sql
+[0m23:29:06.736088 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\get_table_types_sql.sql
+[0m23:29:06.739486 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\incremental_strategy\time_ingestion_tables.sql
+[0m23:29:06.743507 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\view.sql
+[0m23:29:06.746545 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://tests\assert_crossover_guests_exist.sql
+[0m23:29:06.750405 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\cluster.sql
+[0m23:29:06.753406 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\nullcheck.sql
+[0m23:29:06.756401 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\rename_intermediate.sql
+[0m23:29:06.759948 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\round_timestamp.sql
+[0m23:29:06.762955 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\listagg.sql
+[0m23:29:06.764989 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\not_constant.sql
+[0m23:29:06.769513 [debug] [MainThread]: Partial parsing: added file: dbt://macros\generic_test_sql\not_null.sql
+[0m23:29:06.772127 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\equals.sql
+[0m23:29:06.776234 [debug] [MainThread]: Partial parsing: added file: dbt://macros\generic_test_sql\accepted_values.sql
+[0m23:29:06.779254 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\last_day.sql
+[0m23:29:06.782251 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\array_append.sql
+[0m23:29:06.786428 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\jinja_helpers\log_info.sql
+[0m23:29:06.794208 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\n_weeks_away.sql
+[0m23:29:06.798218 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\tests\where_subquery.sql
+[0m23:29:06.802761 [debug] [MainThread]: Partial parsing: added file: dbt://macros\get_custom_name\get_custom_alias.sql
+[0m23:29:06.809759 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\day_of_week.sql
+[0m23:29:06.815338 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\nullcheck_table.sql
+[0m23:29:06.818916 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\persist_docs.sql
+[0m23:29:06.826102 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\math\median.sql
+[0m23:29:06.829734 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_row_count_to_equal_other_table.sql
+[0m23:29:06.836248 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\date_trunc.sql
+[0m23:29:06.839657 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\metadata.sql
+[0m23:29:06.843957 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\table\options.sql
+[0m23:29:06.845961 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\last_month_name.sql
+[0m23:29:06.850506 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://tests\assert_mart_campaign_redemption_sync.sql
+[0m23:29:06.854012 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\rename.sql
+[0m23:29:06.858096 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\gold\mart_campaign_performance.sql
+[0m23:29:06.863444 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\models\incremental\on_schema_change.sql
+[0m23:29:06.866976 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\functions\function.sql
+[0m23:29:06.869992 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\create_backup.sql
+[0m23:29:06.874430 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\literal.sql
+[0m23:29:06.876451 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\_generalized\equal_expression.sql
+[0m23:29:06.879846 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\column_values_basic\expect_column_values_to_be_unique.sql
+[0m23:29:06.882129 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\split_part.sql
+[0m23:29:06.884318 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\replace.sql
+[0m23:29:06.888398 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\pivot.sql
+[0m23:29:06.894727 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\distributional\expect_row_values_to_have_data_for_every_n_datepart.sql
+[0m23:29:06.897100 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\view\rename.sql
+[0m23:29:06.900166 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\intersect.sql
+[0m23:29:06.902896 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\get_tables_by_prefix_sql.sql
+[0m23:29:06.906390 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\rename.sql
+[0m23:29:06.910374 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\column_values_basic\expect_column_values_to_be_increasing.sql
+[0m23:29:06.913394 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\datediff.sql
+[0m23:29:06.916388 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\_utils\modules_datetime.sql
+[0m23:29:06.919388 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\clone.sql
+[0m23:29:06.923657 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\not_empty_string.sql
+[0m23:29:06.926220 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_column_count_to_be_between.sql
+[0m23:29:06.930745 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\relationships_where.sql
+[0m23:29:06.933922 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\incremental\column_helpers.sql
+[0m23:29:06.937438 [debug] [MainThread]: Partial parsing: added file: dbt://macros\get_custom_name\get_custom_schema.sql
+[0m23:29:06.940344 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\incremental.sql
+[0m23:29:06.943516 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\n_days_ago.sql
+[0m23:29:06.946671 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\tests\unit.sql
+[0m23:29:06.950212 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\create_intermediate.sql
+[0m23:29:06.955263 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\silver\fct_ratings.sql
+[0m23:29:06.959243 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\silver\staging\stg_promo_redemptions.sql
+[0m23:29:06.962246 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\materialized_view\replace.sql
+[0m23:29:06.965315 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\view\options.sql
+[0m23:29:06.968871 [debug] [MainThread]: Partial parsing: added file: dbt://tests\generic\builtin.sql
+[0m23:29:06.972381 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\sequential_values.sql
+[0m23:29:06.975997 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\snapshots\snapshot_merge.sql
+[0m23:29:06.979016 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\not_accepted_values.sql
+[0m23:29:06.982556 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\date_trunc.sql
+[0m23:29:06.985553 [debug] [MainThread]: Partial parsing: added file: dbt://macros\adapters\metadata.sql
+[0m23:29:06.989659 [debug] [MainThread]: Partial parsing: added file: nwr_erd_pipeline://models\gold\_mart_campaign_performance.yml
+[0m23:29:06.992644 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\hooks.sql
+[0m23:29:06.996647 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\concat.sql
+[0m23:29:06.999650 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\seed.sql
+[0m23:29:07.004200 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\relations\materialized_view\refresh.sql
+[0m23:29:07.007710 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\datediff.sql
+[0m23:29:07.011277 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\materializations\materialized_view.sql
+[0m23:29:07.013953 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\array_concat.sql
+[0m23:29:07.016985 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\column_values_basic\expect_column_values_to_not_be_null.sql
+[0m23:29:07.020522 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\month_name.sql
+[0m23:29:07.023831 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\multi-column\expect_multicolumn_sum_to_equal.sql
+[0m23:29:07.026849 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_grouped_row_values_to_have_recent_data.sql
+[0m23:29:07.030386 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\cardinality_equality.sql
+[0m23:29:07.034344 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\equal_rowcount.sql
+[0m23:29:07.037360 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\get_filtered_columns_in_relation.sql
+[0m23:29:07.042890 [debug] [MainThread]: Partial parsing: added file: dbt://macros\relations\view\create.sql
+[0m23:29:07.046495 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\position.sql
+[0m23:29:07.049346 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\math\log_natural.sql
+[0m23:29:07.052890 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\column_values_basic\expect_column_values_to_be_null.sql
+[0m23:29:07.055888 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_most_common_value_to_be_in_set.sql
+[0m23:29:07.058876 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_row_values_to_have_recent_data.sql
+[0m23:29:07.062586 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\safe_subtract.sql
+[0m23:29:07.065645 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\calendar_date\last_month.sql
+[0m23:29:07.068716 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\string_matching\expect_column_values_to_not_match_like_pattern_list.sql
+[0m23:29:07.071777 [debug] [MainThread]: Partial parsing: added file: dbt_date://macros\get_date_dimension.sql
+[0m23:29:07.075425 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\aggregate_functions\expect_column_distinct_count_to_be_greater_than.sql
+[0m23:29:07.081844 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\get_column_values.sql
+[0m23:29:07.086417 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\except.sql
+[0m23:29:07.090398 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\star.sql
+[0m23:29:07.093944 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\safe_divide.sql
+[0m23:29:07.097729 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\array_append.sql
+[0m23:29:07.102401 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\snapshots\snapshot.sql
+[0m23:29:07.105387 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\jinja_helpers\pretty_log_format.sql
+[0m23:29:07.109316 [debug] [MainThread]: Partial parsing: added file: dbt://macros\utils\escape_single_quotes.sql
+[0m23:29:07.115342 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\generic_tests\not_null_proportion.sql
+[0m23:29:07.118560 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\tests\test.sql
+[0m23:29:07.126733 [debug] [MainThread]: Partial parsing: added file: dbt_bigquery://macros\utils\dateadd.sql
+[0m23:29:07.130184 [debug] [MainThread]: Partial parsing: added file: dbt_expectations://macros\schema_tests\table_shape\expect_table_aggregation_to_equal_other_table.sql
+[0m23:29:07.133615 [debug] [MainThread]: Partial parsing: added file: dbt://macros\materializations\models\clone\can_clone_table.sql
+[0m23:29:07.141591 [debug] [MainThread]: Partial parsing: added file: dbt_utils://macros\sql\generate_series.sql
+[0m23:29:07.146408 [info ] [MainThread]: Unable to do partial parsing because an error occurred. Switching to full reparse.
+[0m23:29:07.245027 [debug] [MainThread]: Partial parsing exception processing file nwr_erd_pipeline://models/schema.yml
+[0m23:29:07.247959 [debug] [MainThread]: PP exception info: {'code': 'new_source_file = deepcopy(self.new_files[file_id])', 'location': 'line 328 in update_in_saved', 'exception': "KeyError: 'nwr_erd_pipeline://models/silver/fct_campaign_redemption.sql'", 'traceback': 'Traceback (most recent call last):\n  File "D:\\dev\\nwr_erd_analytics\\venv\\Lib\\site-packages\\dbt\\parser\\manifest.py", line 637, in safe_update_project_parser_files_partially\n    project_parser_files = self.partial_parser.get_parsing_files()\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "D:\\dev\\nwr_erd_analytics\\venv\\Lib\\site-packages\\dbt\\parser\\partial.py", line 199, in get_parsing_files\n    self.delete_schema_file(file_id)\n  File "D:\\dev\\nwr_erd_analytics\\venv\\Lib\\site-packages\\dbt\\parser\\partial.py", line 787, in delete_schema_file\n    self.handle_schema_file_changes(saved_schema_file, saved_yaml_dict, new_yaml_dict)\n  File "D:\\dev\\nwr_erd_analytics\\venv\\Lib\\site-packages\\dbt\\parser\\partial.py", line 813, in handle_schema_file_changes\n    self.delete_schema_mssa_links(schema_file, dict_key, elem)\n  File "D:\\dev\\nwr_erd_analytics\\venv\\Lib\\site-packages\\dbt\\parser\\partial.py", line 981, in delete_schema_mssa_links\n    self._delete_schema_mssa_links(schema_file, dict_key, elem, elem_unique_ids)\n  File "D:\\dev\\nwr_erd_analytics\\venv\\Lib\\site-packages\\dbt\\parser\\partial.py", line 1034, in _delete_schema_mssa_links\n    self.remove_tests(schema_file, dict_key, elem["name"])\n  File "D:\\dev\\nwr_erd_analytics\\venv\\Lib\\site-packages\\dbt\\parser\\partial.py", line 1066, in remove_tests\n    self.update_in_saved(attached_node.file_id)\n  File "D:\\dev\\nwr_erd_analytics\\venv\\Lib\\site-packages\\dbt\\parser\\partial.py", line 328, in update_in_saved\n    new_source_file = deepcopy(self.new_files[file_id])\n                               ~~~~~~~~~~~~~~^^^^^^^^^\nKeyError: \'nwr_erd_pipeline://models/silver/fct_campaign_redemption.sql\'\n', 'parse_file_type': 'schema'}
+[0m23:29:07.250846 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'e170dcf0-bbc7-4777-8105-c6e88769fdea', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000249CAC86010>]}
+[0m23:29:16.876362 [warn ] [MainThread]: [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test
+`dbt_expectations.expect_column_values_to_match_regex` defined on 'dim_players'
+in package 'nwr_erd_pipeline' (models\schema.yml). Arguments to generic tests
+should be nested under the `arguments` property.
+[0m23:29:16.880480 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'e170dcf0-bbc7-4777-8105-c6e88769fdea', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000249CC6BDB90>]}
+[0m23:29:17.885582 [warn ] [MainThread]: [[33mWARNING[0m]: Test 'test.nwr_erd_pipeline.assert_crossover_guests_exist' (tests\assert_crossover_guests_exist.sql) depends on a node named 'fct_gaming_revenue' in package '' which was not found
+[0m23:29:17.894711 [warn ] [MainThread]: [[33mWARNING[0m]: Test 'test.nwr_erd_pipeline.assert_crossover_guests_exist' (tests\assert_crossover_guests_exist.sql) depends on a node named 'fct_hotel_revenue' in package '' which was not found
+[0m23:29:18.763766 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'e170dcf0-bbc7-4777-8105-c6e88769fdea', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000249CA7FD4D0>]}
+[0m23:29:18.873479 [info ] [MainThread]: Performance info: D:\dev\nwr_erd_analytics\nwr_erd_pipeline\target\perf_info.json
+[0m23:29:20.092998 [debug] [MainThread]: Wrote artifact WritableManifest to D:\dev\nwr_erd_analytics\nwr_erd_pipeline\target\manifest.json
+[0m23:29:20.208414 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\dev\nwr_erd_analytics\nwr_erd_pipeline\target\semantic_manifest.json
+[0m23:29:20.652123 [debug] [MainThread]: Wrote artifact OsiDocument to D:\dev\nwr_erd_analytics\nwr_erd_pipeline\target\osi_document.json
+[0m23:29:20.655536 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 4 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m23:29:20.665230 [debug] [MainThread]: Command `dbt parse` succeeded at 23:29:20.664228 after 71.23 seconds
+[0m23:29:20.669231 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000249CAD6F590>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000249CAD7AE50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000249CAD7AA50>]}
+[0m23:29:20.672800 [debug] [MainThread]: Flushing usage events
+[0m23:29:23.024760 [debug] [MainThread]: An error was encountered while trying to flush usage events
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019A9084D1D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019A9083F990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019A9084C6D0>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019A9084D1D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019A9083F990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019A9084C6D0>]}", "name": "SendingEvent", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:44:08.042814Z"}}
+{"data": {"log_version": 3, "version": "=1.13.0-b1"}, "info": {"category": "", "code": "A001", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "info", "msg": "Running with dbt=1.13.0-b1", "name": "MainReportVersion", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:44:08.149781Z"}}
+{"data": {"args": {"cache_selected_only": "False", "debug": "False", "empty": "None", "fail_fast": "False", "hints_enabled": "True", "indirect_selection": "eager", "introspect": "True", "invocation_command": "dbt parse --project-dir D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline --log-format json", "log_cache_events": "False", "log_format": "json", "log_path": "D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\logs", "maximum_seed_size_mib": "1", "no_print": "None", "partial_parse": "True", "printer_width": "80", "profiles_dir": "C:\\Users\\Alexis Allen Manuel\\.dbt", "quiet": "False", "send_anonymous_usage_stats": "True", "static_parser": "True", "target_path": "None", "use_colors": "True", "use_experimental_parser": "False", "version_check": "True", "warn_error": "None", "warn_error_options": "WarnErrorOptionsV2(error=[], warn=[], silence=[])", "write_json": "True"}}, "info": {"category": "", "code": "A002", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'static_parser': 'True', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'json', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\\\Users\\\\Alexis Allen Manuel\\\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt parse --project-dir D:\\\\dev\\\\nwr_erd_analytics\\\\nwr_erd_pipeline --log-format json', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'D:\\\\dev\\\\nwr_erd_analytics\\\\nwr_erd_pipeline\\\\logs'}", "name": "MainReportArgs", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:44:08.156028Z"}}
+{"data": {"user_state": "tracking"}, "info": {"category": "", "code": "A003", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Tracking: tracking", "name": "MainTrackingUserState", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:44:08.184004Z"}}
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'project_id', 'label': 'acb8f41b-94f1-4de7-8709-dfd8e25fddd0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019AA10558D0>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'acb8f41b-94f1-4de7-8709-dfd8e25fddd0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019AA10558D0>]}", "name": "SendingEvent", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:44:41.564093Z"}}
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'adapter_info', 'label': 'acb8f41b-94f1-4de7-8709-dfd8e25fddd0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019A8C06F690>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'acb8f41b-94f1-4de7-8709-dfd8e25fddd0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019A8C06F690>]}", "name": "SendingEvent", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:44:42.105244Z"}}
+{"data": {"adapter_name": "bigquery", "adapter_version": "=1.12.1"}, "info": {"category": "", "code": "E034", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "info", "msg": "Registered adapter: bigquery=1.12.1", "name": "AdapterRegistered", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:44:42.135361Z"}}
+{"data": {"checksum": "1970978fb469199bd00e33fac6a2989ccbb59a2c70531d972d505f564af15a48", "profile": "nwr_erd_pipeline", "target": "dev", "vars": "{}", "version": "1.13.0b1"}, "info": {"category": "", "code": "I025", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "checksum: 1970978fb469199bd00e33fac6a2989ccbb59a2c70531d972d505f564af15a48, vars: {}, profile: nwr_erd_pipeline, target: dev, version: 1.13.0b1", "name": "StateCheckVarsHash", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:44:57.728141Z"}}
+{"data": {"added": 0, "changed": 0, "deleted": 0}, "info": {"category": "", "code": "I040", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.", "name": "PartialParsingEnabled", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:06.930255Z"}}
+{"data": {"msg": "Nothing changed, skipping partial parsing."}, "info": {"category": "", "code": "Z050", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Nothing changed, skipping partial parsing.", "name": "Note", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:06.938813Z"}}
+{"data": {}, "info": {"category": "", "code": "I017", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Partial parsing enabled, no changes found, skipping parsing", "name": "PartialParsingSkipParsing", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:06.941784Z"}}
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'load_project', 'label': 'acb8f41b-94f1-4de7-8709-dfd8e25fddd0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019AA26C56D0>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'acb8f41b-94f1-4de7-8709-dfd8e25fddd0', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019AA26C56D0>]}", "name": "SendingEvent", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:07.006767Z"}}
+{"data": {"path": "D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\perf_info.json"}, "info": {"category": "", "code": "I010", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "info", "msg": "Performance info: D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\perf_info.json", "name": "ParsePerfInfoPath", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:07.084635Z"}}
+{"data": {"artifact_path": "D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\manifest.json", "artifact_type": "WritableManifest"}, "info": {"category": "", "code": "P001", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Wrote artifact WritableManifest to D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\manifest.json", "name": "ArtifactWritten", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:09.586966Z"}}
+{"data": {"artifact_path": "D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\semantic_manifest.json", "artifact_type": "SemanticManifest"}, "info": {"category": "", "code": "P001", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Wrote artifact SemanticManifest to D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\semantic_manifest.json", "name": "ArtifactWritten", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:09.634610Z"}}
+{"data": {"artifact_path": "D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\osi_document.json", "artifact_type": "OsiDocument"}, "info": {"category": "", "code": "P001", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Wrote artifact OsiDocument to D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\osi_document.json", "name": "ArtifactWritten", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:10.401396Z"}}
+{"data": {"command": "dbt parse", "completed_at": "2026-10-23T15:45:10.412478Z", "elapsed": 65.373344, "success": true}, "info": {"category": "", "code": "Q039", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Command `dbt parse` succeeded at 23:45:10.412478 after 65.37 seconds", "name": "CommandCompleted", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:10.412478Z"}}
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019AA24559D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019AA2464C50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019AA2464FD0>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019AA24559D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019AA2464C50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000019AA2464FD0>]}", "name": "SendingEvent", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:10.417018Z"}}
+{"data": {}, "info": {"category": "", "code": "Z042", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "Flushing usage events", "name": "FlushEvents", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:10.421012Z"}}
+{"data": {}, "info": {"category": "", "code": "Z043", "extra": {}, "invocation_id": "acb8f41b-94f1-4de7-8709-dfd8e25fddd0", "level": "debug", "msg": "An error was encountered while trying to flush usage events", "name": "FlushEventsFailure", "pid": 24044, "thread": "MainThread", "ts": "2026-10-23T15:45:14.747946Z"}}
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000286268877D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028626887190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028626886310>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000286268877D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028626887190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028626886310>]}", "name": "SendingEvent", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:46:12.935616Z"}}
+{"data": {"log_version": 3, "version": "=1.13.0-b1"}, "info": {"category": "", "code": "A001", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "info", "msg": "Running with dbt=1.13.0-b1", "name": "MainReportVersion", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:46:13.136122Z"}}
+{"data": {"args": {"cache_selected_only": "False", "debug": "False", "empty": "False", "fail_fast": "False", "hints_enabled": "True", "indirect_selection": "eager", "introspect": "True", "invocation_command": "dbt compile --project-dir D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline --log-format json", "log_cache_events": "False", "log_format": "json", "log_path": "D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\logs", "maximum_seed_size_mib": "1", "no_print": "None", "partial_parse": "True", "printer_width": "80", "profiles_dir": "C:\\Users\\Alexis Allen Manuel\\.dbt", "quiet": "False", "send_anonymous_usage_stats": "True", "static_parser": "True", "target_path": "None", "use_colors": "True", "use_experimental_parser": "False", "version_check": "True", "warn_error": "None", "warn_error_options": "WarnErrorOptionsV2(error=[], warn=[], silence=[])", "write_json": "True"}}, "info": {"category": "", "code": "A002", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'target_path': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'json', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\\\Users\\\\Alexis Allen Manuel\\\\.dbt', 'invocation_command': 'dbt compile --project-dir D:\\\\dev\\\\nwr_erd_analytics\\\\nwr_erd_pipeline --log-format json', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'D:\\\\dev\\\\nwr_erd_analytics\\\\nwr_erd_pipeline\\\\logs'}", "name": "MainReportArgs", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:46:13.140677Z"}}
+{"data": {"user_state": "tracking"}, "info": {"category": "", "code": "A003", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Tracking: tracking", "name": "MainTrackingUserState", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:46:13.145681Z"}}
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'project_id', 'label': 'f861908f-b256-4aaa-87fa-b67dfc26ad3d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028637EB7150>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'f861908f-b256-4aaa-87fa-b67dfc26ad3d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028637EB7150>]}", "name": "SendingEvent", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:46:45.631621Z"}}
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'adapter_info', 'label': 'f861908f-b256-4aaa-87fa-b67dfc26ad3d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028622049A10>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'f861908f-b256-4aaa-87fa-b67dfc26ad3d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028622049A10>]}", "name": "SendingEvent", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:46:46.056171Z"}}
+{"data": {"adapter_name": "bigquery", "adapter_version": "=1.12.1"}, "info": {"category": "", "code": "E034", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "info", "msg": "Registered adapter: bigquery=1.12.1", "name": "AdapterRegistered", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:46:46.069452Z"}}
+{"data": {"checksum": "1970978fb469199bd00e33fac6a2989ccbb59a2c70531d972d505f564af15a48", "profile": "nwr_erd_pipeline", "target": "dev", "vars": "{}", "version": "1.13.0b1"}, "info": {"category": "", "code": "I025", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "checksum: 1970978fb469199bd00e33fac6a2989ccbb59a2c70531d972d505f564af15a48, vars: {}, profile: nwr_erd_pipeline, target: dev, version: 1.13.0b1", "name": "StateCheckVarsHash", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:46:55.495507Z"}}
+{"data": {"added": 0, "changed": 0, "deleted": 0}, "info": {"category": "", "code": "I040", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.", "name": "PartialParsingEnabled", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:01.189293Z"}}
+{"data": {"msg": "Nothing changed, skipping partial parsing."}, "info": {"category": "", "code": "Z050", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Nothing changed, skipping partial parsing.", "name": "Note", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:01.194294Z"}}
+{"data": {}, "info": {"category": "", "code": "I017", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Partial parsing enabled, no changes found, skipping parsing", "name": "PartialParsingSkipParsing", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:01.196288Z"}}
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'load_project', 'label': 'f861908f-b256-4aaa-87fa-b67dfc26ad3d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000286386E8B10>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'f861908f-b256-4aaa-87fa-b67dfc26ad3d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000286386E8B10>]}", "name": "SendingEvent", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:01.350990Z"}}
+{"data": {"artifact_path": "D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\manifest.json", "artifact_type": "WritableManifest"}, "info": {"category": "", "code": "P001", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Wrote artifact WritableManifest to D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\manifest.json", "name": "ArtifactWritten", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:03.472693Z"}}
+{"data": {"artifact_path": "D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\semantic_manifest.json", "artifact_type": "SemanticManifest"}, "info": {"category": "", "code": "P001", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Wrote artifact SemanticManifest to D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\semantic_manifest.json", "name": "ArtifactWritten", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:03.544418Z"}}
+{"data": {"artifact_path": "D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\osi_document.json", "artifact_type": "OsiDocument"}, "info": {"category": "", "code": "P001", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Wrote artifact OsiDocument to D:\\dev\\nwr_erd_analytics\\nwr_erd_pipeline\\target\\osi_document.json", "name": "ArtifactWritten", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:04.401972Z"}}
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'resource_counts', 'label': 'f861908f-b256-4aaa-87fa-b67dfc26ad3d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028638507210>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'f861908f-b256-4aaa-87fa-b67dfc26ad3d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028638507210>]}", "name": "SendingEvent", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:04.898355Z"}}
+{"data": {"stat_line": "11 models, 1 snapshot, 21 data tests, 4 sources, 946 macros, 1 unit test"}, "info": {"category": "", "code": "W006", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "info", "msg": "Found 11 models, 1 snapshot, 21 data tests, 4 sources, 946 macros, 1 unit test", "name": "FoundStats", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:04.902352Z"}}
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'runnable_timing', 'label': 'f861908f-b256-4aaa-87fa-b67dfc26ad3d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002863847A2D0>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'f861908f-b256-4aaa-87fa-b67dfc26ad3d', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002863847A2D0>]}", "name": "SendingEvent", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:04.907091Z"}}
+{"data": {"msg": ""}, "info": {"category": "", "code": "Z017", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "info", "msg": "", "name": "Formatting", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:04.929415Z"}}
+{"data": {"node_count": 32, "num_threads": 4, "target_name": "dev"}, "info": {"category": "", "code": "Q027", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "info", "msg": "Concurrency: 4 threads (target='dev')", "name": "ConcurrencyLine", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:04.935977Z"}}
+{"data": {"msg": ""}, "info": {"category": "", "code": "Z017", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "info", "msg": "", "name": "Formatting", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:04.939281Z"}}
+{"data": {"conn_name": "master", "conn_type": "bigquery"}, "info": {"category": "", "code": "E005", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Acquiring new bigquery connection 'master'", "name": "NewConnection", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:04.944456Z"}}
+{"data": {"conn_name": "list_nwr-data-platform_dbt_erd_nwr_silver", "conn_type": "bigquery"}, "info": {"category": "", "code": "E005", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Acquiring new bigquery connection 'list_nwr-data-platform_dbt_erd_nwr_silver'", "name": "NewConnection", "pid": 32108, "thread": "ThreadPoolExecutor-0_0", "ts": "2026-10-23T15:47:05.025284Z"}}
+{"data": {"connection_state": "init"}, "info": {"category": "", "code": "E037", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Opening a new connection, currently in state init", "name": "NewConnectionOpening", "pid": 32108, "thread": "ThreadPoolExecutor-0_0", "ts": "2026-10-23T15:47:05.046847Z"}}
+{"data": {"args": [], "base_msg": "Got an error when attempting to create a bigquery \" \"client: '[Errno 2] No such file or directory: '/opt/airflow/credentials/nwr-data-platform-c2074f9bcf41.json''", "name": "BigQuery"}, "info": {"category": "", "code": "E001", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "BigQuery adapter: Got an error when attempting to create a bigquery \" \"client: '[Errno 2] No such file or directory: '/opt/airflow/credentials/nwr-data-platform-c2074f9bcf41.json''", "name": "AdapterEventDebug", "pid": 32108, "thread": "ThreadPoolExecutor-0_0", "ts": "2026-10-23T15:47:05.087067Z"}}
+{"data": {"conn_name": "list_nwr-data-platform_snapshots", "conn_type": "bigquery"}, "info": {"category": "", "code": "E005", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Acquiring new bigquery connection 'list_nwr-data-platform_snapshots'", "name": "NewConnection", "pid": 32108, "thread": "ThreadPoolExecutor-0_0", "ts": "2026-10-23T15:47:05.102341Z"}}
+{"data": {"connection_state": "init"}, "info": {"category": "", "code": "E037", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Opening a new connection, currently in state init", "name": "NewConnectionOpening", "pid": 32108, "thread": "ThreadPoolExecutor-0_0", "ts": "2026-10-23T15:47:05.115745Z"}}
+{"data": {"args": [], "base_msg": "Got an error when attempting to create a bigquery \" \"client: '[Errno 2] No such file or directory: '/opt/airflow/credentials/nwr-data-platform-c2074f9bcf41.json''", "name": "BigQuery"}, "info": {"category": "", "code": "E001", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "BigQuery adapter: Got an error when attempting to create a bigquery \" \"client: '[Errno 2] No such file or directory: '/opt/airflow/credentials/nwr-data-platform-c2074f9bcf41.json''", "name": "AdapterEventDebug", "pid": 32108, "thread": "ThreadPoolExecutor-0_0", "ts": "2026-10-23T15:47:05.120873Z"}}
+{"data": {"conn_name": "list_nwr-data-platform_dbt_erd_nwr_gold", "conn_type": "bigquery"}, "info": {"category": "", "code": "E005", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Acquiring new bigquery connection 'list_nwr-data-platform_dbt_erd_nwr_gold'", "name": "NewConnection", "pid": 32108, "thread": "ThreadPoolExecutor-0_1", "ts": "2026-10-23T15:47:05.129880Z"}}
+{"data": {"connection_state": "init"}, "info": {"category": "", "code": "E037", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Opening a new connection, currently in state init", "name": "NewConnectionOpening", "pid": 32108, "thread": "ThreadPoolExecutor-0_1", "ts": "2026-10-23T15:47:05.151575Z"}}
+{"data": {"args": [], "base_msg": "Got an error when attempting to create a bigquery \" \"client: '[Errno 2] No such file or directory: '/opt/airflow/credentials/nwr-data-platform-c2074f9bcf41.json''", "name": "BigQuery"}, "info": {"category": "", "code": "E001", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "BigQuery adapter: Got an error when attempting to create a bigquery \" \"client: '[Errno 2] No such file or directory: '/opt/airflow/credentials/nwr-data-platform-c2074f9bcf41.json''", "name": "AdapterEventDebug", "pid": 32108, "thread": "ThreadPoolExecutor-0_1", "ts": "2026-10-23T15:47:05.155053Z"}}
+{"data": {"connection_state": "init"}, "info": {"category": "", "code": "E037", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Opening a new connection, currently in state init", "name": "NewConnectionOpening", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:05.162687Z"}}
+{"data": {"args": [], "base_msg": "Got an error when attempting to create a bigquery \" \"client: '[Errno 2] No such file or directory: '/opt/airflow/credentials/nwr-data-platform-c2074f9bcf41.json''", "name": "BigQuery"}, "info": {"category": "", "code": "E001", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "BigQuery adapter: Got an error when attempting to create a bigquery \" \"client: '[Errno 2] No such file or directory: '/opt/airflow/credentials/nwr-data-platform-c2074f9bcf41.json''", "name": "AdapterEventDebug", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:05.166228Z"}}
+{"data": {"exc": "Database Error\n  [Errno 2] No such file or directory: '/opt/airflow/credentials/nwr-data-platform-c2074f9bcf41.json'"}, "info": {"category": "", "code": "Z002", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "error", "msg": "[\u001b[31mERROR\u001b[0m]: Encountered an error:\nDatabase Error\n  [Errno 2] No such file or directory: '/opt/airflow/credentials/nwr-data-platform-c2074f9bcf41.json'", "name": "MainEncounteredError", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:05.182315Z"}}
+{"data": {"command": "dbt compile", "completed_at": "2026-10-23T15:47:05.194898Z", "elapsed": 53.40312, "success": false}, "info": {"category": "", "code": "Q039", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Command `dbt compile` failed at 23:47:05.194898 after 53.40 seconds", "name": "CommandCompleted", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:05.194898Z"}}
+{"data": {"kwargs": "{'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000286384E9050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000286384E2D90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000286384E1950>]}"}, "info": {"category": "", "code": "Z040", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000286384E9050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000286384E2D90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000286384E1950>]}", "name": "SendingEvent", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:05.201001Z"}}
+{"data": {}, "info": {"category": "", "code": "Z042", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "Flushing usage events", "name": "FlushEvents", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:05.214365Z"}}
+{"data": {}, "info": {"category": "", "code": "Z043", "extra": {}, "invocation_id": "f861908f-b256-4aaa-87fa-b67dfc26ad3d", "level": "debug", "msg": "An error was encountered while trying to flush usage events", "name": "FlushEventsFailure", "pid": 32108, "thread": "MainThread", "ts": "2026-10-23T15:47:07.875861Z"}}
+==================== 2026-11-28T20:43:01.200763Z | 01a223e5-a079-76e3-8587-f0a5c960886b ====================
+20:43:22.624810 [info ]: 
+==================== Execution Summary =====================
+Finished 'internal' successfully [21.4s]

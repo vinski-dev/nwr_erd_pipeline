@@ -1,0 +1,395 @@
+apiVersion: v3.1.0
+kind: DataContract
+id: urn:datacontract:nwr-data-platform:bronze
+name: NWR Resort & Casino — Bronze Ingestion Data Contract
+version: 1.0.0
+status: active
+domain: casino-resort-analytics
+dataProduct: nwr-bronze-ingestion
+tenant: nwr-data-platform
+
+description:
+  purpose: >
+    Defines the delivery, schema, SLA, and data quality contract for the four raw source tables
+    landed into the BigQuery `nwr-data-platform.bronze` dataset by the daily NWR ingestion pipeline
+    (`scripts/erd_data_generator.py` orchestrated by Airflow DAG `nwr_end_to_end_campaign_pipeline`):
+    Casino Management System player profiles (`cms_players`), floor gaming telemetry (`cms_ratings`),
+    Hospitality Loyalty member profiles (`loyalty_members`), and promotional campaign redemptions
+    (`promo_redemptions`).
+  limitations: >
+    1. BigQuery Sandbox mode enforces a 50-day default table and partition expiration (`4,320,000,000` ms)
+       across all datasets; historical retention beyond 50 days requires upgrading the GCP billing account.
+    2. Cross-system identity resolution between CMS (`cms_players`) and Loyalty (`loyalty_members`) relies
+       solely on normalized `email` matching (`LOWER(TRIM(email))`) because neither source carries a
+       shared enterprise guest identifier.
+    3. `cms_players` and `loyalty_members` contain unmasked PII (`first_name`, `last_name`, `email`, `dob`)
+       and must be restricted to authorized service accounts and masked in downstream BI outputs.
+  usage: >
+    Consumed exclusively by the `nwr_erd_pipeline` dbt project (`stg_cms_players`, `stg_loyalty_members`,
+    `stg_cms_ratings`, `stg_promo_redemptions`) and the raw BigQuery profiler (`sql/bq_data_profiler_01.sql`).
+    Downstream consumers and BI dashboards must query `dbt_erd_nwr_silver` or `dbt_erd_nwr_gold` instead.
+
+servers:
+  - server: bigquery-production
+    type: bigquery
+    project: nwr-data-platform
+    dataset: bronze
+    location: US
+    description: >
+      Google BigQuery raw landing dataset populated via `WriteDisposition.WRITE_TRUNCATE` (`cms_players`,
+      `loyalty_members`, `cms_ratings`, `promo_redemptions`) at 05:00 UTC daily.
+
+team:
+  - username: casino-systems-team@nwr-resort.example.com
+    name: Casino Systems & CMS Engineering
+    role: Source Owner (cms_players, cms_ratings)
+  - username: loyalty-crm-team@nwr-resort.example.com
+    name: Hospitality Loyalty & CRM Operations
+    role: Source Owner (loyalty_members, promo_redemptions)
+  - username: data-engineering@nwr-resort.example.com
+    name: NWR Analytics & Data Platform Engineering
+    role: Receiving Owner (Airflow & dbt Pipeline)
+
+support:
+  - channel: "#nwr-data-platform-alerts"
+    tool: slack
+    scope: issues
+    url: https://nwr-resort.slack.com/archives/C01NWRDATA
+  - channel: data-engineering-oncall@nwr-resort.example.com
+    tool: email
+    scope: notifications
+    url: mailto:data-engineering-oncall@nwr-resort.example.com
+
+slaProperties:
+  - property: frequency
+    value: daily
+    description: Full snapshot refresh (`WRITE_TRUNCATE`) executed once per day by `ingest_raw_data`.
+  - property: timeOfAvailability
+    value: "05:00+00:00"
+    element: bronze.promo_redemptions
+    description: All 4 bronze tables must be committed in BigQuery before `05:05 UTC` so `dbt_build_models` completes within SLA.
+  - property: latency
+    value: 15
+    unit: minutes
+    description: Maximum end-to-end duration from raw landing to `mart_campaign_performance` and failsafe CSV extraction.
+  - property: retention
+    value: 50
+    unit: days
+    description: Enforced at dataset level (`default_table_expiration_ms = 4320000000`) for BigQuery Sandbox compliance.
+
+customProperties:
+  - property: changeNotice
+    value: 14 days
+  - property: breakingChanges
+    value: >
+      Removing or renaming any existing column, changing a physical BigQuery data type, altering the
+      `email` formatting convention used for CMS-to-Loyalty identity resolution, or adding new `tier`,
+      `game_type`, or `campaign_id` domain values without prior registration.
+  - property: nonBreakingChanges
+    value: >
+      Adding nullable columns at the end of a table schema; increasing daily row volume within 2x of baseline.
+  - property: deliveryMechanism
+    value: Python BigQuery Storage Write / `load_table_from_dataframe` (`WRITE_TRUNCATE`)
+
+schema:
+  - name: cms_players
+    physicalName: nwr-data-platform.bronze.cms_players
+    logicalType: object
+    physicalType: TABLE
+    description: Raw casino player demographic profiles from the Casino Management System (800 active profiles).
+    businessName: CMS Casino Player Profiles
+    dataGranularityDescription: One row per unique CMS casino player account (`cms_player_id`).
+    properties:
+      - name: cms_player_id
+        logicalType: string
+        physicalType: STRING
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 1
+        unique: true
+        description: Unique casino management system account identifier (`CMS00000`–`CMS00799`).
+        customProperties:
+          - property: pattern
+            value: "^CMS[0-9]{5}$"
+      - name: first_name
+        logicalType: string
+        physicalType: STRING
+        required: true
+        description: Player legal first name (PII - direct identifier).
+        customProperties:
+          - property: pii
+            value: direct_identifier
+      - name: last_name
+        logicalType: string
+        physicalType: STRING
+        required: true
+        description: Player legal last name (PII - direct identifier).
+        customProperties:
+          - property: pii
+            value: direct_identifier
+      - name: email
+        logicalType: string
+        physicalType: STRING
+        required: true
+        unique: true
+        description: Player email address used as the cross-system identity spine join key with `loyalty_members.email` (PII - direct identifier).
+        customProperties:
+          - property: pii
+            value: direct_identifier
+          - property: pattern
+            value: "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}$"
+      - name: dob
+        logicalType: date
+        physicalType: DATE
+        required: true
+        description: Player date of birth; must reflect age >= 21 at casino account creation (PII - quasi-identifier).
+        customProperties:
+          - property: pii
+            value: quasi_identifier
+      - name: _loaded_at
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: true
+        description: UTC timestamp when the ingestion batch wrote the record to BigQuery.
+    quality:
+      - type: sql
+        description: Primary key `cms_player_id` must be unique and non-null across all rows.
+        query: |
+          SELECT COUNT(*) - COUNT(DISTINCT cms_player_id)
+          FROM `nwr-data-platform.bronze.cms_players`
+          WHERE cms_player_id IS NOT NULL
+        mustBe: 0
+      - type: sql
+        description: Every casino player must be at least 21 years old (`DATE_DIFF(CURRENT_DATE(), dob, YEAR) >= 21`).
+        query: |
+          SELECT COUNT(*)
+          FROM `nwr-data-platform.bronze.cms_players`
+          WHERE DATE_DIFF(CURRENT_DATE(), dob, DAY) / 365.25 < 21.0
+        mustBe: 0
+
+  - name: loyalty_members
+    physicalName: nwr-data-platform.bronze.loyalty_members
+    logicalType: object
+    physicalType: TABLE
+    description: Raw hospitality and loyalty program member data (700 enrolled members, 563 overlapping with `cms_players` via email).
+    businessName: Hospitality Loyalty Members
+    dataGranularityDescription: One row per unique loyalty program membership (`member_no`).
+    properties:
+      - name: member_no
+        logicalType: string
+        physicalType: STRING
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 1
+        unique: true
+        description: Unique hospitality loyalty membership number (`LOY00000`–`LOY00699`).
+        customProperties:
+          - property: pattern
+            value: "^LOY[0-9]{5}$"
+      - name: first_name
+        logicalType: string
+        physicalType: STRING
+        required: true
+        description: Member legal first name (PII - direct identifier).
+        customProperties:
+          - property: pii
+            value: direct_identifier
+      - name: last_name
+        logicalType: string
+        physicalType: STRING
+        required: true
+        description: Member legal last name (PII - direct identifier).
+        customProperties:
+          - property: pii
+            value: direct_identifier
+      - name: email
+        logicalType: string
+        physicalType: STRING
+        required: true
+        unique: true
+        description: Member email address used to link loyalty members to `cms_players.email` in `int_player_identity_map` (PII - direct identifier).
+        customProperties:
+          - property: pii
+            value: direct_identifier
+      - name: dob
+        logicalType: date
+        physicalType: DATE
+        required: true
+        description: Member date of birth (PII - quasi-identifier).
+        customProperties:
+          - property: pii
+            value: quasi_identifier
+      - name: tier
+        logicalType: string
+        physicalType: STRING
+        required: true
+        description: Current hospitality loyalty tier (`Classic`, `Silver`, `Gold`, `Platinum`).
+        customProperties:
+          - property: enum
+            value: ["Classic", "Silver", "Gold", "Platinum"]
+      - name: enroll_date
+        logicalType: date
+        physicalType: DATE
+        required: true
+        description: Date the guest enrolled in the loyalty program; must be on or after the guest's 21st birthday for gaming-eligible tiers.
+      - name: _loaded_at
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: true
+        description: UTC timestamp when the ingestion batch wrote the record to BigQuery.
+    quality:
+      - type: sql
+        description: Loyalty `tier` must belong to the approved domain (`Classic`, `Silver`, `Gold`, `Platinum`).
+        query: |
+          SELECT COUNT(*)
+          FROM `nwr-data-platform.bronze.loyalty_members`
+          WHERE tier NOT IN ('Classic', 'Silver', 'Gold', 'Platinum') OR tier IS NULL
+        mustBe: 0
+      - type: sql
+        description: Cross-system email overlap between `cms_players` and `loyalty_members` must resolve at least 400 crossover guests (expected ~563; guards against accidental email overwrite).
+        query: |
+          SELECT COUNT(*)
+          FROM `nwr-data-platform.bronze.cms_players` c
+          INNER JOIN `nwr-data-platform.bronze.loyalty_members` l
+            ON LOWER(TRIM(c.email)) = LOWER(TRIM(l.email))
+        mustBeGreaterThanOrEqualTo: 400
+      - type: sql
+        description: Member age at `enroll_date` should be at least 21 years (currently 26 synthetic rows violate this rule and require source constraint fix).
+        query: |
+          SELECT COUNT(*)
+          FROM `nwr-data-platform.bronze.loyalty_members`
+          WHERE DATE_DIFF(enroll_date, dob, DAY) / 365.25 < 21.0
+        mustBe: 0
+
+  - name: cms_ratings
+    physicalName: nwr-data-platform.bronze.cms_ratings
+    logicalType: object
+    physicalType: TABLE
+    description: Raw gaming telemetry and coin-in ratings data from the casino floor (5,000 rating sessions over a rolling 30-day window).
+    businessName: Casino Floor Ratings Telemetry
+    dataGranularityDescription: One row per player gaming rating session (`cms_player_id`, `rating_ts`, `game_type`).
+    properties:
+      - name: cms_player_id
+        logicalType: string
+        physicalType: STRING
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 1
+        description: Foreign key referencing `cms_players.cms_player_id`.
+        relationships:
+          - to: cms_players.cms_player_id
+            type: foreignKey
+      - name: rating_ts
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 2
+        description: UTC timestamp of the casino floor rating session.
+      - name: game_type
+        logicalType: string
+        physicalType: STRING
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 3
+        description: Casino game category (`Slots`, `Blackjack`, `Roulette`, `Baccarat`).
+        customProperties:
+          - property: enum
+            value: ["Slots", "Blackjack", "Roulette", "Baccarat"]
+      - name: coin_in
+        logicalType: number
+        physicalType: FLOAT64
+        required: true
+        description: Total gross wagered amount in USD (`$50.00` to `$5,000.00`); must be strictly positive.
+      - name: house_edge
+        logicalType: number
+        physicalType: FLOAT64
+        required: true
+        description: Game theoretical hold percentage (`0.08` for `Slots`; `0.015` for `Blackjack`, `Roulette`, `Baccarat`).
+      - name: _loaded_at
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: true
+        description: UTC timestamp when the ingestion batch wrote the record to BigQuery.
+    quality:
+      - type: sql
+        description: Every `cms_player_id` in `cms_ratings` must exist in `cms_players` (0 orphan ratings).
+        query: |
+          SELECT COUNT(*)
+          FROM `nwr-data-platform.bronze.cms_ratings` r
+          LEFT JOIN `nwr-data-platform.bronze.cms_players` p
+            ON r.cms_player_id = p.cms_player_id
+          WHERE p.cms_player_id IS NULL
+        mustBe: 0
+      - type: sql
+        description: `coin_in` must be strictly positive and `house_edge` must be between `0.005` and `0.25`.
+        query: |
+          SELECT COUNT(*)
+          FROM `nwr-data-platform.bronze.cms_ratings`
+          WHERE coin_in <= 0 OR house_edge NOT BETWEEN 0.005 AND 0.25
+        mustBe: 0
+
+  - name: promo_redemptions
+    physicalName: nwr-data-platform.bronze.promo_redemptions
+    logicalType: object
+    physicalType: TABLE
+    description: Raw promotional campaign redemption logs recording hospitality and gaming offer redemptions (1,500 rows across `CMP_001`–`CMP_004`).
+    businessName: Promotional Campaign Redemptions
+    dataGranularityDescription: One row per promotional offer redemption event (`member_no`, `campaign_id`, `redemption_ts`).
+    properties:
+      - name: campaign_id
+        logicalType: string
+        physicalType: STRING
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 1
+        description: Promotional campaign code (`CMP_001`, `CMP_002`, `CMP_003`, `CMP_004`).
+        customProperties:
+          - property: enum
+            value: ["CMP_001", "CMP_002", "CMP_003", "CMP_004"]
+      - name: member_no
+        logicalType: string
+        physicalType: STRING
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 2
+        description: Foreign key referencing `loyalty_members.member_no`.
+        relationships:
+          - to: loyalty_members.member_no
+            type: foreignKey
+      - name: redemption_ts
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: true
+        primaryKey: true
+        primaryKeyPosition: 3
+        description: UTC timestamp when the promotional offer was redeemed.
+      - name: offer_amount
+        logicalType: number
+        physicalType: FLOAT64
+        required: true
+        description: Promotional subsidy value in USD (`$10.00` to `$250.00`).
+      - name: _loaded_at
+        logicalType: timestamp
+        physicalType: TIMESTAMP
+        required: true
+        description: UTC timestamp when the ingestion batch wrote the record to BigQuery.
+    quality:
+      - type: sql
+        description: Every `member_no` in `promo_redemptions` must exist in `loyalty_members` (0 orphan redemptions).
+        query: |
+          SELECT COUNT(*)
+          FROM `nwr-data-platform.bronze.promo_redemptions` pr
+          LEFT JOIN `nwr-data-platform.bronze.loyalty_members` lm
+            ON pr.member_no = lm.member_no
+          WHERE lm.member_no IS NULL
+        mustBe: 0
+      - type: sql
+        description: `DATE(redemption_ts)` must be on or after the member's `enroll_date` (currently 15 synthetic rows violate this rule and require source constraint fix).
+        query: |
+          SELECT COUNT(*)
+          FROM `nwr-data-platform.bronze.promo_redemptions` pr
+          INNER JOIN `nwr-data-platform.bronze.loyalty_members` lm
+            ON pr.member_no = lm.member_no
+          WHERE DATE(pr.redemption_ts) < lm.enroll_date
+        mustBe: 0
